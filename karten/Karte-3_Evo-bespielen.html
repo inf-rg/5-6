@@ -1022,9 +1022,11 @@ function exPick(b){
 const isCurrent=el=>Ex.placed&&el===$('wsb').children[X().todo[Ex.k].p];
 $('wsb').addEventListener('click',e=>{
   if(!Ex.on||Ex.done)return;
-  const r=e.target.closest('rect'),blkEl=e.target.closest('.blk');
-  if(r&&blkEl&&r===colorRect(blkEl)){ /* Farbfeld: Farbauswahl wie in OzoBlockly */
-    const m=showMenu(r,[],-1);m.classList.add('palette');
+  const blkEl=e.target.closest('.blk'),cr=blkEl&&colorRect(blkEl);
+  /* Farbfeld über die Position erkennen: der Blocktext (mit Leerzeichen am Ende) liegt über dem Farbfeld */
+  const inCr=cr&&(()=>{const q=cr.getBoundingClientRect(),m=6;return e.clientX>=q.left-m&&e.clientX<=q.right+m&&e.clientY>=q.top-m&&e.clientY<=q.bottom+m;})();
+  if(inCr){ /* Farbfeld: Farbauswahl wie in OzoBlockly */
+    const m=showMenu(cr,[],-1);m.classList.add('palette');
     m.innerHTML=Object.entries(COLORS).map(([n,h])=>`<button data-c="${n}" title="${EvoSim.SPEC.colorNamesDe[n]}" style="background:${h}"></button>`).join('');
     m.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;setColor(blkEl,b.dataset.c);killMenu();if(isCurrent(blkEl))exCheck();else lsTouch();};return;}
   const f=e.target.closest('text');if(!f||!f.querySelector('tspan'))return;
@@ -1056,6 +1058,12 @@ function simShow(name='ex1'){simScenario(name);$('simbox').classList.remove('don
 function simHide(){simTok++;$('wsb').classList.remove('running');[...$('wsb').children].forEach(e=>e.classList.remove('run'));simOn=false;$('simbox').classList.remove('on');}
 function projW(p){const W=simView.cv.clientWidth,H=simView.cv.clientHeight;return simView.project(p,simView.camera(),W,H,Math.min(W,H)*simView.f);}
 function simFrame(){if(!simOn)return;simView.marks=baseMarks.concat(trail);simView.render();const g=simView.ctx;
+  /* deutlich sichtbarer Lichtschein um die obere LED */
+  if(simModel.top&&simModel.top!=='#000000'){const s=simView.screenOf([0,21,0.8]),c=simModel.top,pulse=1+.12*Math.sin(performance.now()/180);
+    const rr=parseInt(c.slice(1,3),16),gg=parseInt(c.slice(3,5),16),bb=parseInt(c.slice(5,7),16),R=46*pulse;
+    const gr=g.createRadialGradient(s[0],s[1],0,s[0],s[1],R);gr.addColorStop(0,`rgba(${rr},${gg},${bb},.95)`);gr.addColorStop(.35,`rgba(${rr},${gg},${bb},.6)`);gr.addColorStop(1,`rgba(${rr},${gg},${bb},0)`);
+    g.fillStyle=gr;g.beginPath();g.arc(s[0],s[1],R,0,7);g.fill();
+    g.fillStyle='#fff';g.globalAlpha=.85;g.beginPath();g.arc(s[0],s[1],4.5,0,7);g.fill();g.globalAlpha=1;}
   if(arc){const P=simView.pose,R=24,pts=[];const a0=arc.from,a1=P.rot,n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4));
     for(let i=0;i<=n;i++){const a=(a0+(a1-a0)*i/n)*Math.PI/180;pts.push(projW([P.x+R*Math.sin(a),0.2,P.z+R*Math.cos(a)]));}
     g.strokeStyle='#ec4560';g.lineWidth=4;g.lineCap='round';g.beginPath();pts.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
@@ -1065,8 +1073,8 @@ function simFrame(){if(!simOn)return;simView.marks=baseMarks.concat(trail);simVi
     const lx=L[0]+(L[0]-s0[0])*.35,ly=L[1]+(L[1]-s0[1])*.35;g.strokeText(deg+'°',lx,ly+7);g.fillStyle='#c41e3a';g.fillText(deg+'°',lx,ly+7);
     if(arc.label){g.font='800 15px Nunito,sans-serif';g.fillStyle='#12355b';g.fillText(arc.label,simView.cv.clientWidth/2,simView.cv.clientHeight-16);}}
   if(notesAt>=0){const age=(performance.now()-notesAt)/1000/TS;if(age<1.6){const s=simView.screenOf([0,32,0]);
-    g.font='900 22px Nunito,sans-serif';g.textAlign='center';
-    ['♪','♫','♪'].forEach((n,i)=>{const a=age-i*.25;if(a<0)return;g.globalAlpha=Math.max(0,1-a/1.1);g.fillStyle=['#5360dc','#c43df2','#ec4560'][i];g.fillText(n,s[0]+(i-1)*18+Math.sin(a*6)*4,s[1]-10-a*40);});g.globalAlpha=1;}}
+    g.font='900 56px Nunito,"Segoe UI Symbol",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#fff';
+    ['♪','♫','♪'].forEach((n,i)=>{const a=age-i*.25;if(a<0)return;g.globalAlpha=Math.max(0,1-a/1.2);g.fillStyle=['#5360dc','#c43df2','#ec4560'][i];const x=s[0]+(i-1)*42+Math.sin(a*6)*6,y=s[1]-14-a*60;g.strokeText(n,x,y);g.fillText(n,x,y);});g.globalAlpha=1;}}
   requestAnimationFrame(simFrame);}
 const simWait=(ms,k)=>new Promise((res,rej)=>setTimeout(()=>k===simTok?res():rej('stop'),ms));
 const simPause=(ms,k)=>simWait(ms*TS,k);
