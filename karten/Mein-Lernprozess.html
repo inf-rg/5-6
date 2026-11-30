@@ -76,6 +76,19 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .chips button.pos{border-color:#8fcca3;color:#1d6b38}.chips button.pos.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
 .chips button.neu{border-color:#aab2bd;color:#3b424b}.chips button.neu.on{background:#6b7480;border-color:#4d5560;color:#fff}
 .chips button.on::before{content:"✓ "}
+.tpair{display:inline-flex;align-items:center;gap:3px}
+.chips .tbtn{width:22px;height:22px;border-radius:50%;border:2px solid #a0281d;background:#fff;color:#a0281d;font:900 13px Nunito,sans-serif;padding:0!important;cursor:pointer;line-height:1}
+.tbtn::before{content:none!important}
+.flywrap{position:absolute;inset:0;z-index:20}
+.flywrap[hidden]{display:none}
+.flyback{position:absolute;inset:0;background:rgba(18,53,91,.28)}
+.fly{position:absolute;left:60px;top:330px;width:380px;background:#fff;border:3px solid #943634;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:14px 16px 14px;font:15px/1.35 Calibri,Carlito,Nunito,sans-serif;color:#111}
+.fly::before{content:"";position:absolute;left:40px;top:-14px;border:12px solid transparent;border-top:0;border-bottom:14px solid #943634}
+.fly .tico{float:left;width:30px;height:30px;border-radius:50%;background:#943634;color:#fff;font:900 17px Nunito,sans-serif;display:grid;place-items:center;margin:0 10px 4px 0}
+.fly .flyx{position:absolute;right:6px;top:4px;border:0;background:none;font:900 24px Nunito,sans-serif;color:#943634;cursor:pointer;line-height:1}
+.fly textarea{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:6px 8px;font:600 14.5px Nunito,sans-serif;resize:none;margin-top:8px;-webkit-user-select:text;user-select:text}
+.fly .flyok{display:block;margin:10px 0 0 auto;border:0;border-radius:10px;background:#943634;color:#fff;font:800 14px Nunito,sans-serif;padding:7px 14px;cursor:pointer}
+
 .egrp button{padding:2px 8px!important;font-size:12.5px!important}
 .side.emo .tip{font-size:12.5px;line-height:1.25}
 .teil .tplus{margin:4px 0 0 22px;border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 10px;font:800 13px Nunito,sans-serif;color:#12355b;cursor:pointer}
@@ -122,6 +135,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 
   <div id="ed">
     <!-- links: Meine Emotionen steuern -->
+    <div class="flywrap" id="fly" hidden></div>
     <section class="side emo" aria-label="Meine Emotionen steuern">
       <img class="pico" src="../assets/srl/emotionen.png" alt="">
       <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M8 68 C18 30 40 16 78 18" fill="none" stroke="#943634" stroke-width="14" stroke-linecap="butt"/><path d="M74 2 L106 19 L76 36 Z" fill="#943634"/></svg>
@@ -227,17 +241,19 @@ const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"
 
 /* ---------- Darstellung ---------- */
 const TEIL_MAX=5;let teilN=1;
+let tipOpen=false;
 function render(){
   const d=D(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
   $('task').innerHTML=mapCards().map(c=>`<option value="${c.n}"${c.n===task?' selected':''}>Karte ${c.n}: ${c.title}</option>`).join('');
   $('faces').innerHTML=FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
     `<span class="lbl">${s.gefuehl?FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
-  $('ablenkung').innerHTML=EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}"><span class="eh">${h}</span>`+ix.map(i=>`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${ABLENKUNG[i]}</button>`).join('')+'</div>').join('');
+  $('ablenkung').innerHTML=EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}" aria-label="${h}">`+ix.map(i=>(k==='neg'&&e.ablenkung.includes(i)&&!tipOpen?`<span class="tpair">`:'')+`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${ABLENKUNG[i]}</button>`+(k==='neg'&&e.ablenkung.includes(i)&&!tipOpen?`<button type="button" class="tbtn" aria-label="Tipp öffnen" title="Tipp öffnen">T</button></span>`:'')).join('')+'</div>').join('');
   e.ablenkung=e.ablenkung.filter(i=>EMOGRP.some(g=>g[2].includes(i)));
   const neg=e.ablenkung.some(i=>emoKind(i)==='neg');
-  $('emoTip').innerHTML=neg?`<b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
-      <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea>`:
-    (s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
+  const fly=$('fly');fly.hidden=!(neg&&tipOpen);
+  fly.innerHTML=neg&&tipOpen?`<div class="flyback"></div><div class="fly" role="dialog" aria-label="Tipp"><button type="button" class="flyx" aria-label="Tipp schließen">×</button><span class="tico">T</span><b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
+      <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea><button type="button" class="flyok">Verstanden ✓</button></div>`:'';
+  $('emoTip').innerHTML=neg?'':(s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
       <textarea data-f="vorher" rows="2" maxlength="300" placeholder="Damit es mir besser geht, …">${esc(e.vorher)}</textarea>`:'');
   const scale=(arr,val,key)=>arr.map((l,i)=>`<button type="button" data-k="${key}" data-v="${i+1}" class="${val===i+1?'on':''}" role="radio" aria-checked="${val===i+1}" title="${l}">${i+1}</button>`).join('')+`<span class="lbl">${val?arr[val-1]:'&nbsp;'}</span>`;
   $('lust').innerHTML=scale(LUST,s.lust,'lust');$('schwer').innerHTML=scale(SCHWER,s.schwierigkeit,'schwierigkeit');
@@ -261,8 +277,10 @@ $('ed').addEventListener('input',ev=>{const t=ev.target,d=D();
 $('ed').addEventListener('click',ev=>{const d=D();let b;
   if(b=ev.target.closest('#faces button')){d.einschaetzung.gefuehl=+b.dataset.v;store();render();return;}
   if(ev.target.closest('#teil .tplus')){teilN++;render();const ins=document.querySelectorAll('#teil input');ins[ins.length-1].focus();return;}
+  if(ev.target.closest('#fly .flyx,#fly .flyok,#fly .flyback')){tipOpen=false;render();return;}
+  if(ev.target.closest('#ablenkung .tbtn')){tipOpen=true;render();return;}
   if(b=ev.target.closest('#ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
-    if(j<0){const kd=emoKind(i);for(let k=a.length-1;k>=0;k--)if(emoKind(a[k])!==kd)a.splice(k,1);a.push(i);}else a.splice(j,1);store();render();return;}
+    if(j<0){const kd=emoKind(i);for(let k=a.length-1;k>=0;k--)if(emoKind(a[k])!==kd)a.splice(k,1);a.push(i);if(kd==='neg')tipOpen=true;}else{a.splice(j,1);if(!a.some(x=>emoKind(x)==='neg'))tipOpen=false;}store();render();return;}
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;store();render();return;}
   if(b=ev.target.closest('#check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();store();render();return;}
   if(ev.target.closest('#goBtn')){if(d.ziel.text.trim().length<5){$('eZiel').classList.add('on');$('ziel').focus();return;}
