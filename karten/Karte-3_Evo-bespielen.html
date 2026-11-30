@@ -1284,12 +1284,13 @@ const STEPS_L=[
   run:async t=>{setup(2);prog();await move(document.querySelector('.flashing'),t,.5,.5);await click(t);
    fOpen('c');await sleep(1500,t);}},
  {h:'Kalibrieren',
-  x:'Halte die Ein-/Aus-Taste 2 Sekunden gedrückt, bis die LED weiß blinkt. Stelle Evo dann auf den weißen Kreis. Blinkt er grün, hat es geklappt. Blinkt er rot, versuche es noch einmal.',
+  x:'Stelle Evo ausgeschaltet auf den weißen Kreis. Halte dann die Ein-/Aus-Taste gedrückt, bis die Kalibrierung startet und die LED weiß blinkt. Fertig ist sie, wenn die LED grün blinkt. Blinkt sie rot, versuche es noch einmal.',
   run:async t=>{setup(2);prog();fOpen('c',true);await sleep(1000,t);
-   fMsg('Ein-/Aus-Taste 2 Sekunden halten …','#ffffff');await sleep(4000,t);
-   fBlink('white',250);fMsg('LED blinkt weiß – Evo auf den Kreis stellen','#ffffff');await sleep(2400,t);
-   fEvo('circle');await sleep(3200,t);
-   fBlink('green',350);fMsg('LED blinkt grün – geklappt!','#3ddc84');await sleep(4400,t);fStopBlink();fLed('green');
+   fMsg('Evo ausgeschaltet auf den weißen Kreis stellen','#5a6270');await sleep(1600,t);
+   fLed(null);fEvo('circle');await sleep(3000,t);
+   fMsg('Ein-/Aus-Taste gedrückt halten …','#5a6270');await sleep(4000,t);
+   fBlink('white',250);fMsg('Kalibrierung startet – LED blinkt weiß','#ffffff');await sleep(4400,t);
+   fBlink('green',350);fMsg('LED blinkt grün – Kalibrierung fertig!','#3ddc84');await sleep(4400,t);fStopBlink();fLed('green');
    fMsg('Häkchen setzen: Kalibrieren fertig','#3ddc84');await sleep(1000,t);
    await move($('fcbox'),t);await sleep(400,t);await click(t);fCal=true;fLeft();await sleep(1800,t);}},
  {h:'Programm laden',
