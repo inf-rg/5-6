@@ -56,8 +56,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 /* Kartenleiste unten */
 #strip{position:absolute;left:18px;bottom:18px;width:566px}
 #strip h3{margin:0 0 8px 2px;color:#c9d2dd;font:900 14px Nunito,sans-serif;letter-spacing:.3px}
-#tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.tile{position:relative;display:flex;flex-direction:column;gap:5px;height:100px;padding:9px 10px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent}
+#tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{position:relative;display:flex;flex-direction:column;gap:5px;height:104px;padding:8px 8px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent}
 .tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tile.next{border-color:var(--acc)}
 .tile .row{display:flex;align-items:center;gap:8px}
@@ -65,7 +65,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .tile .st{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
 .tile .st.done{background:#2f9e55}.tile .st.work{background:var(--orange)}
 .tile .lab{font-size:12.5px;font-weight:900;color:#5b6f86}
-.tile .tt{font-size:13.5px;letter-spacing:-.1px;font-weight:900;line-height:1.15}
+.tile .tt{font-size:12.5px;letter-spacing:-.1px;font-weight:900;line-height:1.15}
 
 /* Schild an Ketten */
 #chains{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
@@ -168,7 +168,8 @@ const CARDS=[
  {n:1,title:'Stufen umschalten',url:'karten/Karte-1_Stufen-umschalten.html'},
  {n:2,title:'Programm zusammen\u00ADklicken',url:'karten/Karte-2_Programm-zusammenklicken.html'},
  {n:3,title:'Programm auf Evo überspielen',url:'karten/Karte-3_Programm-ueberspielen.html'},
- {n:4,title:'Erste Map: Mein Block',url:'karten/Karte-4_Erste-Map.html'}
+ {n:4,title:'Erste Map: Mein Block',url:'karten/Karte-4_Erste-Map.html'},
+ {n:5,title:'Karnevals\u00ADfahrt um den Block',url:'karten/Karte-5_Karnevalsfahrt.html'}
 ];
 
 /* ---------- Lernstand: derselbe Speicher wie in den Lernkarten ---------- */
