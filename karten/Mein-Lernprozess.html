@@ -199,7 +199,8 @@ const ABLENKUNG=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht 
 const POSITIV=[5,6,7];
 const NEUTRAL=[8];
 /* Gruppen: [Klasse, Überschrift, Indizes] */
-const EMOGRP=[['neg','Negativ',[0,1,2,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
+/* Negativ nur, was schon VOR dem Arbeiten zutrifft (0 und 2 entstehen erst beim Arbeiten und werden nicht mehr angeboten) */
+const EMOGRP=[['neg','Negativ',[1,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
 const emoKind=i=>POSITIV.includes(i)?'pos':NEUTRAL.includes(i)?'neu':'neg';
 const KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
 const LUST=['gar keine','wenig','geht so','Lust','große Lust'];
@@ -232,6 +233,7 @@ function render(){
   $('faces').innerHTML=FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
     `<span class="lbl">${s.gefuehl?FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
   $('ablenkung').innerHTML=EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}"><span class="eh">${h}</span>`+ix.map(i=>`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${ABLENKUNG[i]}</button>`).join('')+'</div>').join('');
+  e.ablenkung=e.ablenkung.filter(i=>EMOGRP.some(g=>g[2].includes(i)));
   const neg=e.ablenkung.some(i=>emoKind(i)==='neg');
   $('emoTip').innerHTML=neg?`<b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
       <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea>`:
