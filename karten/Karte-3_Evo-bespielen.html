@@ -272,8 +272,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #fpan .sil svg{display:block;width:100%;height:100%;overflow:visible}
 #fpan .sil span{position:absolute;left:0;right:0;top:31px;text-align:center;color:#fff;font:400 16px/21px Lato,sans-serif}
 #fevo{position:absolute;width:140px;height:140px;pointer-events:none;display:none;z-index:2}
-#fmsg{position:absolute;left:222px;top:372px;z-index:5;display:none;align-items:center;gap:8px;background:rgba(18,26,38,.92);color:#fff;font:800 14px Nunito,sans-serif;padding:7px 13px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
-#fmsg i{width:12px;height:12px;border-radius:50%;flex:none}
+#fmsg{position:absolute;left:222px;bottom:276px;max-width:396px;z-index:5;display:none;align-items:center;gap:12px;background:rgba(18,26,38,.94);color:#fff;font:800 22px/1.25 Nunito,sans-serif;padding:11px 18px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+#fmsg i{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 #sign.short .board{min-height:0}
 </style>
 </head>
@@ -1285,12 +1285,13 @@ const STEPS_L=[
    fOpen('c');await sleep(1500,t);}},
  {h:'Kalibrieren',
   x:'Halte die Ein-/Aus-Taste 2 Sekunden gedrückt, bis die LED weiß blinkt. Stelle Evo dann auf den weißen Kreis. Blinkt er grün, hat es geklappt. Blinkt er rot, versuche es noch einmal.',
-  run:async t=>{setup(2);prog();fOpen('c',true);await sleep(500,t);
-   fMsg('Ein-/Aus-Taste 2 Sekunden halten …','#ffffff');await sleep(2000,t);
-   fBlink('white',250);fMsg('LED blinkt weiß – Evo auf den Kreis stellen','#ffffff');await sleep(1200,t);
-   fEvo('circle');await sleep(1600,t);
-   fBlink('green',350);fMsg('LED blinkt grün – geklappt!','#3ddc84');await sleep(2200,t);fStopBlink();fLed('green');
-   await move($('fcbox'),t);await click(t);fCal=true;fLeft();await sleep(900,t);}},
+  run:async t=>{setup(2);prog();fOpen('c',true);await sleep(1000,t);
+   fMsg('Ein-/Aus-Taste 2 Sekunden halten …','#ffffff');await sleep(4000,t);
+   fBlink('white',250);fMsg('LED blinkt weiß – Evo auf den Kreis stellen','#ffffff');await sleep(2400,t);
+   fEvo('circle');await sleep(3200,t);
+   fBlink('green',350);fMsg('LED blinkt grün – geklappt!','#3ddc84');await sleep(4400,t);fStopBlink();fLed('green');
+   fMsg('Häkchen setzen: Kalibrieren fertig','#3ddc84');await sleep(1000,t);
+   await move($('fcbox'),t);await sleep(400,t);await click(t);fCal=true;fLeft();await sleep(1800,t);}},
  {h:'Programm laden',
   x:'Stelle Evo auf den weißen Umriss und tippe auf »Load Evo«. Bewege weder Evo noch das iPad, bis der Balken voll ist. Evo blinkt dabei grün.',
   run:async t=>{setup(2);prog();fCal=true;fOpen('c',true);fEvo('silhouette',.42);fLed('green');await sleep(700,t);
