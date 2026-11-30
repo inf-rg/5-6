@@ -919,8 +919,8 @@ async function fetchBlock(i,t,prog=PROG){
   const src=blk(p.id);await move(src,t,.12,.5);hl(src);await sleep(500,t);await click(t);clearHl();
   const e=insertBlock(p.id,{x:X0,y:Y0+i*DY,sc:WS});await sleep(1100,t);return e;
 }
-async function choose(e,from,to,opts,t){
-  const f=fieldIn(e,from);await move(f,t,.5,.6);await click(t);
+async function choose(e,from,to,opts,t,onOpen){
+  const f=fieldIn(e,from);await move(f,t,.5,.6);await click(t);if(onOpen)onOpen();
   const m=showMenu(f,opts,opts.indexOf(from));await sleep(700,t);
   const k=opts.indexOf(to);await move(m.children[k],t,.3,.5);m.children[k].classList.add('hov');await sleep(250,t);await click(t);
   setField(f,to);killMenu();await sleep(700,t);return f;
@@ -1108,7 +1108,7 @@ const STEPS=[
    const e=await fetchBlock(1,t,PROG2);const pv=()=>{simView.pose.rot=0;arc=null;};
    let f=fieldIn(e,'slight left');
    for(const [from,to,lab] of [['slight left','slight right','slight right = 45° nach rechts'],['slight right','right','right = 90° nach rechts'],['right','u-turn right','u-turn right = Wende um 180°']]){
-     f=await choose(e,from,to,ROT,t);pv();await simRotate(ROTDEG[to],simTok,true,lab).catch(()=>{});await sleep(1300,t);}
+     f=await choose(e,from,to,ROT,t,pv);await simRotate(ROTDEG[to],simTok,true,lab).catch(()=>{});await sleep(1300,t);}
    $('simplay').style.display='';}},
  {h:'Rechts – aus Sicht des Evo',
   x:'Links und rechts gelten immer aus Sicht des Evo. Fährt er auf dich zu, sieht eine Rechtsdrehung für dich wie eine Linksdrehung aus. Stell dir vor, du sitzt im Evo.',
