@@ -127,6 +127,13 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #plan .ft button{height:44px;border:0;border-radius:11px;padding:0 18px;font:900 17px Nunito,sans-serif;cursor:pointer}
 #plan .ft .back{background:#7fc4ea;color:var(--deep)}
 #plan .ft .next{background:#f58220;color:#fff;box-shadow:0 3px 0 #c45f0c}
+#plan .zielbox{margin-top:4px;background:#fff8e1;border:2px solid #e3b81f;border-radius:12px;padding:9px 12px;font:700 15px Nunito,sans-serif}
+#plan .zielbox b{font:900 16px Nunito,sans-serif;color:var(--deep)}
+#plan .zielbox a{font:800 13.5px Nunito,sans-serif;color:#215968;margin-left:6px}
+#plan .zielbox ol{margin:4px 0 0;padding-left:22px}
+#plan .zielbox.leer{background:#fdecea;border-color:#943634}
+#plan .zielbox .zielgo{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;height:40px;padding:0 14px 0 4px;border-radius:20px;background:#f58220;color:#fff;text-decoration:none;font:900 15px Nunito,sans-serif}
+#plan .zielbox .zielgo img{width:34px;height:34px}
 #plan .done{display:flex;align-items:center;gap:8px;background:#e3f5e9;border-radius:10px;padding:8px 12px;font:800 15px Nunito,sans-serif;color:#1d6b38;margin-top:8px}
 .lpbtn{position:absolute;left:24px;top:12px;z-index:6;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 4px;border-radius:19px;background:#fffdf6;color:#12355b;text-decoration:none;font:900 14.5px Nunito,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .lpbtn img{width:32px;height:32px}
@@ -207,35 +214,26 @@ let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten
 const evoName=()=>LS.evo||'mein Evo';
 const ICON_ZIEL='<img src="../assets/srl/ziel.png" width="40" height="40" alt="Ziel setzen">';
 function chips(list,sel,key){return `<div class="chips" data-k="${key}">${list.map((t,i)=>`<button type="button" data-i="${i}" class="${sel.includes(i)?'on':''}">${t}</button>`).join('')}</div>`;}
+function zielLP(){const d=LS.srl&&LS.srl.cards&&LS.srl.cards[THIS];return d&&d.ziel?d.ziel:null;}
 function renderPlan(){
-  const p=plan,pg=p.page;
+  const p=plan,z=zielLP(),hasZiel=!!(z&&z.text&&z.text.trim().length>=5);
   let h=`<div class="ph"><span class="on">1 · Ziele setzen &amp; planen</span><i>›</i><span>2 · Programmieren &amp; testen</span><i>›</i><span>3 · Auswerten</span></div>
-   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Mein Block«</h3><span class="pg">Seite ${pg+1} von 2</span></div>`;
-  if(pg===0){
-    h+=`<div class="q"><b>Was ist genau deine Aufgabe? <em>Schreib es mit deinen Worten.</em></b>
-       <textarea id="pAufgabe" rows="2" maxlength="300" placeholder="Evo soll …">${esc(p.aufgabe)}</textarea><div class="err" id="eAufgabe">Schreib kurz auf, was Evo tun soll.</div></div>
-     <div class="q"><b>Woran erkennst du, dass du es geschafft hast? <em>Tippe an.</em></b>${chips(GOALS,p.kriterien,'kriterien')}<div class="err" id="eKrit">Wähle mindestens ein Erkennungszeichen.</div></div>
-     <div class="q"><b>Was brauchst du?</b>${chips([`Evo (${esc(evoName())})`,...STUFF],p.material,'material')}</div>
-     <div class="q"><b>Wie sicher bist du, dass du es schaffst?</b><div class="conf">${[1,2,3,4,5].map(n=>`<button type="button" data-z="${n}" class="${p.zuversicht===n?'on':''}" aria-label="${CONF[n]}">${n}</button>`).join('')}<small>${p.zuversicht?CONF[p.zuversicht]:'1 = gar nicht · 5 = ganz sicher'}</small></div></div>`;
-  }else{
-    h+=`<div class="q"><b>Welche Schritte planst du? <em>Deine To-do-Liste</em></b><div class="steps">
-       ${['Zuerst …','Dann …','Zum Schluss …'].map((l,i)=>`<label><span>${l}</span><input type="text" data-s="${i}" maxlength="120" value="${esc(p.schritte[i])}"></label>`).join('')}</div><div class="err" id="eSchritte">Plane mindestens einen Schritt.</div></div>
+   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Mein Block«</h3></div>`;
+  h+=hasZiel?`<div class="zielbox"><b>Mein Ziel</b> <a href="Mein-Lernprozess.html?karte=${THIS}">ändern</a><div>${esc(z.text)}</div>${z.teilziele.filter(x=>x&&x.trim()).length?'<ol>'+z.teilziele.filter(x=>x&&x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':''}</div>`
+     :`<div class="zielbox leer"><b>Zuerst: Ziel setzen</b><div>Setze dir in »Mein Lernprozess« ein Ziel und schätze ein, wie du dich fühlst und wie viel Lust du hast.</div>
+       <a class="zielgo" href="Mein-Lernprozess.html?karte=${THIS}"><img src="../assets/srl/ziel.png" alt="">Zu »Mein Lernprozess«</a><div class="err" id="eZiel">Ohne Ziel geht es nicht weiter.</div></div>`;
+  h+=`<div class="q"><b>Was brauchst du?</b>${chips([`Evo (${esc(evoName())})`,...STUFF],p.material,'material')}</div>
      <div class="q"><b>Wie viel Zeit brauchst du?</b><div class="time"><input type="range" id="pMin" min="5" max="45" step="5" value="${p.minuten}"><output id="pMinO">${p.minuten} Minuten</output></div></div>
      <div class="q"><b>Was könnte schwierig werden?</b>${chips(RISKS,p.risiken,'risiken')}</div>
      <div class="q"><b>Und was machst du dann?</b><textarea id="pGegen" rows="2" maxlength="300" placeholder="Dann …">${esc(p.gegenmittel)}</textarea></div>`;
-  }
   h+=(p.fertig?`<div class="done">✓ Plan fertig – du kannst ihn trotzdem noch ändern.</div>`:'')+
-    `<div class="ft"><span class="saved" id="pSaved">${LS.saved||lsReady?'Wird automatisch gespeichert.':''}</span>`+
-    (pg===1?'<button type="button" class="back" id="pBack">‹ Zurück</button>':'')+
-    `<button type="button" class="next" id="pNext">${pg===0?'Weiter ›':(p.fertig?'Plan speichern ✓':'Plan fertig ✓')}</button></div>`;
+    `<div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span>`+
+    `<button type="button" class="next" id="pNext">${p.fertig?'Plan speichern ✓':'Plan fertig ✓'}</button></div>`;
   $('plan').innerHTML=h;
 }
 function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function planSave(){lsTouch();const s=$('pSaved');if(s)s.textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
-function planCheck(){let ok=true;const show=(id,bad)=>{const e=$(id);if(e)e.classList.toggle('on',bad);if(bad)ok=false;};
-  if(plan.page===0){show('eAufgabe',plan.aufgabe.trim().length<5);show('eKrit',!plan.kriterien.length);}
-  else show('eSchritte',!plan.schritte.some(x=>x.trim()));
-  return ok;}
+function planCheck(){const z=zielLP(),ok=!!(z&&z.text&&z.text.trim().length>=5);const e=$('eZiel');if(e)e.classList.toggle('on',!ok);return ok;}
 $('plan').addEventListener('input',e=>{const t=e.target;
   if(t.id==='pAufgabe'){plan.aufgabe=t.value;$('eAufgabe').classList.remove('on');}
   else if(t.id==='pGegen')plan.gegenmittel=t.value;
@@ -247,10 +245,9 @@ $('plan').addEventListener('click',e=>{const c=e.target.closest('.chips button')
   if(z){plan.zuversicht=+z.dataset.z;renderPlan();planSave();return;}
   if(e.target.closest('#pBack')){plan.page=0;renderPlan();planSave();return;}
   if(e.target.closest('#pNext')){if(!planCheck())return;
-    if(plan.page===0){plan.page=1;renderPlan();planSave();return;}
     const first=!plan.fertig;plan.fertig=true;plan.fertigAm=plan.fertigAm||new Date().toISOString();renderPlan();planSave();
     if(first&&STEPS[step].plan)solved();}});
-function showPlan(on){$('plan').classList.toggle('on',on);if(on)renderPlan();}
+function showPlan(on){$('plan').classList.toggle('on',on);const lb=document.querySelector('.lpbtn');if(lb)lb.style.display=on?'none':'';if(on)renderPlan();}
 
 /* ---------- Schritte ---------- */
 const STEPS=[
@@ -264,7 +261,7 @@ const STEPS=[
   x:'Stelle Evo in den orangen Kreis – er ist genau so groß wie Evo. Überlege: In welche Richtung schaut Evo? Wie weit muss er fahren, und wo muss er abbiegen?',
   run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
  {h:'Plane dein Vorgehen',task:true,plan:true,
-  x:'Bevor du programmierst, planst du: Was ist dein Ziel, was brauchst du, welche Schritte machst du? Fülle den Planungsbogen aus. Alles wird in deinem Lernstand gespeichert.',
+  x:'Bevor du programmierst, planst du. Dein Ziel setzt du in »Mein Lernprozess«. Hier überlegst du, was du brauchst, wie lange es dauert und was schwierig werden könnte.',
   run:async t=>{clearHl();showPlan(true);}},
  {h:'Programmieren',
   x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue dein Programm mit »move« und »rotate«.',
