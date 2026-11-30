@@ -11,7 +11,7 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `index.html` | Willkommenskarte: Begrüßung, Auswahl des Evo (Ozobot01–18), Übersicht der Karten, Bedienungshilfe |
 | `karten/Karte-1_Stufen-umschalten.html` | Karte 1: Stufen im Editor umschalten |
 | `karten/Karte-2_Programm-zusammenklicken.html` | Karte 2: Ein Programm aus Blöcken zusammenklicken |
-| `karten/Karte-3_Evo-bespielen.html` | Karte 3: Das Programm auf den Evo übertragen |
+| `karten/Karte-3_Evo-bespielen.html` | Karte 3: Programm auf Evo überspielen |
 | `evo-modell/Evo-Modell.html` | Drehbares 3D-Modell des Evo mit Sensoren |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |

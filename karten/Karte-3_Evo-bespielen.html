@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Lernkarte: Evo bespielen</title>
+<title>Lernkarte: Programm auf Evo überspielen</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -290,7 +290,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
   <div class="top">
     <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
     <span class="tag">Karte 3</span>
-    <h1>Evo bespielen</h1>
+    <h1>Programm auf Evo überspielen</h1>
     <div class="dots" id="dots"></div>
     <div class="nav"><button id="prev" aria-label="Zurück"><svg width="12" height="14" viewBox="0 0 12 14" style="display:block;margin:auto;transform:scaleX(-1)"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><button id="again" aria-label="Schritt wiederholen">↻</button><button id="next" aria-label="Abspielen / weiter"><svg width="12" height="14" viewBox="0 0 12 14" style="display:block;margin:auto"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><button id="auto" aria-label="Automatisch bis zur nächsten Aufgabe"><svg width="15" height="11" viewBox="0 0 15 11" style="vertical-align:-1px;margin-right:5px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto</button></div>
   </div>
@@ -1171,7 +1171,7 @@ async function faceDemo(){const k=++simTok;simReset();$('simbox').classList.remo
   try{await simWait(600,k);await simRotate(90,k,true,'»rotate right« – für dich sieht es nach links aus');await simWait(1800,k);
     $('simbox').classList.add('done');}catch(e){}}
 
-/* ---------- Karte 3: Evo bespielen – mit Licht oder mit Bluetooth ---------- */
+/* ---------- Karte 3: Programm auf Evo überspielen – mit Licht oder mit Bluetooth ---------- */
 const STICKER=12;                     /* Nummer auf "unserem" Evo in den Vorführungen */
 let sticker=null,press=null,blinkT=null,path=null,ledMsg=null;
 SCENES.screen={floorColor:'#f4f6f9',grid:0,pose:{x:0,z:0,rot:0},cam:[30,48,150],target:[0,8,0],floor:[0,0,60],
@@ -1413,7 +1413,7 @@ const _setup=setup;setup=function(l){_setup(l);ui('');if(typeof fClose==='functi
 const CARDS=[
  {n:1,title:'Stufen umschalten',url:'Karte-1_Stufen-umschalten.html'},
  {n:2,title:'Programm zusammenklicken',url:'Karte-2_Programm-zusammenklicken.html'},
- {n:3,title:'Evo bespielen',url:'Karte-3_Evo-bespielen.html'}
+ {n:3,title:'Programm auf Evo überspielen',url:'Karte-3_Evo-bespielen.html'}
 ];
 const THIS=3;
 /* ---------- Lernstand: als JSON-Datei speichern/laden, zusätzlich automatisch im Browser ---------- */
