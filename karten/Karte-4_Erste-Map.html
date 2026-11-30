@@ -163,8 +163,19 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #lp .chips{display:flex;flex-wrap:wrap;gap:5px}
 #lp .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 9px;font:700 13px Nunito,sans-serif;cursor:pointer}
 #lp .chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
-#lp .chips button.pos{border-color:#7fbf95}
-#lp .chips button.pos.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+#lp .chips{flex-direction:column;gap:4px}
+#lp .egrp{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;padding:3px 5px 4px;border-radius:9px;border-left:5px solid}
+#lp .egrp .eh{width:auto;margin-right:2px;font:900 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#lp .egrp.neg{background:#fbe3e2;border-color:#c0392b}#lp .egrp.neg .eh{color:#a0281d}
+#lp .egrp.pos{background:#e2f4e8;border-color:#2f9e55}#lp .egrp.pos .eh{color:#1d6b38}
+#lp .egrp.neu{background:#eceef1;border-color:#7d8794}#lp .egrp.neu .eh{color:#4d5560}
+#lp .chips button.neg{border-color:#e0928b;color:#7a2019}#lp .chips button.neg.on{background:#c0392b;border-color:#a0281d;color:#fff}
+#lp .chips button.pos{border-color:#8fcca3;color:#1d6b38}#lp .chips button.pos.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+#lp .chips button.neu{border-color:#aab2bd;color:#3b424b}#lp .chips button.neu.on{background:#6b7480;border-color:#4d5560;color:#fff}
+#lp .chips button.on::before{content:"✓ "}
+#lp .egrp button{padding:2px 8px!important;font-size:12.5px!important}
+#lp .side.emo .tip{font-size:12.5px;line-height:1.25}
+#lp .teil .tplus{margin:4px 0 0 22px;border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 10px;font:800 13px Nunito,sans-serif;color:#12355b;cursor:pointer}
 #lp .tip{font-size:14.5px;line-height:1.3}
 #lp .tip textarea,#lp .motq textarea,#lp #ziel,#lp .teil input{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 14.5px Nunito,sans-serif;resize:none;background:#fff;margin-top:5px;-webkit-user-select:text;user-select:text}
 #lp .scale{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -363,8 +374,12 @@ function showPlan(on){$('plan').classList.toggle('on',on);const lb=document.quer
 /* ---------- SRL: Mein Lernprozess (eingebettet) ---------- */
 /* ---------- Inhalte (Texte und Fragen wie auf dem SRL-Poster) ---------- */
 const LP_FACES=[['ganz schlecht','M14 30 Q22 22 30 30'],['eher schlecht','M14 29 Q22 25 30 29'],['geht so','M14 27 L30 27'],['eher gut','M14 25 Q22 29 30 25'],['richtig gut','M13 24 Q22 33 31 24']];
-const LP_ABL=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.'];
-const LP_POS=[5,6];
+const LP_ABL=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.','Ich bin fit.','Ich fühle mich ok. Nichts Besonderes heute.'];
+const LP_POS=[5,6,7];
+const lp_NEUTRAL=[8];
+/* Gruppen: [Klasse, Überschrift, Indizes] */
+const lp_EMOGRP=[['neg','Negativ',[0,1,2,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
+const lp_emoKind=i=>LP_POS.includes(i)?'pos':lp_NEUTRAL.includes(i)?'neu':'neg';
 const LP_KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
 const LP_LUST=['gar keine','wenig','geht so','Lust','große Lust'];
 const LP_SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
@@ -379,12 +394,13 @@ function LPD(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
   d.einschaetzung=d.einschaetzung||{gefuehl:0,lust:0,schwierigkeit:0,am:null};
   return d;}
 function lpStore(){LPD().einschaetzung.am=new Date().toISOString();lsTouch();KP.srlRefresh&&KP.srlRefresh();$('lp_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+const TEIL_MAX=5;let lp_teilN=1;
 function lpRender(){
   const d=LPD(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
   $('lp_faces').innerHTML=LP_FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
     `<span class="lbl">${s.gefuehl?LP_FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
-  $('lp_ablenkung').innerHTML=LP_ABL.map((t,i)=>`<button type="button" data-i="${i}" class="${e.ablenkung.includes(i)?'on':''}${LP_POS.includes(i)?' pos':''}">${t}</button>`).join('');
-  const neg=e.ablenkung.some(i=>!LP_POS.includes(i));
+  $('lp_ablenkung').innerHTML=lp_EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}"><span class="eh">${h}</span>`+ix.map(i=>`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${LP_ABL[i]}</button>`).join('')+'</div>').join('');
+  const neg=e.ablenkung.some(i=>lp_emoKind(i)==='neg');
   $('lp_emoTip').innerHTML=neg?`<b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
       <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea>`:
     (s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
@@ -396,7 +412,8 @@ function lpRender(){
   if(s.schwierigkeit>=4)mq+=`<div class="mh">AUFGABE ZU SCHWER?</div><div class="mq">2. ${LP_MOTQ.schwer} <em>Nutze die Teilziele in der Mitte!</em></div><textarea data-g="schwer" data-i="1" rows="2" maxlength="300">${esc(m.schwer[1])}</textarea>`;
   $('lp_motQ').innerHTML=mq;
   $('lp_ziel').value=z.text;
-  $('lp_teil').innerHTML='<div class="tl">Meine Teilziele</div>'+[0,1,2].map(i=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i])}" placeholder="${['Zuerst …','Dann …','Zum Schluss …'][i]}"></label>`).join('');
+  {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,lp_teilN));lp_teilN=n;
+  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
   $('lp_check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+LP_KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b> – ${t}</span></button>`).join('');
 }
 /* ---------- Eingaben ---------- */
@@ -408,8 +425,9 @@ $('lp').addEventListener('input',ev=>{const t=ev.target,d=LPD();
   else return;lpStore();});
 $('lp').addEventListener('click',ev=>{const d=LPD();let b;
   if(b=ev.target.closest('#lp_faces button')){d.einschaetzung.gefuehl=+b.dataset.v;lpStore();lpRender();return;}
+  if(ev.target.closest('#lp_teil .tplus')){lp_teilN++;lpRender();const ins=document.querySelectorAll('#lp_teil input');ins[ins.length-1].focus();return;}
   if(b=ev.target.closest('#lp_ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
-    if(j<0){const pos=LP_POS.includes(i);for(let k=a.length-1;k>=0;k--)if(LP_POS.includes(a[k])!==pos)a.splice(k,1);a.push(i);}else a.splice(j,1);lpStore();lpRender();return;}
+    if(j<0){const kd=lp_emoKind(i);for(let k=a.length-1;k>=0;k--)if(lp_emoKind(a[k])!==kd)a.splice(k,1);a.push(i);}else a.splice(j,1);lpStore();lpRender();return;}
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;lpStore();lpRender();return;}
   if(b=ev.target.closest('#lp_check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();lpStore();lpRender();return;}
   if(ev.target.closest('#lp_goBtn')){if(d.ziel.text.trim().length<5){$('lp_eZiel').classList.add('on');$('lp_ziel').focus();return;}

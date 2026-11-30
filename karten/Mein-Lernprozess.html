@@ -66,7 +66,19 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .chips{display:flex;flex-wrap:wrap;gap:5px}
 .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 9px;font:700 13px Nunito,sans-serif;cursor:pointer}
 .chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
-.chips button.pos{border-color:#7fbf95}.chips button.pos.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+.chips{flex-direction:column;gap:4px}
+.egrp{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;padding:3px 5px 4px;border-radius:9px;border-left:5px solid}
+.egrp .eh{width:auto;margin-right:2px;font:900 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.egrp.neg{background:#fbe3e2;border-color:#c0392b}.egrp.neg .eh{color:#a0281d}
+.egrp.pos{background:#e2f4e8;border-color:#2f9e55}.egrp.pos .eh{color:#1d6b38}
+.egrp.neu{background:#eceef1;border-color:#7d8794}.egrp.neu .eh{color:#4d5560}
+.chips button.neg{border-color:#e0928b;color:#7a2019}.chips button.neg.on{background:#c0392b;border-color:#a0281d;color:#fff}
+.chips button.pos{border-color:#8fcca3;color:#1d6b38}.chips button.pos.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+.chips button.neu{border-color:#aab2bd;color:#3b424b}.chips button.neu.on{background:#6b7480;border-color:#4d5560;color:#fff}
+.chips button.on::before{content:"✓ "}
+.egrp button{padding:2px 8px!important;font-size:12.5px!important}
+.side.emo .tip{font-size:12.5px;line-height:1.25}
+.teil .tplus{margin:4px 0 0 22px;border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 10px;font:800 13px Nunito,sans-serif;color:#12355b;cursor:pointer}
 .tip{font-size:14.5px;line-height:1.3}
 .tip textarea,.motq textarea,#ziel,.teil input{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 14.5px Nunito,sans-serif;resize:none;background:#fff;margin-top:5px;-webkit-user-select:text;user-select:text}
 .scale{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -183,8 +195,12 @@ const THIS='L';
 
 /* ---------- Inhalte (Texte und Fragen wie auf dem SRL-Poster) ---------- */
 const FACES=[['ganz schlecht','M14 30 Q22 22 30 30'],['eher schlecht','M14 29 Q22 25 30 29'],['geht so','M14 27 L30 27'],['eher gut','M14 25 Q22 29 30 25'],['richtig gut','M13 24 Q22 33 31 24']];
-const ABLENKUNG=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.'];
-const POSITIV=[5,6];
+const ABLENKUNG=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.','Ich bin fit.','Ich fühle mich ok. Nichts Besonderes heute.'];
+const POSITIV=[5,6,7];
+const NEUTRAL=[8];
+/* Gruppen: [Klasse, Überschrift, Indizes] */
+const EMOGRP=[['neg','Negativ',[0,1,2,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
+const emoKind=i=>POSITIV.includes(i)?'pos':NEUTRAL.includes(i)?'neu':'neg';
 const KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
 const LUST=['gar keine','wenig','geht so','Lust','große Lust'];
 const SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
@@ -209,13 +225,14 @@ function store(){D().einschaetzung.am=new Date().toISOString();try{localStorage.
 const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 
 /* ---------- Darstellung ---------- */
+const TEIL_MAX=5;let teilN=1;
 function render(){
   const d=D(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
   $('task').innerHTML=mapCards().map(c=>`<option value="${c.n}"${c.n===task?' selected':''}>Karte ${c.n}: ${c.title}</option>`).join('');
   $('faces').innerHTML=FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
     `<span class="lbl">${s.gefuehl?FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
-  $('ablenkung').innerHTML=ABLENKUNG.map((t,i)=>`<button type="button" data-i="${i}" class="${e.ablenkung.includes(i)?'on':''}${POSITIV.includes(i)?' pos':''}">${t}</button>`).join('');
-  const neg=e.ablenkung.some(i=>!POSITIV.includes(i));
+  $('ablenkung').innerHTML=EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}"><span class="eh">${h}</span>`+ix.map(i=>`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${ABLENKUNG[i]}</button>`).join('')+'</div>').join('');
+  const neg=e.ablenkung.some(i=>emoKind(i)==='neg');
   $('emoTip').innerHTML=neg?`<b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
       <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea>`:
     (s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
@@ -227,7 +244,8 @@ function render(){
   if(s.schwierigkeit>=4)mq+=`<div class="mh">AUFGABE ZU SCHWER?</div><div class="mq">2. ${MOTQ.schwer} <em>Nutze die Teilziele in der Mitte!</em></div><textarea data-g="schwer" data-i="1" rows="2" maxlength="300">${esc(m.schwer[1])}</textarea>`;
   $('motQ').innerHTML=mq;
   $('ziel').value=z.text;
-  $('teil').innerHTML='<div class="tl">Meine Teilziele</div>'+[0,1,2].map(i=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i])}" placeholder="${['Zuerst …','Dann …','Zum Schluss …'][i]}"></label>`).join('');
+  {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,teilN));teilN=n;
+  $('teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
   $('check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b> – ${t}</span></button>`).join('');
   const c=mapCards().find(x=>x.n===task);$('goBtn').textContent=`Ziel gesetzt – los geht's mit Karte ${task} ›`;
 }
@@ -240,8 +258,9 @@ $('ed').addEventListener('input',ev=>{const t=ev.target,d=D();
   else return;store();});
 $('ed').addEventListener('click',ev=>{const d=D();let b;
   if(b=ev.target.closest('#faces button')){d.einschaetzung.gefuehl=+b.dataset.v;store();render();return;}
+  if(ev.target.closest('#teil .tplus')){teilN++;render();const ins=document.querySelectorAll('#teil input');ins[ins.length-1].focus();return;}
   if(b=ev.target.closest('#ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
-    if(j<0){const pos=POSITIV.includes(i);for(let k=a.length-1;k>=0;k--)if(POSITIV.includes(a[k])!==pos)a.splice(k,1);a.push(i);}else a.splice(j,1);store();render();return;}
+    if(j<0){const kd=emoKind(i);for(let k=a.length-1;k>=0;k--)if(emoKind(a[k])!==kd)a.splice(k,1);a.push(i);}else a.splice(j,1);store();render();return;}
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;store();render();return;}
   if(b=ev.target.closest('#check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();store();render();return;}
   if(ev.target.closest('#goBtn')){if(d.ziel.text.trim().length<5){$('eZiel').classList.add('on');$('ziel').focus();return;}
