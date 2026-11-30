@@ -172,3 +172,12 @@ Jede Map-Aufgabe folgt den drei Phasen des Methodenblatts:
 
 Alle Eingaben werden sofort im Lernstand gespeichert (`cards[n].data.plan`) und mit »Lernstand speichern« als JSON-Datei gesichert.
 Prototyp: Karte 4, Schritt »Plane dein Vorgehen«.
+
+### Überfachlich: Emotionen und Motivation steuern (nach dem SRL-Poster)
+
+In jeder Karte stehen in der Titelleiste die beiden Poster-Symbole (Masken, Arm). Ein Tipp hält die Karte an und öffnet die Poster-Seite:
+- **Meine Emotionen steuern** (rot): Aufmerksamkeitssteuerung und Situationsauswahl mit den Poster-Texten, dazu »Was lenkt dich ab?«, »Worauf lenkst du jetzt deine Aufmerksamkeit?«, »Was machst du beim nächsten Mal vorher anders?«
+- **Meine Motivation steuern** (blau): »Aufgabe uninteressant?« und »Aufgabe zu schwer?« mit den Fragen 1–3 des Posters zum Beantworten; Frage 4 »Nach der Aufgabe – überprüfen« wird freigeschaltet, wenn die Karte erledigt ist.
+
+Antworten: `srl.cards[n].emotionen` / `srl.cards[n].motivation` im Lernstand. Symbole: `assets/srl/` (aus dem Poster des Rhein-Gymnasiums).
+

@@ -68,6 +68,36 @@ const CSS = `
 #cards a .n,#cards a .st{width:24px!important;height:24px!important}
 .kp-paused *,.kp-paused *::before,.kp-paused *::after{animation-play-state:paused!important}
 .kp-paused .kp-start *,.kp-paused .kp-weiter{animation-play-state:running!important}
+
+/* ---------- SRL-Poster: Emotionen und Motivation steuern (Symbolik wie auf dem Poster) ---------- */
+.kp-srlbtns{display:flex;gap:6px;margin-right:2px}
+.kp-srlbtns button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.75);padding:0;background:#e3b81f;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.kp-srlbtns button img{width:38px;height:38px;display:block}
+.kp-srlbtns button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
+.kp-srlbtns button.has::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#3ddc84;border:2px solid #12355b;margin:26px 0 0 26px}
+.kp-srl{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:70;background:rgba(13,22,34,.6);display:grid;place-items:center}
+.kp-srl .sheet{position:relative;width:930px;height:672px;background:#fff;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
+.kp-srl .hdr{display:flex;align-items:center;gap:14px;color:#fff;padding:0 18px 0 92px;height:52px;font:700 28px Calibri,Carlito,Nunito,sans-serif;border-radius:6px 6px 0 0}
+.kp-srl .ico{position:absolute;left:14px;top:-22px;width:70px;height:70px;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.kp-srl .hdr .x{margin-left:auto;height:36px;border:0;border-radius:18px;padding:0 16px 0 12px;background:rgba(255,255,255,.18);color:#fff;font:800 15px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.kp-srl .cols{flex:1;display:grid;grid-template-columns:1fr 1fr;border-top:0;min-height:0}
+.kp-srl .col{padding:12px 16px 12px;border-right:1px solid #222;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.kp-srl .col:last-child{border-right:0}
+.kp-srl .col h4{margin:0;font:700 19px Calibri,Carlito,Nunito,sans-serif;text-transform:uppercase;letter-spacing:.2px}
+.kp-srl .col .lead{font-size:16.5px;line-height:1.3}
+.kp-srl .col .lead u{text-decoration-thickness:2px}
+.kp-srl .q{font:700 15.5px/1.25 Calibri,Carlito,Nunito,sans-serif;display:flex;gap:6px}
+.kp-srl .q span{flex:none;width:18px}
+.kp-srl textarea{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 15px Nunito,sans-serif;resize:none;background:rgba(255,255,255,.9);-webkit-user-select:text;user-select:text}
+.kp-srl textarea:disabled{background:rgba(255,255,255,.45);color:#888}
+.kp-srl .chips{display:flex;flex-wrap:wrap;gap:5px}
+.kp-srl .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 10px;font:700 13.5px Nunito,sans-serif;cursor:pointer}
+.kp-srl .chips button.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+.kp-srl .after{margin-top:auto;border-top:1px dashed #7a8899;padding-top:6px}
+.kp-srl .after b{font:700 15.5px Calibri,Carlito,Nunito,sans-serif;text-decoration:underline}
+.kp-srl .ft{height:30px;display:flex;align-items:center;padding:0 16px;font:700 13px Nunito,sans-serif;color:#2f7a4b;border-top:1px solid #ddd}
+.kp-srl.emo .hdr{background:#943634}.kp-srl.emo .col{background:#f2dcdb}
+.kp-srl.mot .hdr{background:#215968}.kp-srl.mot .col{background:#dce6f2}
 `;
 const ICON = {
   back: '<svg width="16" height="14" viewBox="0 0 16 14"><rect x="0" y="0" width="3" height="14" rx="1" fill="currentColor"/><path d="M15 0L4 7l11 7z" fill="currentColor"/></svg>',
@@ -213,13 +243,86 @@ KP.init = function (c) {
   frameHooks.push(() => { const r = $('kpRead'); if (r && readMs) r.firstChild.style.width = Math.min(100, (vt - readFrom) / readMs * 100).toFixed(1) + '%'; });
   document.addEventListener('keydown', e => {
     if (e.target.closest && e.target.closest('input,textarea,select')) return;
-    if (e.key === ' ') { e.preventDefault(); togglePlay(); }
+    if (e.key === ' ') { if ($('kpSrl')) return; e.preventDefault(); togglePlay(); }
     else if (e.key === 'ArrowRight') { if (started) go(idx + 1); }
     else if (e.key === 'ArrowLeft') { if (started) go(idx - 1); }
   });
+  srlButtons();
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('kpSrl')) srlClose(); });
   setPlaying(false); $('stage') && $('stage').classList.add('kp-paused');
   return KP;
 };
+
+/* ---------- SRL-Poster: Emotionen und Motivation steuern ---------- */
+const POSTER = {
+  emo: { titel: 'Meine Emotionen steuern', icon: 'emotionen',
+    a: { h: 'Aufmerksam&shy;keitssteuerung', lead: 'Ich lenke meine Aufmerksamkeit <u><b>während ich etwas tue</b></u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>' },
+    b: { h: 'Situationsauswahl', lead: 'Ich überlege <u><b>bevor eine Situation eintritt</b></u>, wie ich sie positiv für mich verändern kann, z.B. durch Erfahrungen, die ich bereits gemacht habe.' } },
+  mot: { titel: 'Meine Motivation steuern', icon: 'motivation',
+    a: { h: 'Aufgabe uninteressant?', q: ['Wie fühle ich mich, wenn ich die Aufgabe erfolgreich erledigt habe?', 'Was könnte ich nach der Lösung der Aufgabe besser? Was wüsste ich Neues?', 'Welche weiteren Vorteile hätte es für mich, wenn ich die Aufgabe löse?'] },
+    b: { h: 'Aufgabe zu schwer?', q: ['Was genau macht die Aufgabe für mich so schwer?', 'Kann ich die Aufgabe in Teilaufgaben zerlegen?', 'Welche weiteren Vorteile hätte es für mich, wenn ich die Aufgabe löse?'] },
+    nach: 'Habe ich mich genug motiviert oder wie geht es beim nächsten Mal besser?' }
+};
+const ABLENKUNG = ['Evo macht nicht, was ich will', 'Es ist laut', 'Ich komme nicht weiter', 'Jemand stört mich', 'Ich bin müde'];
+const srlBase = () => (cfg.assets || '../assets/srl/');
+function srlData() {
+  const LS = cfg.ls && cfg.ls(); if (!LS) return null;
+  const n = cfg.no ? cfg.no() : 0; LS.srl = LS.srl || { cards: {} }; LS.srl.cards = LS.srl.cards || {};
+  return LS.srl.cards[n] || (LS.srl.cards[n] = { emotionen: { ablenkung: [], fokus: '', vorher: '' }, motivation: { uninteressant: ['', '', ''], schwer: ['', '', ''], nachher: '' } });
+}
+const escH = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
+let srlWasPlaying = false;
+function srlOpen(kind) {
+  const old = $('kpSrl'); if (old) old.remove();
+  srlWasPlaying = playing && started; if (srlWasPlaying) setPlaying(false);
+  const d = srlData() || { emotionen: { ablenkung: [], fokus: '', vorher: '' }, motivation: { uninteressant: ['', '', ''], schwer: ['', '', ''], nachher: '' } };
+  const P = POSTER[kind], el = document.createElement('div');
+  el.className = 'kp-srl ' + kind; el.id = 'kpSrl';
+  const back = `<button type="button" class="x" id="kpSrlX"><svg width="22" height="16" viewBox="0 0 22 16"><path d="M2 14c2-8 8-11 15-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 0l7 4-6 6z" fill="#fff"/></svg>Zurück zu meinem Lernprozess</button>`;
+  let body = '';
+  if (kind === 'emo') {
+    const e = d.emotionen;
+    body = `<div class="col"><h4>${P.a.h}</h4><div class="lead">${P.a.lead}</div>
+      <div class="q">Was ärgert oder lenkt dich gerade ab?</div>
+      <div class="chips" data-k="ablenkung">${ABLENKUNG.map((t, i) => `<button type="button" data-i="${i}" class="${e.ablenkung.includes(i) ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="q">Worauf lenkst du jetzt deine Aufmerksamkeit?</div><textarea data-f="fokus" rows="3" maxlength="300" placeholder="Ich denke jetzt an …">${escH(e.fokus)}</textarea></div>
+     <div class="col"><h4>${P.b.h}</h4><div class="lead">${P.b.lead}</div>
+      <div class="q">Was machst du beim nächsten Mal schon vorher anders?</div><textarea data-f="vorher" rows="4" maxlength="300" placeholder="Beim nächsten Mal …">${escH(e.vorher)}</textarea></div>`;
+  } else {
+    const m = d.motivation, done = cfg.done ? cfg.done() : false;
+    const col = (k, part) => `<div class="col"><h4>${part.h}</h4>${part.q.map((q, i) => `<div class="q"><span>${i + 1}.</span>${q}</div><textarea data-g="${k}" data-i="${i}" rows="2" maxlength="300">${escH(m[k][i])}</textarea>`).join('')}
+      <div class="after"><b>Nach der Aufgabe – überprüfen:</b><div class="q"><span>4.</span>${POSTER.mot.nach}</div>
+      <textarea data-f="nachher" rows="2" maxlength="300" ${done ? '' : 'disabled placeholder="Das beantwortest du, wenn du mit der Karte fertig bist."'}>${escH(m.nachher)}</textarea></div></div>`;
+    body = col('uninteressant', P.a) + col('schwer', P.b);
+  }
+  el.innerHTML = `<div class="sheet"><img class="ico" src="${srlBase()}${P.icon}.png" alt=""><div class="hdr">${P.titel}${back}</div><div class="cols">${body}</div><div class="ft" id="kpSrlSaved">Deine Antworten werden in deinem Lernstand gespeichert.</div></div>`;
+  ($('stage') || document.body).appendChild(el);
+  const saved = () => { cfg.save && cfg.save(); const f = $('kpSrlSaved'); if (f) f.textContent = 'Gespeichert ✓ ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); srlMarks(); };
+  el.addEventListener('input', ev => { const t = ev.target, D = srlData(); if (!D) return;
+    if (t.dataset.g) D.motivation[t.dataset.g][+t.dataset.i] = t.value;
+    else if (t.dataset.f === 'nachher') { D.motivation.nachher = t.value; el.querySelectorAll('textarea[data-f="nachher"]').forEach(x => { if (x !== t) x.value = t.value; }); }
+    else if (t.dataset.f) D.emotionen[t.dataset.f] = t.value;
+    saved(); });
+  el.addEventListener('click', ev => {
+    if (ev.target === el || ev.target.closest('#kpSrlX')) { srlClose(); return; }
+    const c = ev.target.closest('.chips button'); if (!c) return; const D = srlData(); if (!D) return;
+    const a = D.emotionen.ablenkung, i = +c.dataset.i, j = a.indexOf(i); if (j < 0) a.push(i); else a.splice(j, 1); c.classList.toggle('on'); saved(); });
+}
+function srlClose() { const el = $('kpSrl'); if (el) el.remove(); if (srlWasPlaying) setPlaying(true); srlWasPlaying = false; }
+function srlMarks() { const D = cfg.ls && cfg.ls() && cfg.ls().srl && cfg.ls().srl.cards && cfg.ls().srl.cards[cfg.no ? cfg.no() : 0];
+  const has = o => o && Object.values(o).some(v => Array.isArray(v) ? v.some(x => x !== '' && x !== undefined) : !!v);
+  $('kpEmo') && $('kpEmo').classList.toggle('has', !!(D && has(D.emotionen)));
+  $('kpMot') && $('kpMot').classList.toggle('has', !!(D && (has({ a: D.motivation.uninteressant, b: D.motivation.schwer, c: D.motivation.nachher })))); }
+function srlButtons() {
+  const top = document.querySelector('.top'), dots = $('dots'); if (!top || $('kpEmo')) return;
+  const w = document.createElement('div'); w.className = 'kp-srlbtns';
+  w.innerHTML = `<button type="button" id="kpEmo" aria-label="${POSTER.emo.titel}" title="${POSTER.emo.titel}"><img src="${srlBase()}emotionen.png" alt=""></button>` +
+                `<button type="button" id="kpMot" aria-label="${POSTER.mot.titel}" title="${POSTER.mot.titel}"><img src="${srlBase()}motivation.png" alt=""></button>`;
+  top.insertBefore(w, dots || top.querySelector('.nav'));
+  $('kpEmo').onclick = () => srlOpen('emo'); $('kpMot').onclick = () => srlOpen('mot');
+  setTimeout(srlMarks, 600);
+}
+KP.srlOpen = srlOpen;
 KP.go = (i, play) => go(i, play);
 KP.solved = solved;
 KP.done = () => { if (idx >= steps().length - 1) { phase = 'ende'; ui(); } };

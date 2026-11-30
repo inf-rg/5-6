@@ -1485,7 +1485,8 @@ let step=0;
 /* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
 KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
   onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
-  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;},
+  ls:()=>LS,save:()=>lsTouch(),no:()=>THIS,done:()=>!!(LS.cards[THIS]&&LS.cards[THIS].done)});
 function go(i,play=true){KP.go(i,play);}
 function solved(){KP.solved();}
 function setAuto(){}

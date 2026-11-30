@@ -202,7 +202,7 @@ const RISKS=['Strecken richtig messen','Links und rechts verwechseln','Überspie
 const CONF=['','gar nicht','eher nicht','vielleicht','ziemlich','ganz sicher'];
 let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};
 const evoName=()=>LS.evo||'mein Evo';
-const ICON_ZIEL='<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#ffc928"/><circle cx="17" cy="17" r="10" fill="#fff"/><circle cx="17" cy="17" r="5" fill="#f58220"/><path d="M17 17l12-12M24 4.5h5v5" fill="none" stroke="#12355b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_ZIEL='<img src="../assets/srl/ziel.png" width="40" height="40" alt="Ziel setzen">';
 function chips(list,sel,key){return `<div class="chips" data-k="${key}">${list.map((t,i)=>`<button type="button" data-i="${i}" class="${sel.includes(i)?'on':''}">${t}</button>`).join('')}</div>`;}
 function renderPlan(){
   const p=plan,pg=p.page;
@@ -344,7 +344,8 @@ let step=0;
 /* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
 KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
   onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
-  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;},
+  ls:()=>LS,save:()=>lsTouch(),no:()=>THIS,done:()=>!!(LS.cards[THIS]&&LS.cards[THIS].done)});
 function go(i,play=true){KP.go(i,play);}
 function solved(){KP.solved();}
 function setAuto(){}
