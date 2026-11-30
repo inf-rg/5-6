@@ -92,7 +92,9 @@ const CSS = `
 .kp-srl textarea:disabled{background:rgba(255,255,255,.45);color:#888}
 .kp-srl .chips{display:flex;flex-wrap:wrap;gap:5px}
 .kp-srl .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 10px;font:700 13.5px Nunito,sans-serif;cursor:pointer}
-.kp-srl .chips button.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+.kp-srl .chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
+.kp-srl .chips button.pos{border-color:#7fbf95}
+.kp-srl .chips button.pos.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
 .kp-srl .after{margin-top:auto;border-top:1px dashed #7a8899;padding-top:6px}
 .kp-srl .after b{font:700 15.5px Calibri,Carlito,Nunito,sans-serif;text-decoration:underline}
 .kp-srl .ft{height:30px;display:flex;align-items:center;padding:0 16px;font:700 13px Nunito,sans-serif;color:#2f7a4b;border-top:1px solid #ddd}
@@ -263,7 +265,8 @@ const POSTER = {
     b: { h: 'Aufgabe zu schwer?', q: ['Was genau macht die Aufgabe für mich so schwer?', 'Kann ich die Aufgabe in Teilaufgaben zerlegen?', 'Welche weiteren Vorteile hätte es für mich, wenn ich die Aufgabe löse?'] },
     nach: 'Habe ich mich genug motiviert oder wie geht es beim nächsten Mal besser?' }
 };
-const ABLENKUNG = ['Evo macht nicht, was ich will', 'Es ist laut', 'Ich komme nicht weiter', 'Jemand stört mich', 'Ich bin müde'];
+const ABLENKUNG = ['Evo macht nicht, was ich will', 'Es ist laut', 'Ich komme nicht weiter', 'Jemand stört mich', 'Ich bin müde', 'Ich bin nicht abgelenkt.', 'Ich bin konzentriert.'];
+const POSITIV = [5, 6];   /* positive Aussagen schließen die Ablenkungen aus und umgekehrt */
 const srlBase = () => (cfg.assets || '../assets/srl/');
 function srlData() {
   const LS = cfg.ls && cfg.ls(); if (!LS) return null;
@@ -283,8 +286,8 @@ function srlOpen(kind) {
   if (kind === 'emo') {
     const e = d.emotionen;
     body = `<div class="col"><h4>${P.a.h}</h4><div class="lead">${P.a.lead}</div>
-      <div class="q">Was ärgert oder lenkt dich gerade ab?</div>
-      <div class="chips" data-k="ablenkung">${ABLENKUNG.map((t, i) => `<button type="button" data-i="${i}" class="${e.ablenkung.includes(i) ? 'on' : ''}">${t}</button>`).join('')}</div>
+      <div class="q">Gibt es etwas, was dich ablenkt oder ärgert?</div>
+      <div class="chips" data-k="ablenkung">${ABLENKUNG.map((t, i) => `<button type="button" data-i="${i}" class="${e.ablenkung.includes(i) ? 'on' : ''}${POSITIV.includes(i) ? ' pos' : ''}">${t}</button>`).join('')}</div>
       <div class="q">Worauf lenkst du jetzt deine Aufmerksamkeit?</div><textarea data-f="fokus" rows="3" maxlength="300" placeholder="Ich denke jetzt an …">${escH(e.fokus)}</textarea></div>
      <div class="col"><h4>${P.b.h}</h4><div class="lead">${P.b.lead}</div>
       <div class="q">Was machst du beim nächsten Mal schon vorher anders?</div><textarea data-f="vorher" rows="4" maxlength="300" placeholder="Beim nächsten Mal …">${escH(e.vorher)}</textarea></div>`;
@@ -306,7 +309,9 @@ function srlOpen(kind) {
   el.addEventListener('click', ev => {
     if (ev.target === el || ev.target.closest('#kpSrlX')) { srlClose(); return; }
     const c = ev.target.closest('.chips button'); if (!c) return; const D = srlData(); if (!D) return;
-    const a = D.emotionen.ablenkung, i = +c.dataset.i, j = a.indexOf(i); if (j < 0) a.push(i); else a.splice(j, 1); c.classList.toggle('on'); saved(); });
+    const a = D.emotionen.ablenkung, i = +c.dataset.i, j = a.indexOf(i);
+    if (j < 0) { const pos = POSITIV.includes(i); for (let k = a.length - 1; k >= 0; k--) if (POSITIV.includes(a[k]) !== pos) a.splice(k, 1); a.push(i); } else a.splice(j, 1);
+    c.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', a.includes(+b.dataset.i))); saved(); });
 }
 function srlClose() { const el = $('kpSrl'); if (el) el.remove(); if (srlWasPlaying) setPlaying(true); srlWasPlaying = false; }
 function srlMarks() { const D = cfg.ls && cfg.ls() && cfg.ls().srl && cfg.ls().srl.cards && cfg.ls().srl.cards[cfg.no ? cfg.no() : 0];
