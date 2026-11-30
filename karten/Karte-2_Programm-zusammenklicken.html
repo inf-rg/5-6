@@ -1101,7 +1101,7 @@ const STEPS=[
    Object.assign(Ex,{on:true,set:0,k:0,placed:false,done:false});exRender();}},
  {h:'Übung 1 geschafft!',
   x:'Dein Programm ist komplett: Evo fährt 4 Schritte vor, leuchtet rot, wartet 3 Sekunden, spielt »happy« und fährt 4 Schritte zurück.',
-  run:async t=>{setup(2);buildUpTo(5);simShow('ex1');simRun();}},
+  run:async t=>{setup(2);buildUpTo(5);simShow('ex1');await simRun();}},
  {h:'Neuer Befehl: rotate',
   x:'Mit »rotate« dreht sich Evo auf der Stelle. Im Auswahlmenü wählst du Richtung und Winkel: »slight« bedeutet 45°, ohne Zusatz sind es 90°, »u-turn« ist eine Wende um 180°.',
   run:async t=>{setup(2);simShow('rot');$('simplay').style.display='none';
@@ -1112,14 +1112,14 @@ const STEPS=[
    $('simplay').style.display='';}},
  {h:'Rechts – aus Sicht des Evo',
   x:'Links und rechts gelten immer aus Sicht des Evo. Fährt er auf dich zu, sieht eine Rechtsdrehung für dich wie eine Linksdrehung aus. Stell dir vor, du sitzt im Evo.',
-  run:async t=>{setup(2);simShow('face');cur.classList.add('hide');faceDemo();}},
+  run:async t=>{setup(2);simShow('face');cur.classList.add('hide');await faceDemo();}},
  {h:'Jetzt du! – Um die Ecke',task:true,
   x:'Baue ein neues Programm. Öffne die passende Kategorie, tippe den Befehl an und stelle ihn richtig ein.',
   run:async t=>{setup(2);St.free=true;ed.classList.add('free');cur.classList.add('hide');
    Object.assign(Ex,{on:true,set:1,k:0,placed:false,done:false});exRender();}},
  {h:'Übung 2 geschafft!',
   x:'Evo fährt 4 Schritte vor, biegt rechts ab, fährt 3 Schritte, leuchtet grün, wendet und fährt zurück zur Ecke. Die orange Spur zeigt seinen Weg.',
-  run:async t=>{setup(2);buildUpTo(6,PROG2);simShow('ex2');simRun();}}
+  run:async t=>{setup(2);buildUpTo(6,PROG2);simShow('ex2');await simRun();}}
 ];
 
 /* ---------- Alle Lernkarten (hier neue Karten ergänzen) ---------- */

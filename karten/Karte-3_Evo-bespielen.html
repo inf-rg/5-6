@@ -1157,7 +1157,7 @@ async function simRun(){const k=++simTok;simReset();$('simbox').classList.remove
     }
     await simPause(500,k);mark(-1);$('simbox').classList.add('done');
   }catch(e){}}
-$('simplay').onclick=()=>{if(simScene==='ex1'||simScene==='ex2')simRun();else if(simScene==='face')faceDemo();};
+$('simplay').onclick=()=>{if(simScene==='ex1'||simScene==='ex2'||simScene==='table')simRun();else if(simScene==='face')faceDemo();};
 /* Vorführung: »right« von vorn gesehen */
 async function faceDemo(){const k=++simTok;simReset();$('simbox').classList.remove('done');
   try{await simWait(600,k);await simRotate(90,k,true,'»rotate right« – für dich sieht es nach links aus');await simWait(1800,k);
@@ -1301,7 +1301,7 @@ const STEPS_L=[
  {h:'Programm starten',
   x:'Stelle Evo auf den Tisch und drücke zweimal kurz auf die Ein-/Aus-Taste. Evo führt jetzt dein Programm aus.',
   run:async t=>{setup(2);prog();simShow('table');cur.classList.add('hide');const k=simTok;
-   try{await simWait(500,k);await pressBtn('2× kurz',500,k);await simWait(250,k);await pressBtn('2× kurz',500,k);simRun();}catch(e){}}},
+   try{await simWait(500,k);await pressBtn('2× kurz',500,k);await simWait(250,k);await pressBtn('2× kurz',500,k);await simRun();}catch(e){}}},
  {h:'Teste dich',task:true,
   x:'Du hast Evo auf dem Bildschirm kalibriert, aber er blinkt rot. Was tust du?',
   run:async t=>{setup(2);prog();cur.classList.add('hide');
@@ -1333,7 +1333,7 @@ const STEPS_B=[
  {h:'Übertragen und prüfen',
   x:'Klicke auf »Run Program«. Dein Evo führt das Programm sofort aus. Fährt stattdessen ein anderer Evo los, hast du den falschen Namen gewählt: Verbindung trennen und neu wählen.',
   run:async t=>{setup(2);prog();simShow('table');sticker=STICKER;lens=false;ui(PANEL('conn'));await sleep(500,t);
-   await move($('runBtn'),t);await click(t);ui('');cur.classList.add('hide');simRun();}},
+   await move($('runBtn'),t);await click(t);ui('');cur.classList.add('hide');await simRun();}},
  {h:'Teste dich',task:true,
   x:'An der Seite deines Evo klebt die Nummer 07. Welchen Evo wählst du in der Liste?',
   run:async t=>{setup(2);simShow('side3');sticker=7;simModel.setTopLight('#00c8c8');cur.classList.add('hide');
@@ -1354,7 +1354,7 @@ const INTRO={h:'Zwei Wege zum Evo',
    $('extra').onclick=e=>{const b=e.target.closest('[data-p]');if(b){$('extra').onclick=null;setPath(b.dataset.p);go(1);}};}};
 const OUTRO={h:'Geschafft!',
   x:'Du weißt jetzt, wie dein Programm auf den Evo kommt. Probiere bei Gelegenheit auch den anderen Weg aus – du findest ihn in Schritt 1.',
-  run:async t=>{setup(2);prog();simShow('table');sticker=path==='bt'?STICKER:null;lens=false;simRun();}};
+  run:async t=>{setup(2);prog();simShow('table');sticker=path==='bt'?STICKER:null;lens=false;await simRun();}};
 let STEPS=[INTRO];
 function setPath(p){path=p;STEPS=[INTRO,...(p==='light'?STEPS_L:STEPS_B),OUTRO];
   $('dots').innerHTML=STEPS.map((_,i)=>`<button data-s="${i}" aria-label="Schritt ${i+1}"></button>`).join('');}
