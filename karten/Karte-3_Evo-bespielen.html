@@ -1022,7 +1022,7 @@ function exPick(b){
 const isCurrent=el=>Ex.placed&&el===$('wsb').children[X().todo[Ex.k].p];
 $('wsb').addEventListener('click',e=>{
   if(!Ex.on||Ex.done)return;
-  const blkEl=e.target.closest('.blk'),cr=blkEl&&colorRect(blkEl);
+  const blkEl=e.target.closest('.blk'),cr=blkEl&&/colou?r/i.test(blkEl.dataset.b||'')&&colorRect(blkEl);
   /* Farbfeld über die Position erkennen: der Blocktext (mit Leerzeichen am Ende) liegt über dem Farbfeld */
   const inCr=cr&&(()=>{const q=cr.getBoundingClientRect(),m=6;return e.clientX>=q.left-m&&e.clientX<=q.right+m&&e.clientY>=q.top-m&&e.clientY<=q.bottom+m;})();
   if(inCr){ /* Farbfeld: Farbauswahl wie in OzoBlockly */
