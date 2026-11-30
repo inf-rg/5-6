@@ -164,9 +164,9 @@ $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[
 
 /* ---------- Karnevals-Evo: tanzt einmal um den Block (3D-Modell aus evo-sim.js) ---------- */
 const DANCE={on:false};
-const PATH=[[62,345],[470,345],[470,118],[275,118],[275,345],[62,345]];   /* Papier-Pixel: Start → um den Block → Start */
+const PATH=[[62,345],[470,345],[470,118],[275,118],[275,262],[62,345]];   /* Papier-Pixel: Start → um den Block → schräg zurück zum Start */
 /* Bewegungsart je Strecke: Zickzack, Welle (»skate«) oder gerade mit Wackeln */
-const SEGTYPE=['zig','wave','line','wave','zig'];
+const SEGTYPE=['zig','wave','zig','wave','wave'];   /* keine geraden Strecken: die Spur ist immer zackig oder kurvig */
 function segShape(a,b,type){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
   const P=type==='zig'?70:110,n=Math.max(1,Math.round(L/P)),amp=type==='zig'?17:15;
   const off=s=>type==='zig'?amp*2/Math.PI*Math.asin(Math.sin(2*Math.PI*s*n/L)):type==='wave'?amp*Math.sin(2*Math.PI*s*n/L):0;
