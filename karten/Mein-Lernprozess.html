@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernkarte: Mein Lernprozess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* SRL-Karte »Mein Lernprozess«: Ziel setzen in der Mitte, begleitet von Emotionen (links) und Motivation (rechts) – Aufbau und Symbole wie auf dem SRL-Poster. */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+/* Kopf */
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:#7fc4ea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}.burger.open i{background:var(--deep)}
+.burger:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:#eef3f8}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a.cur .n{background:var(--acc);color:var(--deep)}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .st.work{background:#f58220}
+#cards a .tt{flex:1}
+#cards a em{font-style:normal;font-size:12px;font-weight:800;color:#b35c00;background:#ffe7cf;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#cards .lsbar{display:flex;gap:6px;margin:8px 4px 4px;border-top:1px solid #e3e9f0;padding-top:10px}
+#cards .lsbar button{flex:1;min-height:40px;border:0;border-radius:9px;background:#7fc4ea;color:var(--deep);font:800 14px Nunito,sans-serif;cursor:pointer}
+#cards .lsinfo{padding:4px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+#cards .lsreset{margin:4px 8px 2px;border:0;background:none;color:#a33;font:800 12.5px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+#cards .soon{padding:8px 10px 6px;font-size:13.5px;color:#7a8899;font-weight:700}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+.dots{display:flex;gap:5px}
+.dots button{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--acc);border-color:var(--acc)}
+.dots button.done{background:rgba(255,255,255,.55)}
+
+.top .savestate{margin-left:auto;font:800 13px Nunito,sans-serif;color:#bfe9c9}
+#ed{position:absolute;left:14px;top:70px;width:996px;height:684px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #1b1e25;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
+.side{position:absolute;top:88px;width:286px;height:584px;border:1px solid #222;display:flex;flex-direction:column}
+.side.emo{left:10px;background:#f2dcdb}.side.mot{right:10px;background:#dce6f2}
+.side h2{margin:0;color:#fff;font:700 22px Calibri,Carlito,Nunito,sans-serif;padding:8px 12px;flex:none}
+.side.emo h2{background:#943634}.side.mot h2{background:#215968}
+.side .pico{position:absolute;top:-80px;width:66px;height:66px}
+.side.emo .pico{left:4px}.side.mot .pico{right:4px}
+.side .arrow{position:absolute;top:-62px;width:96px;height:62px}
+.side.emo .arrow{left:178px}.side.mot .arrow{right:178px}
+.side .body{padding:10px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.q{font:700 16px Calibri,Carlito,Nunito,sans-serif}
+.faces{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.faces button{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;opacity:.55}
+.faces button.on{opacity:1;box-shadow:0 0 0 3px #943634}
+.faces button svg{width:44px;height:44px;display:block}
+.lbl{flex-basis:100%;font:700 13.5px Nunito,sans-serif;color:#555;min-height:17px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 9px;font:700 13px Nunito,sans-serif;cursor:pointer}
+.chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
+.chips button.pos{border-color:#7fbf95}.chips button.pos.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+.tip{font-size:14.5px;line-height:1.3}
+.tip textarea,.motq textarea,#ziel,.teil input{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 14.5px Nunito,sans-serif;resize:none;background:#fff;margin-top:5px;-webkit-user-select:text;user-select:text}
+.scale{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.scale button{width:40px;height:40px;border-radius:50%;border:2px solid #215968;background:#fff;color:#215968;font:900 16px Nunito,sans-serif;cursor:pointer}
+.scale button.on{background:#215968;color:#fff}
+.motq .mh{font:700 15.5px Calibri,Carlito,Nunito,sans-serif;margin-top:6px}
+.motq .mq{font:700 14.5px/1.25 Calibri,Carlito,Nunito,sans-serif}
+.motq em{font-style:normal;color:#215968;display:block}
+.mid{position:absolute;left:316px;top:10px;width:362px;height:662px;border:3px dashed #111;border-radius:44px;box-sizing:border-box;padding:12px 20px 14px;display:flex;flex-direction:column;gap:6px;background:#fff}
+.mid h2{margin:0;text-align:center;font:700 30px Calibri,Carlito,Nunito,sans-serif;letter-spacing:.3px}
+.mid .for{font:700 14px Nunito,sans-serif;color:#333;display:flex;flex-direction:column;gap:3px}
+.mid select{height:34px;border:1.5px solid #9aa7b6;border-radius:8px;font:800 14.5px Nunito,sans-serif;padding:0 8px;background:#fff}
+.stage1{display:flex;gap:10px;align-items:center;margin-top:4px}
+.stage1 img{width:58px;height:58px;flex:none}
+.stage1 b{display:block;font:700 22px Calibri,Carlito,Nunito,sans-serif}
+.stage1 small{display:block;font:700 14px/1.2 Calibri,Carlito,Nunito,sans-serif}
+.err{display:none;color:#b3261e;font:800 13px Nunito,sans-serif}.err.on{display:block}
+.tl{font:700 15px Calibri,Carlito,Nunito,sans-serif;margin-top:2px}
+.teil label{display:flex;align-items:center;gap:6px}.teil label span{font:900 14px Nunito,sans-serif;width:16px}
+.teil input{margin-top:3px;padding:4px 8px}
+.check{display:flex;flex-direction:column;gap:3px}
+.check button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:2px 0;font:600 13.5px/1.2 Nunito,sans-serif;color:#111;cursor:pointer}
+.check .bx{width:22px;height:22px;flex:none;border:2px solid #555;border-radius:5px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:#fff;background:#fff}
+.check button.on .bx{background:#2f9e55;border-color:#2f9e55}
+.cycle{display:flex;justify-content:space-between;gap:4px;margin-top:2px;opacity:.55}
+.cycle span{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px/1.1 Calibri,Carlito,Nunito,sans-serif;text-align:center;width:33%}
+.cycle img{width:34px;height:34px}
+.go{margin-top:auto;height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+#cards .lsinfo{padding:6px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">SRL</span>
+    <h1>Mein Lernprozess</h1>
+    <span class="savestate" id="saveState">Wird automatisch gespeichert</span>
+  </div>
+  <nav id="cards" aria-label="Lernkarten"></nav>
+
+  <div id="ed">
+    <!-- links: Meine Emotionen steuern -->
+    <section class="side emo" aria-label="Meine Emotionen steuern">
+      <img class="pico" src="../assets/srl/emotionen.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M8 68 C18 30 40 16 78 18" fill="none" stroke="#943634" stroke-width="14" stroke-linecap="butt"/><path d="M74 2 L106 19 L76 36 Z" fill="#943634"/></svg>
+      <h2>Meine Emotionen steuern</h2>
+      <div class="body">
+        <div class="q">Wie fühlst du dich gerade?</div>
+        <div class="faces" id="faces" role="radiogroup" aria-label="Wie fühlst du dich gerade?"></div>
+        <div class="q">Gibt es etwas, was dich ablenkt oder ärgert?</div>
+        <div class="chips" id="ablenkung"></div>
+        <div class="tip" id="emoTip"></div>
+      </div>
+    </section>
+
+    <!-- Mitte: Mein Lernprozess -->
+    <section class="mid" aria-label="Mein Lernprozess">
+      <h2>MEIN LERNPROZESS</h2>
+      <label class="for">Für welche Aufgabe? <select id="task"></select></label>
+      <div class="stage1">
+        <img src="../assets/srl/ziel.png" alt="Ziel setzen">
+        <div><b>Ziel setzen</b><small>(gute Ziele sind: individuell, in Teilziele einteilbar, realistisch, nicht zu leicht)</small></div>
+      </div>
+      <textarea id="ziel" rows="2" maxlength="300" placeholder="Mein Ziel: Ich möchte …"></textarea>
+      <div class="err" id="eZiel">Schreib dein Ziel auf.</div>
+      <div class="teil" id="teil"></div>
+      <div class="check" id="check"></div>
+      <div class="cycle" aria-hidden="true">
+        <span><img src="../assets/srl/strategie.png" alt="">Lernstrategie anwenden</span>
+        <span><img src="../assets/srl/ueberpruefen.png" alt="">Überprüfen</span>
+        <span><img src="../assets/srl/reagieren.png" alt="">Reagieren</span>
+      </div>
+      <button type="button" class="go" id="goBtn">Ziel gesetzt – los geht's ›</button>
+    </section>
+
+    <!-- rechts: Meine Motivation steuern -->
+    <section class="side mot" aria-label="Meine Motivation steuern">
+      <img class="pico" src="../assets/srl/motivation.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M102 68 C92 30 70 16 32 18" fill="none" stroke="#215968" stroke-width="14"/><path d="M36 2 L4 19 L34 36 Z" fill="#215968"/></svg>
+      <h2>Meine Motivation steuern</h2>
+      <div class="body">
+        <div class="q">Wie viel Lust hast du auf die Aufgabe?</div>
+        <div class="scale" id="lust" role="radiogroup" aria-label="Lust auf die Aufgabe"></div>
+        <div class="q">Wie schwer findest du die Aufgabe?</div>
+        <div class="scale" id="schwer" role="radiogroup" aria-label="Wie schwer"></div>
+        <div class="motq" id="motQ"></div>
+      </div>
+    </section>
+  </div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+/* ---------- Alle Lernkarten ---------- */
+const CARDS=[
+ {n:1,title:'Stufen umschalten',url:'Karte-1_Stufen-umschalten.html'},
+ {n:2,title:'Programm zusammenklicken',url:'Karte-2_Programm-zusammenklicken.html'},
+ {n:3,title:'Programm auf Evo überspielen',url:'Karte-3_Programm-ueberspielen.html'},
+ {n:4,title:'Erste Map: Mein Block',url:'Karte-4_Erste-Map.html'},
+ {n:5,title:'Karnevalsfahrt um den Block',url:'Karte-5_Karnevalsfahrt.html'},
+ {n:6,title:'Mein Block mit Straße',url:'Karte-6_Mein-Block-Strasse.html'},
+ {n:7,title:'Zum Training',url:'Karte-7_Zum-Training.html'},
+ {n:8,title:'Aufs Dach',url:'Karte-8_Aufs-Dach.html'},
+ {n:9,title:'Bleib im Gehege',url:'Karte-9_Bleib-im-Gehege.html'},
+ {n:10,title:'Pylonen-Parcours',url:'Karte-10_Pylonen-Parcours.html'},
+ {n:11,title:'Fehlersuche',url:'Karte-11_Fehlersuche.html'},
+ {n:12,title:'Rennstrecke',url:'Karte-12_Rennstrecke.html'}
+];
+const THIS='L';
+
+/* ---------- Inhalte (Texte und Fragen wie auf dem SRL-Poster) ---------- */
+const FACES=[['ganz schlecht','M14 30 Q22 22 30 30'],['eher schlecht','M14 29 Q22 25 30 29'],['geht so','M14 27 L30 27'],['eher gut','M14 25 Q22 29 30 25'],['richtig gut','M13 24 Q22 33 31 24']];
+const ABLENKUNG=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.'];
+const POSITIV=[5,6];
+const KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
+const LUST=['gar keine','wenig','geht so','Lust','große Lust'];
+const SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
+const MOTQ={uninteressant:'Wie fühle ich mich, wenn ich die Aufgabe erfolgreich erledigt habe?',schwer:'Kann ich die Aufgabe in Teilaufgaben zerlegen?'};
+
+/* ---------- Lernstand (gemeinsam mit allen Karten) ---------- */
+const LS_KEY='ozobot-lernstand';
+let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
+try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
+const mapCards=()=>CARDS.filter(c=>typeof c.n==='number'&&c.n>=4);
+let task=(()=>{const q=new URLSearchParams(location.search).get('karte');if(q&&mapCards().some(c=>c.n===+q))return +q;
+  const c=LS.current&&LS.current.card;return mapCards().some(x=>x.n===c)?c:4;})();
+function D(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
+  const d=LS.srl.cards[task]||(LS.srl.cards[task]={});
+  d.emotionen=d.emotionen||{ablenkung:[],fokus:'',vorher:''};
+  d.motivation=d.motivation||{uninteressant:['','',''],schwer:['','',''],nachher:''};
+  d.ziel=d.ziel||{text:'',teilziele:['','',''],kriterien:[],gesetztAm:null};
+  d.einschaetzung=d.einschaetzung||{gefuehl:0,lust:0,schwierigkeit:0,am:null};
+  return d;}
+function store(){D().einschaetzung.am=new Date().toISOString();try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
+  $('saveState').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+/* ---------- Darstellung ---------- */
+function render(){
+  const d=D(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
+  $('task').innerHTML=mapCards().map(c=>`<option value="${c.n}"${c.n===task?' selected':''}>Karte ${c.n}: ${c.title}</option>`).join('');
+  $('faces').innerHTML=FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
+    `<span class="lbl">${s.gefuehl?FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
+  $('ablenkung').innerHTML=ABLENKUNG.map((t,i)=>`<button type="button" data-i="${i}" class="${e.ablenkung.includes(i)?'on':''}${POSITIV.includes(i)?' pos':''}">${t}</button>`).join('');
+  const neg=e.ablenkung.some(i=>!POSITIV.includes(i));
+  $('emoTip').innerHTML=neg?`<b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
+      <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea>`:
+    (s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
+      <textarea data-f="vorher" rows="2" maxlength="300" placeholder="Damit es mir besser geht, …">${esc(e.vorher)}</textarea>`:'');
+  const scale=(arr,val,key)=>arr.map((l,i)=>`<button type="button" data-k="${key}" data-v="${i+1}" class="${val===i+1?'on':''}" role="radio" aria-checked="${val===i+1}" title="${l}">${i+1}</button>`).join('')+`<span class="lbl">${val?arr[val-1]:'&nbsp;'}</span>`;
+  $('lust').innerHTML=scale(LUST,s.lust,'lust');$('schwer').innerHTML=scale(SCHWER,s.schwierigkeit,'schwierigkeit');
+  let mq='';
+  if(s.lust&&s.lust<=2)mq+=`<div class="mh">AUFGABE UNINTERESSANT?</div><div class="mq">1. ${MOTQ.uninteressant}</div><textarea data-g="uninteressant" data-i="0" rows="2" maxlength="300">${esc(m.uninteressant[0])}</textarea>`;
+  if(s.schwierigkeit>=4)mq+=`<div class="mh">AUFGABE ZU SCHWER?</div><div class="mq">2. ${MOTQ.schwer} <em>Nutze die Teilziele in der Mitte!</em></div><textarea data-g="schwer" data-i="1" rows="2" maxlength="300">${esc(m.schwer[1])}</textarea>`;
+  $('motQ').innerHTML=mq;
+  $('ziel').value=z.text;
+  $('teil').innerHTML='<div class="tl">Meine Teilziele</div>'+[0,1,2].map(i=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i])}" placeholder="${['Zuerst …','Dann …','Zum Schluss …'][i]}"></label>`).join('');
+  $('check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b> – ${t}</span></button>`).join('');
+  const c=mapCards().find(x=>x.n===task);$('goBtn').textContent=`Ziel gesetzt – los geht's mit Karte ${task} ›`;
+}
+/* ---------- Eingaben ---------- */
+$('ed').addEventListener('input',ev=>{const t=ev.target,d=D();
+  if(t.id==='ziel'){d.ziel.text=t.value;$('eZiel').classList.remove('on');}
+  else if(t.dataset.t!==undefined)d.ziel.teilziele[+t.dataset.t]=t.value;
+  else if(t.dataset.f)d.emotionen[t.dataset.f]=t.value;
+  else if(t.dataset.g)d.motivation[t.dataset.g][+t.dataset.i]=t.value;
+  else return;store();});
+$('ed').addEventListener('click',ev=>{const d=D();let b;
+  if(b=ev.target.closest('#faces button')){d.einschaetzung.gefuehl=+b.dataset.v;store();render();return;}
+  if(b=ev.target.closest('#ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
+    if(j<0){const pos=POSITIV.includes(i);for(let k=a.length-1;k>=0;k--)if(POSITIV.includes(a[k])!==pos)a.splice(k,1);a.push(i);}else a.splice(j,1);store();render();return;}
+  if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;store();render();return;}
+  if(b=ev.target.closest('#check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();store();render();return;}
+  if(ev.target.closest('#goBtn')){if(d.ziel.text.trim().length<5){$('eZiel').classList.add('on');$('ziel').focus();return;}
+    d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();store();const c=CARDS.find(x=>x.n===task);if(c)location.href=c.url;}});
+$('task').onchange=e=>{task=+e.target.value;render();};
+
+/* ---------- Kartenmenü (wie in den anderen Karten) ---------- */
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function renderCards(msg){
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
+    '<a href="#" class="cur"><span class="n"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
+    `<div class="lsinfo">${msg||'Deine Eingaben werden mit »Lernstand speichern« in jeder Karte gesichert.'}</div>`;}
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
+$('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
+$('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();render();
+}
+</script>
+</body>
+</html>

@@ -9,6 +9,7 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | Datei | Inhalt |
 |---|---|
 | `index.html` | Willkommenskarte: Begrüßung, Auswahl des Evo (Ozobot01–18), Übersicht der Karten, Bedienungshilfe |
+| `karten/Mein-Lernprozess.html` | SRL-Karte »Mein Lernprozess«: Ziel setzen (Mitte), begleitet von Emotionen (links) und Motivation (rechts) – wie das SRL-Poster; wählbar für jede Map-Karte (`?karte=n`) |
 | `karten/Karte-1_Stufen-umschalten.html` | Karte 1: Stufen im Editor umschalten |
 | `karten/Karte-2_Programm-zusammenklicken.html` | Karte 2: Ein Programm aus Blöcken zusammenklicken |
 | `karten/Karte-3_Programm-ueberspielen.html` | Karte 3: Programm auf Evo überspielen |

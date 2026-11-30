@@ -181,3 +181,8 @@ In jeder Karte stehen in der Titelleiste die beiden Poster-Symbole (Masken, Arm)
 
 Antworten: `srl.cards[n].emotionen` / `srl.cards[n].motivation` im Lernstand. Symbole: `assets/srl/` (aus dem Poster des Rhein-Gymnasiums).
 
+### Karte »Mein Lernprozess« (zentral, vor jeder Map)
+
+Aufbau wie das Poster: In der Mitte **Mein Lernprozess** mit »Ziel setzen« (Ziel, drei Teilziele, Selbstcheck an den Poster-Kriterien individuell · in Teilziele einteilbar · realistisch · nicht zu leicht; die weiteren Stationen Lernstrategie, Überprüfen, Reagieren sind als Ausblick zu sehen). Links begleitend **Meine Emotionen steuern** (Gefühl in fünf Stufen, Ablenkungen und positive Aussagen; je nach Antwort Aufmerksamkeitssteuerung oder Situationsauswahl), rechts **Meine Motivation steuern** (Lust und Schwierigkeit 1–5; bei wenig Lust Poster-Frage »Aufgabe uninteressant?«, bei großer Schwierigkeit »Aufgabe zu schwer?« mit Verweis auf die Teilziele).
+Erreichbar über das Kartenmenü und über den Knopf oben auf jeder Map-Karte. Daten: `srl.cards[n].ziel`, `.einschaetzung`, `.emotionen`, `.motivation` – dieselben Felder wie die Poster-Seiten in den Karten.
+
