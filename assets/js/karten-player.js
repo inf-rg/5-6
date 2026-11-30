@@ -71,10 +71,10 @@ const CSS = `
 
 /* ---------- SRL-Poster: Emotionen und Motivation steuern (Symbolik wie auf dem Poster) ---------- */
 .kp-srlbtns{display:flex;gap:6px;margin-right:2px}
-.kp-srlbtns button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.75);padding:0;background:#e3b81f;cursor:pointer;overflow:hidden;display:grid;place-items:center}
-.kp-srlbtns button img{width:38px;height:38px;display:block}
+.kp-srlbtns button{height:38px;border-radius:19px;border:2px solid rgba(255,255,255,.75);padding:0 12px 0 0;background:#e3b81f;cursor:pointer;display:flex;align-items:center;gap:4px;font:900 14px Nunito,sans-serif;color:#12355b;white-space:nowrap}
+.kp-srlbtns button[hidden]{display:none}
+.kp-srlbtns button img{width:34px;height:34px;display:block}
 .kp-srlbtns button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
-.kp-srlbtns button.has::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:#3ddc84;border:2px solid #12355b;margin:26px 0 0 26px}
 .kp-srl{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:70;background:rgba(13,22,34,.6);display:grid;place-items:center}
 .kp-srl .sheet{position:relative;width:930px;height:672px;background:#fff;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
 .kp-srl .hdr{display:flex;align-items:center;gap:14px;color:#fff;padding:0 18px 0 92px;height:52px;font:700 28px Calibri,Carlito,Nunito,sans-serif;border-radius:6px 6px 0 0}
@@ -314,19 +314,18 @@ function srlOpen(kind) {
     c.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', a.includes(+b.dataset.i))); saved(); });
 }
 function srlClose() { const el = $('kpSrl'); if (el) el.remove(); if (srlWasPlaying) setPlaying(true); srlWasPlaying = false; }
-function srlMarks() { const D = cfg.ls && cfg.ls() && cfg.ls().srl && cfg.ls().srl.cards && cfg.ls().srl.cards[cfg.no ? cfg.no() : 0];
-  const has = o => o && Object.values(o).some(v => Array.isArray(v) ? v.some(x => x !== '' && x !== undefined) : !!v);
-  $('kpEmo') && $('kpEmo').classList.toggle('has', !!(D && has(D.emotionen)));
-  $('kpMot') && $('kpMot').classList.toggle('has', !!(D && (has({ a: D.motivation.uninteressant, b: D.motivation.schwer, c: D.motivation.nachher })))); }
+function srlMarks() { srlRefresh(); }
+/* Knopf »Mein Lernprozess & Plan«: erscheint erst, wenn die Karte meldet, dass beide Formulare ausgefüllt sind */
+function srlRefresh() { const b = $('kpLP'); if (!b) return; const on = !!(cfg.srlShow && cfg.srlShow()); b.hidden = !on; }
 function srlButtons() {
-  const top = document.querySelector('.top'), dots = $('dots'); if (!top || $('kpEmo')) return;
+  const top = document.querySelector('.top'), dots = $('dots'); if (!top || $('kpLP') || !cfg.srlShow) return;
   const w = document.createElement('div'); w.className = 'kp-srlbtns';
-  w.innerHTML = `<button type="button" id="kpEmo" aria-label="${POSTER.emo.titel}" title="${POSTER.emo.titel}"><img src="${srlBase()}emotionen.png" alt=""></button>` +
-                `<button type="button" id="kpMot" aria-label="${POSTER.mot.titel}" title="${POSTER.mot.titel}"><img src="${srlBase()}motivation.png" alt=""></button>`;
+  w.innerHTML = `<button type="button" id="kpLP" hidden aria-label="Zurück zu Mein Lernprozess und Plan" title="Mein Lernprozess &amp; Plan"><img src="${srlBase()}ziel.png" alt=""><span>Mein Plan</span></button>`;
   top.insertBefore(w, dots || top.querySelector('.nav'));
-  $('kpEmo').onclick = () => srlOpen('emo'); $('kpMot').onclick = () => srlOpen('mot');
-  setTimeout(srlMarks, 600);
+  $('kpLP').onclick = () => cfg.srlGo && cfg.srlGo();
+  setTimeout(srlRefresh, 400);
 }
+KP.srlRefresh = srlRefresh;
 KP.srlOpen = srlOpen;
 KP.go = (i, play) => go(i, play);
 KP.solved = solved;

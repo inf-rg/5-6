@@ -342,7 +342,7 @@ function renderPlan(){
   $('plan').innerHTML=h;
 }
 function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function planSave(){lsTouch();const s=$('pSaved');if(s)s.textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function planSave(){lsTouch();KP.srlRefresh&&KP.srlRefresh();const s=$('pSaved');if(s)s.textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
 function planCheck(){const z=zielLP(),ok=!!(z&&z.text&&z.text.trim().length>=5);const e=$('eZiel');if(e)e.classList.toggle('on',!ok);return ok;}
 $('plan').addEventListener('input',e=>{const t=e.target;
   if(t.id==='pAufgabe'){plan.aufgabe=t.value;$('eAufgabe').classList.remove('on');}
@@ -378,7 +378,7 @@ function LPD(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
   d.ziel=d.ziel||{text:'',teilziele:['','',''],kriterien:[],gesetztAm:null};
   d.einschaetzung=d.einschaetzung||{gefuehl:0,lust:0,schwierigkeit:0,am:null};
   return d;}
-function lpStore(){LPD().einschaetzung.am=new Date().toISOString();lsTouch();$('lp_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function lpStore(){LPD().einschaetzung.am=new Date().toISOString();lsTouch();KP.srlRefresh&&KP.srlRefresh();$('lp_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
 function lpRender(){
   const d=LPD(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
   $('lp_faces').innerHTML=LP_FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
@@ -514,7 +514,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards
 /* ---------- Schritt-Steuerung (wie in den anderen Karten) ---------- */
 let step=0;
 /* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
-KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+KP.init({steps:()=>STEPS,srlShow:()=>!!(plan.fertig&&((zielLP()||{}).text||'').trim().length>=5),srlGo:()=>go(STEPS.findIndex(x=>x.lp)),bump:()=>++tok,enter:i=>{step=i;lsTouch();},
   onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
   nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;},
   ls:()=>LS,save:()=>lsTouch(),no:()=>THIS,done:()=>!!(LS.cards[THIS]&&LS.cards[THIS].done)});
