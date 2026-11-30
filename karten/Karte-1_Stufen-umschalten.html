@@ -477,7 +477,7 @@ function lsSave(){LS.saved=new Date().toISOString();lsTouch();
   renderCards('Gespeichert als '+f);}
 /* in der Claude-Vorschau: Speichern über die Download-Funktion des Viewers; sonst normaler Download */
 let lsDl=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{lsDl=x;}).catch(()=>{});}catch(e){}
-function lsApply(){const c=LS.cards[THIS];if(c&&c.step){const d=c.data||{};go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
+function lsApply(){const c=LS.cards[THIS];if(c&&c.step){const d=c.data||{};if(!STEPS[c.step]){go(0,false);return;}go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
 async function lsLoadFile(file){
   try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
     LS=o;try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
