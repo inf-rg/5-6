@@ -16,8 +16,22 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `karten/Karte-5_Karnevalsfahrt.html` | Karte 5: Karnevalsfahrt um den Block – tanzen, blinken, Töne (Animation mit dem 3D-Evo) |
 | `karten/maps/` | Map »Mein Block« als Bild (SVG) und zum Drucken (PDF, A4/A3) |
 | `evo-modell/Evo-Modell.html` | Drehbares 3D-Modell des Evo mit Sensoren |
+| `assets/js/karten-player.js` | Gemeinsame Steuerung aller Karten (Player mit Pause, Tempo, Startfenster) |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |
+
+## Bedienung der Karten
+
+Alle Karten nutzen dieselbe Steuerung (`assets/js/karten-player.js`):
+
+- **Start:** Jede Karte beginnt erst nach »Los geht's« (bzw. »Weitermachen« beim gespeicherten Schritt).
+- **Titelleiste:** Schritt zurück · Schritt wiederholen · Pause/Abspielen · Schritt vor · Tempo (1× / 0,7× / 1,4×). Leertaste = Pause.
+- **Arten von Schritten** (Angabe `kind` im Schritt):
+  - `film` (Standard): Animation, dann Lesezeit (Balken unten auf dem Schild), dann automatisch weiter
+  - `halt`: nach der Animation erscheint auf dem Schild der Knopf »Weiter«
+  - `aufgabe` (oder `task:true`): wartet, bis die Aufgabe gelöst ist; danach geht es von selbst weiter
+- **Pause** hält die gemeinsame Kartenuhr an: Animationen, Simulation, Mauszeiger und Lesezeit frieren ein.
+- Nach dem letzten Schritt erscheint »Weiter zur nächsten Karte«.
 
 ## Nutzung
 

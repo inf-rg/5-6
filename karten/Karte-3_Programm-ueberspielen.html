@@ -284,6 +284,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 @keyframes wkPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wk-bubble{animation:none}}
 </style>
+<script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -933,7 +934,7 @@ function setInfo(){}
 
 /* ---------- Zeiger ---------- */
 let tok=0;
-const sleep=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t===tok?res():rej('abbruch'),ms));
+const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 function scale(){return stage.getBoundingClientRect().width/1024;}
 function pt(el,fx=.5,fy=.5){
   const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect(),k=scale();
@@ -1117,7 +1118,7 @@ function simHide(){simTok++;$('wsb').classList.remove('running');[...$('wsb').ch
 function projW(p){const W=simView.cv.clientWidth,H=simView.cv.clientHeight;return simView.project(p,simView.camera(),W,H,Math.min(W,H)*simView.f);}
 function simFrame(){if(!simOn)return;simView.marks=baseMarks.concat(trail);simView.render();const g=simView.ctx;
   /* deutlich sichtbarer Lichtschein um die obere LED */
-  if(simModel.top&&simModel.top!=='#000000'){const s=simView.screenOf([0,21,0.8]),c=simModel.top,pulse=1+.12*Math.sin(performance.now()/180);
+  if(simModel.top&&simModel.top!=='#000000'){const s=simView.screenOf([0,21,0.8]),c=simModel.top,pulse=1+.12*Math.sin(KP.now()/180);
     const rr=parseInt(c.slice(1,3),16),gg=parseInt(c.slice(3,5),16),bb=parseInt(c.slice(5,7),16),R=46*pulse;
     const gr=g.createRadialGradient(s[0],s[1],0,s[0],s[1],R);gr.addColorStop(0,`rgba(${rr},${gg},${bb},.95)`);gr.addColorStop(.35,`rgba(${rr},${gg},${bb},.6)`);gr.addColorStop(1,`rgba(${rr},${gg},${bb},0)`);
     g.fillStyle=gr;g.beginPath();g.arc(s[0],s[1],R,0,7);g.fill();
@@ -1130,24 +1131,24 @@ function simFrame(){if(!simOn)return;simView.marks=baseMarks.concat(trail);simVi
     g.font='900 20px Nunito,sans-serif';g.textAlign='center';g.fillStyle='#fff';g.strokeStyle='#ec4560';g.lineWidth=5;
     const lx=L[0]+(L[0]-s0[0])*.35,ly=L[1]+(L[1]-s0[1])*.35;g.strokeText(deg+'°',lx,ly+7);g.fillStyle='#c41e3a';g.fillText(deg+'°',lx,ly+7);
     if(arc.label){g.font='800 15px Nunito,sans-serif';g.fillStyle='#12355b';g.fillText(arc.label,simView.cv.clientWidth/2,simView.cv.clientHeight-16);}}
-  if(notesAt>=0){const age=(performance.now()-notesAt)/1000/TS;if(age<1.6){const s=simView.screenOf([0,32,0]);
+  if(notesAt>=0){const age=(KP.now()-notesAt)/1000/TS;if(age<1.6){const s=simView.screenOf([0,32,0]);
     g.font='900 56px Nunito,"Segoe UI Symbol",sans-serif';g.textAlign='center';g.lineJoin='round';g.lineWidth=5;g.strokeStyle='#fff';
     ['♪','♫','♪'].forEach((n,i)=>{const a=age-i*.25;if(a<0)return;g.globalAlpha=Math.max(0,1-a/1.2);g.fillStyle=['#5360dc','#c43df2','#ec4560'][i];const x=s[0]+(i-1)*42+Math.sin(a*6)*6,y=s[1]-14-a*60;g.strokeText(n,x,y);g.fillText(n,x,y);});g.globalAlpha=1;}}
   requestAnimationFrame(simFrame);}
-const simWait=(ms,k)=>new Promise((res,rej)=>setTimeout(()=>k===simTok?res():rej('stop'),ms));
+const simWait=(ms,k)=>KP.wait(ms,()=>k===simTok);
 const simPause=(ms,k)=>simWait(ms*TS,k);
 /* geradeaus fahren (mm, negativ = rückwärts) – mit Spur auf dem Boden */
-async function simDrive(d,k){const P=simView.pose,x0=P.x,z0=P.z,r=P.rot*Math.PI/180,T=Math.abs(d)/SPD*1000*TS,t0=performance.now();let lx=x0,lz=z0;
-  while(true){await simWait(16,k);const q=Math.min(1,(performance.now()-t0)/T);P.x=x0+Math.sin(r)*d*q;P.z=z0+Math.cos(r)*d*q;
+async function simDrive(d,k){const P=simView.pose,x0=P.x,z0=P.z,r=P.rot*Math.PI/180,T=Math.abs(d)/SPD*1000*TS,t0=KP.now();let lx=x0,lz=z0;
+  while(true){await simWait(16,k);const q=Math.min(1,(KP.now()-t0)/T);P.x=x0+Math.sin(r)*d*q;P.z=z0+Math.cos(r)*d*q;
     if(Math.hypot(P.x-lx,P.z-lz)>1.5){trail.push({a:[lx,0.15,lz],b:[P.x,0.15,P.z],color:'rgba(245,130,32,.85)',width:3.5});lx=P.x;lz=P.z;}if(q>=1)break;}}
 /* auf der Stelle drehen (Grad, positiv = rechts) */
-async function simRotate(deg,k,showArc=false,label=''){const P=simView.pose,r0=P.rot,w=SPD/(EvoSim.SPEC.wheelTrack/2)*180/Math.PI,T=Math.abs(deg)/w*1000*TS,t0=performance.now();
+async function simRotate(deg,k,showArc=false,label=''){const P=simView.pose,r0=P.rot,w=SPD/(EvoSim.SPEC.wheelTrack/2)*180/Math.PI,T=Math.abs(deg)/w*1000*TS,t0=KP.now();
   if(showArc)arc={from:r0,label};
-  while(true){await simWait(16,k);const q=Math.min(1,(performance.now()-t0)/T);P.rot=r0+deg*q;if(q>=1)break;}}
+  while(true){await simWait(16,k);const q=Math.min(1,(KP.now()-t0)/T);P.rot=r0+deg*q;if(q>=1)break;}}
 /* Stoppuhr: läuft in Echtzeit über die Wartezeit */
 async function stopwatch(sec,k){const sw=$('stopw'),hand=$('swHand'),ar=$('swArc'),tx=$('swTxt'),L=2*Math.PI*30;
-  sw.classList.add('on');const t0=performance.now();
-  while(true){await simWait(30,k);const e=Math.min(sec,(performance.now()-t0)/1000),q=e/sec;
+  sw.classList.add('on');const t0=KP.now();
+  while(true){await simWait(30,k);const e=Math.min(sec,(KP.now()-t0)/1000),q=e/sec;
     hand.setAttribute('transform',`rotate(${q*360} 40 44)`);ar.setAttribute('stroke-dasharray',`${(q*L).toFixed(1)} ${L.toFixed(1)}`);
     tx.textContent=e.toFixed(1).replace('.',',')+' s';if(e>=sec)break;}
   await simWait(700,k);sw.classList.remove('on');}
@@ -1161,7 +1162,7 @@ async function simRun(){const k=++simTok;simReset();$('simbox').classList.remove
       else if(id==='ozobot_rotate_dropdown_default_speed'){await simRotate(ROTDEG[f[0]]||0,k);}
       else if(id==='ozobot_LED_colour_picker'){simModel.setTopLight(e.dataset.color||'red');await simPause(500,k);}
       else if(id==='ozobot_delay_dropdown_simple'){await stopwatch(parseInt(f[0])||1,k);}
-      else if(id==='ozobot_evo_play_event_sound'){notesAt=performance.now();await simPause(1200,k);}
+      else if(id==='ozobot_evo_play_event_sound'){notesAt=KP.now();await simPause(1200,k);}
     }
     await simPause(500,k);mark(-1);$('simbox').classList.add('done');
   }catch(e){}}
@@ -1178,8 +1179,8 @@ SCENES.screen={floorColor:'#f4f6f9',grid:0,pose:{x:0,z:0,rot:0},cam:[30,48,150],
   marks:(()=>{const m=[];for(let i=0;i<48;i++){const a=i/48*2*Math.PI,b=(i+1)/48*2*Math.PI,R=21;m.push({a:[R*Math.cos(a),0.1,R*Math.sin(a)],b:[R*Math.cos(b),0.1,R*Math.sin(b)],color:'rgba(120,130,140,.9)',width:2});}return m;})()};
 SCENES.side3={pose:{x:0,z:0,rot:0},cam:[58,18,150],target:[0,12,0],floor:[0,0,58],marks:[]};
 SCENES.table={pose:{x:0,z:-20,rot:0},cam:[72,24,168],target:[0,10,0],floor:[0,0,62],marks:[]};
-function blink(color,ms=300){stopBlink();let on=false;blinkT=setInterval(()=>{on=!on;simModel.setTopLight(on?color:'off');},ms);}
-function stopBlink(){if(blinkT){clearInterval(blinkT);blinkT=null;}}
+function blink(color,ms=300){stopBlink();let on=false;blinkT=KP.every(ms,()=>{on=!on;simModel.setTopLight(on?color:'off');});}
+function stopBlink(){if(blinkT){KP.clear(blinkT);blinkT=null;}}
 const _simReset=simReset;simReset=function(){stopBlink();press=null;ledMsg=null;_simReset();};
 /* Zusatzzeichnungen: Nummern-Aufkleber, Tastendruck */
 /* Aufkleber: sehr klein, an der Seite gegenüber der Ein-/Aus-Taste (Taste links, Aufkleber rechts) */
@@ -1198,22 +1199,22 @@ function drawSticker(g){const V3=simView,C=V3.camera(),q=V3.pose||{rot:0},r=(q.r
   g.fillStyle='#fff';g.strokeStyle='#12355b';g.lineWidth=2.5;g.beginPath();g.arc(L[0],L[1],30,0,7);g.fill();g.stroke();
   g.fillStyle='#12355b';g.font='900 26px Nunito,sans-serif';g.textAlign='center';g.fillText(String(sticker).padStart(2,'0'),L[0],L[1]+9);
   g.font='800 13px Nunito,sans-serif';g.fillText('Nummer an der Seite',L[0],L[1]+R+18);}
-async function orbit(y0,y1,ms,k){const t0=performance.now();for(;;){const q=Math.min(1,(performance.now()-t0)/ms),e=q<.5?2*q*q:1-(-2*q+2)**2/2;simView.yaw=y0+(y1-y0)*e;if(q>=1)break;await simWait(16,k);}}
+async function orbit(y0,y1,ms,k){const t0=KP.now();for(;;){const q=Math.min(1,(KP.now()-t0)/ms),e=q<.5?2*q*q:1-(-2*q+2)**2/2;simView.yaw=y0+(y1-y0)*e;if(q>=1)break;await simWait(16,k);}}
 const _simFrame=simFrame;
 function overlay3(){if(!simOn)return;const g=simView.ctx;
   if(sticker!==null)drawSticker(g);
-  if(press){const s=simView.screenOf([-17.5,9.5,3]),q=Math.min(1,(performance.now()-press.t0)/press.ms);
+  if(press){const s=simView.screenOf([-17.5,9.5,3]),q=Math.min(1,(KP.now()-press.t0)/press.ms);
     g.strokeStyle='rgba(18,53,91,.25)';g.lineWidth=6;g.beginPath();g.arc(s[0],s[1],16,0,7);g.stroke();
     g.strokeStyle='#f58220';g.beginPath();g.arc(s[0],s[1],16,-Math.PI/2,-Math.PI/2+q*2*Math.PI);g.stroke();
     g.fillStyle='#f58220';g.beginPath();g.arc(s[0],s[1],6,0,7);g.fill();
     g.font='900 14px Nunito,sans-serif';g.fillStyle='#12355b';g.textAlign='center';g.fillText(press.label,s[0],s[1]-24);}
   if(ledMsg){const W=simView.cv.clientWidth;g.font='800 14px Nunito,sans-serif';const tw=g.measureText(ledMsg[0]).width+40,x=(W-tw)/2,y=simView.cv.clientHeight-(document.querySelector('#ui3 .fbar')?96:44);
     g.fillStyle='rgba(18,53,91,.9)';g.beginPath();g.roundRect?g.roundRect(x,y,tw,28,14):g.rect(x,y,tw,28);g.fill();
-    const on=!blinkT||Math.floor(performance.now()/300)%2;g.fillStyle=on?ledMsg[1]:'#555';g.beginPath();g.arc(x+16,y+14,6,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();
+    const on=!blinkT||Math.floor(KP.now()/300)%2;g.fillStyle=on?ledMsg[1]:'#555';g.beginPath();g.arc(x+16,y+14,6,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=1;g.stroke();
     g.fillStyle='#fff';g.textAlign='left';g.fillText(ledMsg[0],x+28,y+19);}
   requestAnimationFrame(overlay3);}
 const _simShow=simShow;simShow=function(n){const was=simOn;_simShow(n);if(!was)requestAnimationFrame(overlay3);};
-async function pressBtn(label,ms,k){press={label,ms,t0:performance.now()};await simWait(ms,k);press=null;}
+async function pressBtn(label,ms,k){press={label,ms,t0:KP.now()};await simWait(ms,k);press=null;}
 /* Programm, das übertragen wird: das Programm aus Übung 1 */
 function prog(){buildUpTo(5);}
 /* --- Bedienelemente der Vorführung (nachgebaut) --- */
@@ -1270,13 +1271,13 @@ function fEvo(where,alpha=.92){const c=$('fevo');if(!where){c.style.display='non
   const p=where==='circle'?[100,149.5]:[SIL_X[0],128];c.style.left=(p[0]-70)+'px';c.style.top=(p[1]-70)+'px';c.style.opacity=alpha;c.style.display='block';fDraw();}
 function fDraw(){const c=$('fevo'),g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,140,140);EvoSim.drawTop(g,fBot,{scale:3.3,sensors:false});}
 function fLed(col){fBot.top=col?EvoSim.Model.col(col):'#000000';fDraw();}
-function fBlink(col,ms){fStopBlink();let on=false;fBlinkT=setInterval(()=>{on=!on;fLed(on?col:null);},ms);}
-function fStopBlink(){if(fBlinkT){clearInterval(fBlinkT);fBlinkT=null;}}
+function fBlink(col,ms){fStopBlink();let on=false;fBlinkT=KP.every(ms,()=>{on=!on;fLed(on?col:null);});}
+function fStopBlink(){if(fBlinkT){KP.clear(fBlinkT);fBlinkT=null;}}
 function fMsg(t,col){const m=$('fmsg');if(!t){m.style.display='none';return;}m.querySelector('span').textContent=t;m.querySelector('i').style.background=col||'#fff';m.style.display='flex';}
 /* Lichtblitze im Umriss: schnelle Farbwechsel wie im Original */
 const FCOLS=['#ffffff','#000000','#ff2a00','#00e040','#0000ff','#ffff00','#00ffff','#ff00ff'];
-async function fFlash(ms,t){const p=[...$('silA').parentNode.querySelectorAll('path,rect')],bar=$('fprogI'),t0=performance.now();let last=-1;
-  try{while(true){const q=Math.min(1,(performance.now()-t0)/ms);bar.style.width=(q*100).toFixed(1)+'%';
+async function fFlash(ms,t){const p=[...$('silA').parentNode.querySelectorAll('path,rect')],bar=$('fprogI'),t0=KP.now();let last=-1;
+  try{while(true){const q=Math.min(1,(KP.now()-t0)/ms);bar.style.width=(q*100).toFixed(1)+'%';
     let c;do{c=FCOLS[Math.floor(Math.random()*FCOLS.length)];}while(c===last);last=c;p.forEach(e=>e.setAttribute('fill',c));
     if(q>=1)break;await sleep(50+Math.random()*50,t);}}
   finally{p.forEach(e=>e.setAttribute('fill','#ffffff'));}
@@ -1355,7 +1356,7 @@ function quiz(opts,okText){$('extra').innerHTML='<div class="quiz q3">'+opts.map
     document.querySelectorAll('.q3 button').forEach(x=>x.classList.remove('ok','no'));b.classList.add(ok?'ok':'no');
     $('fb').textContent=ok?okText:'Das hilft nicht weiter. Überlege, was Rot bedeutet.';$('fb').style.color=ok?'#237a41':'#8a5a00';
     if(ok){$('extra').onclick=null;lsDone();solved();}};}
-const INTRO={h:'Zwei Wege zum Evo',
+const INTRO={h:'Zwei Wege zum Evo',kind:'aufgabe',
   x:'Dein Programm muss auf den Evo. Das geht mit Licht (»Flash Loading«) am iPad oder Computer – oder mit Bluetooth am Computer mit Edge. Wähle einen Weg.',
   run:async t=>{setup(2);prog();cur.classList.add('hide');
    $('extra').innerHTML=`<div class="paths"><button data-p="light"><b>⚡ Mit Licht</b><span>Evo liest Lichtblitze vom Bildschirm</span></button><button data-p="bt"><b>ᛒ Mit Bluetooth</b><span>Funk – am Computer mit Edge</span></button></div>`;
@@ -1370,11 +1371,11 @@ function startWink(){
   const eyesOpen=()=>model.setFrontLights(EvoSim.FRONT_LED_X.map((_,i)=>EYE.includes(i)?CY:'off'));
   const wink=()=>model.setFrontLights(EvoSim.FRONT_LED_X.map((_,i)=>i===EYE[0]?CY:'off'));
   eyesOpen();model.setTopLight('green');
-  const t0=performance.now();let turned=false;
+  const t0=KP.now();let turned=false;
   view.animateTo(8,7,reduce?1:1800);
   function eyePos(i,dy=0){return view.screenOf([EvoSim.FRONT_LED_X[i],14.2+dy,17.2]);}
-  function frame(now){
-    if(!cv.isConnected)return;const t=(now-t0)/1000;
+  function frame(){
+    if(!cv.isConnected)return;const t=(KP.now()-t0)/1000;
     if(!reduce&&t>2){view.target[1]=10+Math.sin(t*2.6)*.7;if(!view._anim)view.yaw=8+Math.sin(t*.9)*7;}
     model.setTopLight(Math.sin(t*3.4)>-.2?'green':'#0b5d2c');
     /* Zwinkern: ab 2,2 s alle 3,6 s für 0,55 s */
@@ -1473,41 +1474,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards
 function collectCard(){return {path};}
 function preRestore(d){if(d&&d.path)setPath(d.path);}
 function restoreCard(d){}
-let step=0,auto=false,resume=false,played=false;
-/* Punkte werden je nach gewähltem Weg in setPath() erzeugt */
-$('dots').innerHTML=STEPS.map((_,i)=>`<button data-s="${i}" aria-label="Schritt ${i+1}"></button>`).join('');
-/* play=false: Schritt nur anzeigen (Startzustand), Animation erst auf ▶ */
-function go(i,play=true){
-  step=Math.max(0,Math.min(STEPS.length-1,i));tok++;const t=tok;const s=STEPS[step];
-  $('stn').textContent=`Schritt ${step+1} von ${STEPS.length}`;$('sth').textContent=s.h;$('stx').textContent=s.x;
-  document.querySelectorAll('#dots button').forEach((b,k)=>{b.classList.toggle('on',k===step);b.classList.toggle('done',k<step);});
-  played=play;
-  $('next').disabled=played&&step===STEPS.length-1;$('prev').disabled=step===0;$('again').disabled=!!s.task||!played;
-  if(s.task){resume=auto;setAuto(false);}
-  $('auto').disabled=!!s.task;
-  if(!play){s.run(t).catch(()=>{});tok++;cur.classList.add('hide');lsTouch();return;}
-  const pr=s.run(t);lsTouch();
-  pr.then(async()=>{
-    if(!auto||t!==tok)return;
-    await new Promise(r=>setTimeout(r,1500+s.x.length*12));   /* Lesezeit */
-    if(auto&&t===tok&&step<STEPS.length-1)go(step+1);
-  }).catch(()=>{});
-}
-/* nach einer gelösten Aufgabe: Glückwunsch zeigen, dann automatisch weiter */
-function solved(){
-  const t=tok;
-  setTimeout(()=>{if(t!==tok)return;
-    if(step<STEPS.length-1){if(resume)setAuto(true);go(step+1);}
-    else{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);if(nx){try{window.top.location.href=nx.url;}catch(e){location.href=nx.url;}}}
-  },3000);
-}
-function setAuto(on){auto=on;$('auto').classList.toggle('on',on);$('auto').innerHTML=on?'<svg width="11" height="11" viewBox="0 0 11 11" style="vertical-align:-1px;margin-right:5px"><path d="M1 0h3v11H1zM7 0h3v11H7z" fill="currentColor"/></svg>Stopp':'<svg width="15" height="11" viewBox="0 0 15 11" style="vertical-align:-1px;margin-right:5px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto';}
-$('next').onclick=()=>{setAuto(false);go(played?step+1:step);};
-$('prev').onclick=()=>{setAuto(false);go(step-1);};
-$('again').onclick=()=>{setAuto(false);go(step);};
-$('auto').onclick=()=>{if(auto){setAuto(false);tok++;return;}setAuto(true);go(step);};
-$('dots').onclick=e=>{const b=e.target.closest('button');if(b){setAuto(false);go(+b.dataset.s);}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setAuto(false);go(step+1);}if(e.key==='ArrowLeft'){setAuto(false);go(step-1);}});
+let step=0;
+/* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
+KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+  onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+function go(i,play=true){KP.go(i,play);}
+function solved(){KP.solved();}
+function setAuto(){}
 
 /* freier Modus */
 $('levels').onclick=e=>{const b=e.target.closest('button');if(!b||!St.free)return;setLevel(+b.dataset.l);};
@@ -1552,7 +1526,7 @@ drawChains();
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
 addEventListener('resize',fit);fit();
 renderLevels();renderCats(null);
-setTimeout(()=>{lsReady=true;renderCards();lsApply();},300);
+setTimeout(()=>{lsReady=true;renderCards();lsApply();KP.showStart();},300);
 }
 
 </script>

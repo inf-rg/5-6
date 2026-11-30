@@ -180,6 +180,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 @keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){#cur{transition-duration:.01s}.hl,.cat.new,.rip{animation:none}}
 </style>
+<script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -330,7 +331,7 @@ function setInfo(){}
 
 /* ---------- Zeiger ---------- */
 let tok=0;
-const sleep=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t===tok?res():rej('abbruch'),ms));
+const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 function scale(){return stage.getBoundingClientRect().width/1024;}
 function pt(el,fx=.5,fy=.5){
   const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect(),k=scale();
@@ -502,40 +503,14 @@ document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards
 /* Karte 1: was zum Lernstand gehört */
 function collectCard(){return {found:TASKS.filter(k=>k.ok).map(k=>k.b)};}
 function restoreCard(d){const f=d.found||[];TASKS.forEach(k=>k.ok=f.includes(k.b));if(STEPS[step]&&STEPS[step].h==='Suchaufgabe')renderTasks(f.length?'Dein gespeicherter Stand wurde geladen.':'','#237a41');}
-let step=0,auto=false,resume=false,played=false;
-$('dots').innerHTML=STEPS.map((_,i)=>`<button data-s="${i}" aria-label="Schritt ${i+1}"></button>`).join('');
-/* play=false: Schritt nur anzeigen (Startzustand), Animation erst auf ▶ */
-function go(i,play=true){
-  step=Math.max(0,Math.min(STEPS.length-1,i));tok++;const t=tok;const s=STEPS[step];
-  $('stn').textContent=`Schritt ${step+1} von ${STEPS.length}`;$('sth').textContent=s.h;$('stx').textContent=s.x;
-  document.querySelectorAll('#dots button').forEach((b,k)=>{b.classList.toggle('on',k===step);b.classList.toggle('done',k<step);});
-  played=play;
-  $('next').disabled=played&&step===STEPS.length-1;$('prev').disabled=step===0;$('again').disabled=!!s.task||!played;
-  if(s.task){resume=auto;setAuto(false);}
-  $('auto').disabled=!!s.task;
-  if(!play){s.run(t).catch(()=>{});tok++;cur.classList.add('hide');lsTouch();return;}
-  const pr=s.run(t);lsTouch();
-  pr.then(async()=>{
-    if(!auto||t!==tok)return;
-    await new Promise(r=>setTimeout(r,1500+s.x.length*12));   /* Lesezeit */
-    if(auto&&t===tok&&step<STEPS.length-1)go(step+1);
-  }).catch(()=>{});
-}
-/* nach einer gelösten Aufgabe: Glückwunsch zeigen, dann automatisch weiter */
-function solved(){
-  const t=tok;
-  setTimeout(()=>{if(t!==tok)return;
-    if(step<STEPS.length-1){if(resume)setAuto(true);go(step+1);}
-    else{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);if(nx){try{window.top.location.href=nx.url;}catch(e){location.href=nx.url;}}}
-  },3000);
-}
-function setAuto(on){auto=on;$('auto').classList.toggle('on',on);$('auto').innerHTML=on?'<svg width="11" height="11" viewBox="0 0 11 11" style="vertical-align:-1px;margin-right:5px"><path d="M1 0h3v11H1zM7 0h3v11H7z" fill="currentColor"/></svg>Stopp':'<svg width="15" height="11" viewBox="0 0 15 11" style="vertical-align:-1px;margin-right:5px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto';}
-$('next').onclick=()=>{setAuto(false);go(played?step+1:step);};
-$('prev').onclick=()=>{setAuto(false);go(step-1);};
-$('again').onclick=()=>{setAuto(false);go(step);};
-$('auto').onclick=()=>{if(auto){setAuto(false);tok++;return;}setAuto(true);go(step);};
-$('dots').onclick=e=>{const b=e.target.closest('button');if(b){setAuto(false);go(+b.dataset.s);}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setAuto(false);go(step+1);}if(e.key==='ArrowLeft'){setAuto(false);go(step-1);}});
+let step=0;
+/* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
+KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+  onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+function go(i,play=true){KP.go(i,play);}
+function solved(){KP.solved();}
+function setAuto(){}
 
 /* freier Modus */
 $('levels').onclick=e=>{const b=e.target.closest('button');if(!b||!St.free)return;setLevel(+b.dataset.l);};
@@ -580,7 +555,7 @@ drawChains();
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
 addEventListener('resize',fit);fit();
 renderLevels();renderCats(null);
-setTimeout(()=>{lsReady=true;renderCards();lsApply();},300);
+setTimeout(()=>{lsReady=true;renderCards();lsApply();KP.showStart();},300);
 }
 
 </script>

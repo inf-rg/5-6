@@ -79,7 +79,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 /* Schild */
 #chains{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
 #sign{position:absolute;left:668px;top:0;width:288px;z-index:4}
-.board{position:relative;margin-top:118px;min-height:380px;background:#fffdf6;border:3px solid #12355b;border-radius:12px;padding:18px 18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.45);color:var(--ink)}
+.board{position:relative;margin-top:96px;min-height:380px;background:#fffdf6;border:3px solid #12355b;border-radius:12px;padding:18px 18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.45);color:var(--ink)}
 .board .st{font-size:14px;font-weight:900;color:#5b6f86}
 .board h2{margin:4px 0 10px;font-size:23px;font-weight:900;line-height:1.15;color:var(--deep);text-wrap:balance}
 .board p{margin:0;font-size:17.5px;line-height:1.42;font-weight:600}
@@ -91,6 +91,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .checks button.on .bx{background:#2f9e55;border-color:#2f9e55}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
+<script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -120,7 +121,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       <div class="print"><span>Map drucken (100 %):</span><a href="maps/Mein-Block-A4.pdf" target="_blank" rel="noopener">A4</a><a href="maps/Mein-Block-A3.pdf" target="_blank" rel="noopener">A3</a></div>
     </div>
     <div id="sign">
-      <svg id="chains" width="288" height="130" viewBox="0 0 288 130"></svg>
+      <svg id="chains" width="288" height="108" viewBox="0 0 288 108"></svg>
       <div class="board">
         <div class="st" id="stn">Schritt 1 von 5</div>
         <h2 id="sth">…</h2>
@@ -135,7 +136,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 {
 const $=id=>document.getElementById(id);
 const stage=$('stage');
-const sleep=(ms,t)=>new Promise((res,rej)=>setTimeout(()=>t===tok?res():rej('abbruch'),ms));
+const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 let tok=0;
 
 /* ---------- Hervorhebungen auf der Map ---------- */
@@ -151,7 +152,7 @@ function renderChecks(){
     (all?'<div id="fb" style="color:#237a41">Super! Du hast deine erste Map geschafft.</div>':'');
 }
 $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[step].task)return;const i=+b.dataset.c;checks[i]=!checks[i];renderChecks();
-  if(checks.every(Boolean))lsDone();else lsTouch();};
+  if(checks.every(Boolean)){lsDone();KP.done();}else lsTouch();};
 
 /* ---------- Schritte ---------- */
 const STEPS=[
@@ -168,7 +169,7 @@ const STEPS=[
   x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue dein Programm mit »move« und »rotate«.',
   run:async t=>{clearHl();$('ozoBtn').classList.add('pulse');await sleep(3500,t);}},
  {h:'Überspielen und testen',task:true,
-  x:'Übertrage dein Programm wie in Karte 3 und teste es auf der Map. Klappt etwas noch nicht? Ändere die Zahlen und probiere es noch einmal. Hake ab, was schon klappt:',
+  x:'Übertrage dein Programm wie in Karte 3 und teste es auf der Map. Klappt etwas nicht? Ändere die Zahlen. Hake ab, was schon klappt:',
   run:async t=>{clearHl();renderChecks();}}
 ];
 
@@ -233,35 +234,18 @@ $('cards').onclick=e=>{
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
 
 /* ---------- Schritt-Steuerung (wie in den anderen Karten) ---------- */
-let step=0,auto=false,resume=false,played=false;
-$('dots').innerHTML=STEPS.map((_,i)=>`<button data-s="${i}" aria-label="Schritt ${i+1}"></button>`).join('');
-function go(i,play=true){
-  step=Math.max(0,Math.min(STEPS.length-1,i));tok++;const t=tok;const s=STEPS[step];
-  $('stn').textContent=`Schritt ${step+1} von ${STEPS.length}`;$('sth').textContent=s.h;$('stx').textContent=s.x;
-  document.querySelectorAll('#dots button').forEach((b,k)=>{b.classList.toggle('on',k===step);b.classList.toggle('done',k<step);});
-  played=play;$('extra').innerHTML='';
-  $('next').disabled=played&&step===STEPS.length-1;$('prev').disabled=step===0;$('again').disabled=!!s.task||!played;
-  if(s.task){resume=auto;setAuto(false);}
-  $('auto').disabled=!!s.task;
-  if(!play){s.run(t).catch(()=>{});tok++;lsTouch();return;}
-  const pr=s.run(t);lsTouch();
-  pr.then(async()=>{
-    if(!auto||t!==tok)return;
-    await new Promise(r=>setTimeout(r,1500+s.x.length*12));   /* Lesezeit */
-    if(auto&&t===tok&&step<STEPS.length-1)go(step+1);
-  }).catch(()=>{});
-}
-function setAuto(on){auto=on;$('auto').classList.toggle('on',on);$('auto').innerHTML=on?'<svg width="11" height="11" viewBox="0 0 11 11" style="vertical-align:-1px;margin-right:5px"><path d="M1 0h3v11H1zM7 0h3v11H7z" fill="currentColor"/></svg>Stopp':'<svg width="15" height="11" viewBox="0 0 15 11" style="vertical-align:-1px;margin-right:5px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto';}
-$('next').onclick=()=>{setAuto(false);go(played?step+1:step);};
-$('prev').onclick=()=>{setAuto(false);go(step-1);};
-$('again').onclick=()=>{setAuto(false);go(step);};
-$('auto').onclick=()=>{if(auto){setAuto(false);tok++;return;}setAuto(true);go(step);};
-$('dots').onclick=e=>{const b=e.target.closest('button');if(b){setAuto(false);go(+b.dataset.s);}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setAuto(false);go(step+1);}if(e.key==='ArrowLeft'){setAuto(false);go(step-1);}});
+let step=0;
+/* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
+KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+  onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+function go(i,play=true){KP.go(i,play);}
+function solved(){KP.solved();}
+function setAuto(){}
 
 /* ---------- Ketten und Skalierung ---------- */
 (function drawChains(){
-  const N={x:144,y:5},E=[{x:30,y:120},{x:258,y:120}];let g='';
+  const N={x:144,y:5},E=[{x:30,y:98},{x:258,y:98}];let g='';
   for(const e of E){
     const dx=e.x-N.x,dy=e.y-N.y,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,n=Math.round(L/6.2);
     for(let i=0;i<n;i++){const q=(i+.5)/n,x=(N.x+dx*q).toFixed(1),y=(N.y+dy*q).toFixed(1);
@@ -274,7 +258,7 @@ document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setAuto(false);
 })();
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
 addEventListener('resize',fit);fit();
-setTimeout(()=>{lsReady=true;renderCards();lsApply();},200);
+setTimeout(()=>{lsReady=true;renderCards();lsApply();KP.showStart();},200);
 }
 </script>
 </body>
