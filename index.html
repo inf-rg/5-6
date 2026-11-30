@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Willkommen – Ozobot-Lernkarten</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Willkommenskarte – gleiches Kartenformat wie die Lernkarten (1024×768, skaliert aufs iPad),
+   dunkle Arbeitsfläche, Erklärung als Schild an zwei Ketten, Evo als drehbares 3D-Modell. */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--orange:#f58220;--blue:#7fc4ea}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+
+/* Kopf */
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:var(--blue);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}
+.burger:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+
+/* Kartenmenü (wie in den Lernkarten) */
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:var(--soft)}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a.cur .n{background:var(--acc);color:var(--deep)}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .st.work{background:var(--orange)}
+#cards a .tt{flex:1}
+#cards a em{font-style:normal;font-size:12px;font-weight:800;color:#b35c00;background:#ffe7cf;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#cards .lsbar{display:flex;gap:6px;margin:8px 4px 4px;border-top:1px solid #e3e9f0;padding-top:10px}
+#cards .lsbar button{flex:1;min-height:40px;border:0;border-radius:9px;background:var(--blue);color:var(--deep);font:800 14px Nunito,sans-serif;cursor:pointer}
+#cards .lsinfo{padding:4px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+#cards .lsreset{margin:4px 8px 2px;border:0;background:none;color:#a33;font:800 12.5px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+#cards .soon{padding:8px 10px 6px;font-size:13.5px;color:#7a8899;font-weight:700}
+
+/* Arbeitsfläche */
+#ed{position:absolute;left:14px;top:70px;width:996px;height:684px;border-radius:8px;overflow:hidden;background:#262a33;box-shadow:0 0 0 2px #1b1e25}
+#evo{position:absolute;left:0;top:0;width:600px;height:540px;cursor:grab;touch-action:none}
+#evo:active{cursor:grabbing}
+.hint{position:absolute;left:22px;top:18px;color:#c9d2dd;font:800 15px Nunito,sans-serif;display:flex;align-items:center;gap:8px;pointer-events:none}
+.hint b{color:var(--acc);font-weight:900}
+.hint svg{flex:none}
+
+/* Kartenleiste unten */
+#strip{position:absolute;left:18px;bottom:18px;width:566px}
+#strip h3{margin:0 0 8px 2px;color:#c9d2dd;font:900 14px Nunito,sans-serif;letter-spacing:.3px}
+#tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:6px;height:94px;padding:11px 12px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent}
+.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tile.next{border-color:var(--acc)}
+.tile .row{display:flex;align-items:center;gap:8px}
+.tile .n{width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;flex:none}
+.tile .st{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tile .st.done{background:#2f9e55}.tile .st.work{background:var(--orange)}
+.tile .lab{font-size:12.5px;font-weight:900;color:#5b6f86}
+.tile .tt{font-size:16px;font-weight:900;line-height:1.15}
+
+/* Schild an Ketten */
+#chains{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
+#sign{position:absolute;left:612px;top:0;width:360px;z-index:4}
+.board{position:relative;margin-top:92px;height:584px;background:#fffdf6;border:3px solid var(--deep);border-radius:12px;padding:20px 22px 18px;box-shadow:0 10px 24px rgba(0,0,0,.45);color:var(--ink);display:flex;flex-direction:column}
+.board .st{font-size:14px;font-weight:900;color:#5b6f86}
+.board h2{margin:2px 0 10px;font-size:25px;font-weight:900;line-height:1.15;color:var(--deep);text-wrap:balance}
+.board p{margin:0 0 10px;font-size:17px;line-height:1.4;font-weight:600}
+.page{display:none;flex-direction:column;flex:1}
+.page.on{display:flex}
+
+.evo-pick{margin:2px 0 14px;padding:10px 14px;border-radius:10px;background:var(--soft);border:2px dashed #b9c8d8}
+.evo-pick label{display:block;font-weight:900;font-size:16px;color:var(--deep);margin-bottom:6px}
+.evo-pick select{width:100%;height:42px;border-radius:9px;border:2px solid var(--deep);background:#fff;color:var(--deep);font:900 18px Nunito,sans-serif;padding:0 10px}
+.evo-pick select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.evo-pick small{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;font-weight:700;color:#5b6f86}
+
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:12px;background:var(--orange);color:#fff;text-decoration:none;font:900 21px Nunito,sans-serif;box-shadow:0 4px 0 #c45f0c}
+.go:active{transform:translateY(2px);box-shadow:0 2px 0 #c45f0c}
+.go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.more{margin-top:8px;align-self:center;border:0;background:none;color:var(--deep);font:800 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+
+/* Bedienung */
+.legend{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.legend .r{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;line-height:1.3}
+.legend .k{flex:none;width:58px;display:flex;justify-content:center}
+.key{height:34px;min-width:34px;border-radius:9px;background:var(--blue);color:var(--deep);display:inline-flex;align-items:center;justify-content:center;font:900 14px Nunito,sans-serif;padding:0 9px}
+.key.or{background:var(--orange);color:#fff}
+.key.bg{flex-direction:column;gap:4px;width:36px;padding:0}
+.key.bg i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.tip{margin-top:auto;padding:10px 12px;border-radius:10px;background:#fff3cd;font-size:15px;font-weight:800;line-height:1.35;color:#6b4e00}
+
+
+@media (prefers-reduced-motion:reduce){.go:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Start</span>
+    <h1>Willkommen beim Ozobot-Lehrgang</h1>
+  </div>
+
+  <nav id="cards" aria-label="Lernkarten"></nav>
+
+  <div id="ed">
+    <canvas id="evo" aria-label="3D-Modell des Roboters Evo – mit dem Finger drehen"></canvas>
+    <div class="hint"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3" fill="none" stroke="#ffc928" stroke-width="2.4" stroke-linecap="round"/><path d="M18 2.5v4.6h-4.6M6 21.5v-4.6h4.6" fill="none" stroke="#ffc928" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Das ist <b>Evo</b>. Dreh ihn mit dem Finger!</span></div>
+
+    <div id="strip">
+      <h3>Deine Lernkarten</h3>
+      <div id="tiles"></div>
+    </div>
+
+    <div id="sign">
+      <svg id="chains" width="360" height="104" viewBox="0 0 360 104"></svg>
+      <div class="board">
+        <!-- Seite 1: Begrüßung -->
+        <div class="page on" id="pWelcome">
+          <div class="st">Willkommen</div>
+          <h2>Hallo! Schön, dass du da bist.</h2>
+          <p>Hier lernst du, den kleinen Roboter Evo mit <b>OzoBlockly</b> zu programmieren.</p>
+          <p>Jede Lernkarte zeigt dir Schritt für Schritt, wie es geht – dann bist du dran. Arbeite in deinem Tempo.</p>
+          <div class="evo-pick">
+            <label for="evoNr">Mit welchem Evo arbeitest du?</label>
+            <select id="evoNr"></select>
+            <small>Die Nummer klebt ganz klein an der Seite – gegenüber der Ein-/Aus-Taste.</small>
+          </div>
+          <a class="go" id="go" href="karten/Karte-1_Stufen-umschalten.html"><span id="goTxt">Los geht's!</span><svg width="14" height="16" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></a>
+          <button type="button" class="more" id="toHelp">Wie bediene ich die Karten?</button>
+        </div>
+        <!-- Seite 2: Bedienung -->
+        <div class="page" id="pHelp">
+          <div class="st">So geht's</div>
+          <h2>So bedienst du die Lernkarten</h2>
+          <div class="legend">
+            <div class="r"><span class="k"><span class="key or"><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span></span><span>Zeigt den nächsten Schritt.</span></div>
+            <div class="r"><span class="k"><span class="key"><svg width="12" height="14" viewBox="0 0 12 14" style="transform:scaleX(-1)"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></span></span><span>Geht einen Schritt zurück.</span></div>
+            <div class="r"><span class="k"><span class="key">↻</span></span><span>Spielt den Schritt noch einmal ab.</span></div>
+            <div class="r"><span class="k"><span class="key"><svg width="15" height="11" viewBox="0 0 15 11" style="margin-right:4px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto</span></span><span>Läuft von selbst – bis zur nächsten Aufgabe.</span></div>
+            <div class="r"><span class="k"><span class="key bg"><i></i><i></i><i></i></span></span><span>Alle Karten, Lernstand speichern und laden.</span></div>
+          </div>
+          <div class="tip">Speichere am Ende der Stunde deinen Lernstand (Menü <b>☰</b> → „Lernstand speichern“). Dann kannst du beim nächsten Mal genau dort weitermachen.</div>
+          <button type="button" class="more" id="toWelcome">← Zurück zur Begrüßung</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script src="assets/js/evo-sim.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+
+/* ---------- Karten (gleiche Liste wie in den Lernkarten, Pfade relativ zu index.html) ---------- */
+const CARDS=[
+ {n:1,title:'Stufen umschalten',url:'karten/Karte-1_Stufen-umschalten.html'},
+ {n:2,title:'Programm zusammenklicken',url:'karten/Karte-2_Programm-zusammenklicken.html'},
+ {n:3,title:'Evo bespielen',url:'karten/Karte-3_Evo-bespielen.html'}
+];
+
+/* ---------- Lernstand: derselbe Speicher wie in den Lernkarten ---------- */
+const LS_KEY='ozobot-lernstand';
+const fresh=()=>({app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}});
+let LS=fresh();
+try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
+const store=()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}};
+
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const ICON_WORK='<span class="st work" title="in Arbeit"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2l-5.6 5.6a1.6 1.6 0 0 0 2.3 2.3l5.6-5.6a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.1-.5-.5-2.1z" fill="#fff"/></svg></span>';
+const cardInfo=c=>{const s=LS.cards[c.n],done=!!(s&&s.done),work=!done&&LS.current&&LS.current.card===c.n;return {s,done,work};};
+function fmtTime(iso){try{const d=new Date(iso);return d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';}catch(e){return iso;}}
+
+/* Welche Karte ist als Nächstes dran? */
+function nextCard(){
+  if(LS.current){const c=CARDS.find(x=>x.n===LS.current.card);if(c&&!cardInfo(c).done)return {c,mode:'weiter'};}
+  const open=CARDS.find(c=>!cardInfo(c).done);
+  if(!open)return {c:CARDS[CARDS.length-1],mode:'fertig'};
+  return {c:open,mode:Object.keys(LS.cards).length?'naechste':'start'};
+}
+
+function render(msg){
+  const nx=nextCard();
+  /* Kacheln */
+  $('tiles').innerHTML=CARDS.map(c=>{const {s,done,work}=cardInfo(c);
+    const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
+    const lab=done?'erledigt':work?(s&&s.step?`Schritt ${s.step+1}`:'in Arbeit'):`Karte ${c.n}`;
+    return `<a class="tile${c.n===nx.c.n&&nx.mode!=='fertig'?' next':''}" href="${c.url}"><span class="row">${icon}<span class="lab">${lab}</span></span><span class="tt">${c.title}</span></a>`;}).join('');
+  /* Start-Knopf */
+  $('go').href=nx.c.url;
+  $('goTxt').textContent=nx.mode==='start'?"Los geht's!":nx.mode==='weiter'?`Weiter mit Karte ${nx.c.n}`:nx.mode==='naechste'?`Weiter zu Karte ${nx.c.n}`:'Alles geschafft – nochmal ansehen';
+  /* Menü */
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'
+   +'<a href="#" class="cur"><span class="n">★</span><span class="tt">Willkommen</span></a>'
+   +CARDS.map(c=>{const {s,done,work}=cardInfo(c);const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
+     return `<a href="${c.url}" target="_top">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
+   +'<div class="soon">Weitere Karten folgen.</div>'
+   +'<div class="lsbar"><button type="button" id="lsSave">Lernstand speichern</button><button type="button" id="lsLoad">Lernstand laden</button></div>'
+   +`<div class="lsinfo">${msg||(LS.saved?'Zuletzt gespeichert: '+fmtTime(LS.saved):'Noch nicht als Datei gespeichert.')}</div>`
+   +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>';
+}
+
+/* Speichern / Laden / Zurücksetzen – gleiches Dateiformat wie in den Lernkarten */
+function lsSave(){
+  LS.saved=new Date().toISOString();store();
+  const d=new Date(),f=`ozobot-lernstand-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  render('Gespeichert als '+f);
+}
+async function lsLoadFile(file){
+  try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
+    LS=o;store();fillEvo();render('Lernstand geladen.');
+  }catch(e){render('Diese Datei ist kein Lernstand der Ozobot-Lernkarten.');}
+}
+const lsFile=document.createElement('input');lsFile.type='file';lsFile.accept='.json,application/json';lsFile.style.display='none';document.body.appendChild(lsFile);
+lsFile.addEventListener('click',e=>e.stopPropagation());
+lsFile.onchange=e=>{const f=e.target.files[0];if(f)lsLoadFile(f);lsFile.value='';};
+
+let resetArmed=false;
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);if(!o)resetArmed=false;}
+$('burger').onclick=e=>{e.stopPropagation();render();toggleCards();};
+$('cards').onclick=e=>{
+  if(e.target.closest('#lsSave')){lsSave();return;}
+  if(e.target.closest('#lsLoad')){lsFile.click();return;}
+  if(e.target.closest('#lsReset')){
+    if(!resetArmed){resetArmed=true;render('Wirklich alles löschen? Tippe noch einmal auf „Neu beginnen“.');return;}
+    resetArmed=false;LS=fresh();try{localStorage.removeItem(LS_KEY);}catch(x){}fillEvo();render('Alles zurückgesetzt.');return;}
+  const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}
+};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+/* ---------- Evo-Nummer ---------- */
+function fillEvo(){
+  const sel=$('evoNr');
+  sel.innerHTML='<option value="">– bitte wählen –</option>'+Array.from({length:18},(_,i)=>{const v='Ozobot'+String(i+1).padStart(2,'0');return `<option value="${v}">${v}</option>`;}).join('');
+  sel.value=LS.evo||'';
+}
+fillEvo();
+$('evoNr').onchange=e=>{LS.evo=e.target.value||undefined;store();showNumberSide();};
+$('evoNr').onfocus=()=>showNumberSide();
+
+/* ---------- Schild: Seiten umschalten ---------- */
+$('toHelp').onclick=()=>{$('pWelcome').classList.remove('on');$('pHelp').classList.add('on');};
+$('toWelcome').onclick=()=>{$('pHelp').classList.remove('on');$('pWelcome').classList.add('on');};
+
+/* ---------- Ketten ---------- */
+(function drawChains(){
+  const N={x:180,y:5},E=[{x:40,y:96},{x:320,y:96}];let g='';
+  for(const e of E){
+    const dx=e.x-N.x,dy=e.y-N.y,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,n=Math.round(L/6.2);
+    for(let i=0;i<n;i++){const q=(i+.5)/n,x=(N.x+dx*q).toFixed(1),y=(N.y+dy*q).toFixed(1);
+      g+=i%2?`<line x1="-3.2" y1="0" x2="3.2" y2="0" stroke="#8b96a3" stroke-width="1.7" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${a})"/>`
+            :`<ellipse rx="4.1" ry="2.1" fill="none" stroke="#c3cbd4" stroke-width="1.1" transform="translate(${x} ${y}) rotate(${a})"/>`;}
+    g+=`<circle cx="${e.x}" cy="${e.y}" r="5.5" fill="#262a33" stroke="#aeb7c1" stroke-width="2"/>`;
+  }
+  g+=`<circle cx="${N.x}" cy="${N.y}" r="4.5" fill="#7d8794" stroke="#c3cbd4" stroke-width="1.5"/>`;
+  $('chains').innerHTML=g;
+})();
+
+/* ---------- Evo in 3D ---------- */
+let showNumberSide=()=>{};
+if(window.EvoSim){
+  const model=new EvoSim.Model();
+  const view=new EvoSim.View3D($('evo'),model,{labels:false,ranges:false,floor:true});
+  view.dist=96;view.target=[0,12,0];view.pitch=22;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let idle=reduce?Infinity:0,last=performance.now();
+  $('evo').addEventListener('pointerdown',()=>{idle=-1;});
+  $('evo').addEventListener('pointerup',()=>{idle=reduce?Infinity:0;});
+  /* Seite mit der Nummer zeigen: gegenüber der Ein-/Aus-Taste (Taste links → Nummer rechts) */
+  showNumberSide=()=>{view.setView('right',800);idle=reduce?Infinity:-4;};
+  /* Lichter wechseln langsam die Farbe */
+  const COLS=['lightblue','green','yellow','orange','magenta','cyan','violet'];let ci=0;
+  const light=()=>{const c=COLS[ci++%COLS.length];model.setTopLight(c);model.setFrontLights(c);};
+  light();if(!reduce)setInterval(light,1400);
+  function frame(t){
+    const dt=(t-last)/1000;last=t;
+    if(idle>=0&&idle<Infinity){idle+=dt;if(idle>2&&!view._anim)view.yaw+=dt*14;}
+    else if(idle<-1){idle+=dt;if(idle>=-1)idle=0;}
+    view.render();requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}else{$('evo').style.display='none';document.querySelector('.hint').style.display='none';}
+
+/* ---------- Skalierung aufs Gerät ---------- */
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+/* Lernstand kann sich in einem anderen Tab geändert haben */
+addEventListener('storage',e=>{if(e.key===LS_KEY){try{const o=JSON.parse(e.newValue);LS=o&&o.app==='ozobot-lernkarten'?o:fresh();}catch(x){LS=fresh();}fillEvo();render();}});
+addEventListener('pageshow',()=>{try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}fillEvo();render();});
+render();
+}
+</script>
+</body>
+</html>
