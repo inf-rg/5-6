@@ -165,7 +165,7 @@ const STEPS=[
   x:'Stelle Evo in den orangen Kreis – er ist genau so groß wie Evo. Überlege: In welche Richtung schaut Evo? Wie weit muss er fahren, und wo muss er abbiegen?',
   run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
  {h:'Programmieren',
-  x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Stelle Stufe 2 ein und baue dein Programm mit »move« und »rotate«.',
+  x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue dein Programm mit »move« und »rotate«.',
   run:async t=>{clearHl();$('ozoBtn').classList.add('pulse');await sleep(3500,t);}},
  {h:'Überspielen und testen',task:true,
   x:'Übertrage dein Programm wie in Karte 3 und teste es auf der Map. Klappt etwas noch nicht? Ändere die Zahlen und probiere es noch einmal. Hake ab, was schon klappt:',
