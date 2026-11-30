@@ -157,3 +157,18 @@ Jeder Meilenstein ist für sich lauffähig und wird auf iPad (Safari) und PC (Ed
 3. **iPads:** persönlich oder geteilt? Das bestimmt, wie wichtig „Sichern & abmelden“ ist
 4. **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
 5. **Repository-Konto:** privates Konto oder Schul-Organisation (wegen des gemeinsamen Browser-Speichers und der URL)
+
+---
+
+## Teil D – Umsetzung in den Map-Karten (Stand: Prototyp)
+
+Jede Map-Aufgabe folgt den drei Phasen des Methodenblatts:
+
+1. **Ziele setzen & planen** (vor dem Programmieren): Planungsbogen mit zwei Seiten
+   - Aufgabe in eigenen Worten · Erkennungszeichen für „geschafft“ (= spätere Kriterien) · Material (Evo-Nummer aus der Willkommenskarte) · Zuversicht 1–5
+   - To-do-Liste (Zuerst / Dann / Zum Schluss) · geschätzte Zeit · mögliche Schwierigkeiten und Gegenmittel
+2. **Programmieren & testen**: wie bisher (Editor-Knopf, Selbstkontrolle)
+3. **Auswerten**: folgt – Vergleich mit den eigenen Erkennungszeichen, geplanter und gebrauchter Zeit, Vorsatz fürs nächste Mal
+
+Alle Eingaben werden sofort im Lernstand gespeichert (`cards[n].data.plan`) und mit »Lernstand speichern« als JSON-Datei gesichert.
+Prototyp: Karte 4, Schritt »Plane dein Vorgehen«.

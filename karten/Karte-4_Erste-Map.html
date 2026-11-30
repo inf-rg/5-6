@@ -89,6 +89,45 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .checks button.on{border-color:#2f9e55;background:#e3f5e9}
 .checks .bx{width:26px;height:26px;border-radius:7px;border:2px solid #9aa7b6;display:grid;place-items:center;flex:none;background:#fff}
 .checks button.on .bx{background:#2f9e55;border-color:#2f9e55}
+
+/* ---------- SRL Phase 1: Planungsbogen ---------- */
+#plan{position:absolute;left:22px;top:18px;width:600px;height:648px;z-index:8;display:none;background:#fffdf6;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);padding:14px 20px 14px;color:var(--ink);font-family:Nunito,sans-serif;flex-direction:column}
+#plan.on{display:flex}
+#plan .ph{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#plan .ph span{flex:1;text-align:center;font:900 12.5px Nunito,sans-serif;padding:5px 4px;border-radius:8px;background:#e8eef5;color:#7a8899}
+#plan .ph span.on{background:#12355b;color:#fff}
+#plan .ph i{color:#9aa7b6;font-style:normal;font-weight:900}
+#plan .hd{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+#plan .hd svg{flex:none}
+#plan .hd h3{margin:0;font-size:22px;font-weight:900;color:var(--deep);flex:1}
+#plan .hd .pg{font:800 13px Nunito,sans-serif;color:#5b6f86}
+#plan .q{margin:9px 0 0}
+#plan .q>b{display:block;font-size:16px;font-weight:900;color:var(--deep);margin-bottom:5px}
+#plan .q>b em{font-style:normal;font-weight:700;color:#5b6f86;font-size:13.5px}
+#plan textarea,#plan input[type=text]{width:100%;box-sizing:border-box;border:2px solid #c9d5e2;border-radius:9px;padding:7px 10px;font:700 15.5px Nunito,sans-serif;color:var(--ink);background:#fff;resize:none;-webkit-user-select:text;user-select:text}
+#plan textarea:focus,#plan input[type=text]:focus{outline:none;border-color:#2fb6b2;box-shadow:0 0 0 3px rgba(47,182,178,.25)}
+#plan .chips{display:flex;flex-wrap:wrap;gap:6px}
+#plan .chips button{border:2px solid #c9d5e2;background:#fff;border-radius:18px;padding:5px 11px;font:800 14px Nunito,sans-serif;color:var(--deep);cursor:pointer}
+#plan .chips button.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+#plan .chips button.on::before{content:"✓ ";font-weight:900}
+#plan .steps{display:flex;flex-direction:column;gap:6px}
+#plan .steps label{display:flex;align-items:center;gap:8px;font:900 14px Nunito,sans-serif;color:#5b6f86}
+#plan .steps label span{width:112px;flex:none}
+#plan .time{display:flex;align-items:center;gap:12px}
+#plan .time input{flex:1;accent-color:#f58220}
+#plan .time output{font:900 18px Nunito,sans-serif;color:var(--deep);min-width:110px}
+#plan .conf{display:flex;gap:8px;align-items:center}
+#plan .conf button{width:42px;height:42px;border-radius:50%;border:2px solid #c9d5e2;background:#fff;font:900 16px Nunito,sans-serif;color:var(--deep);cursor:pointer}
+#plan .conf button.on{background:#ffc928;border-color:#d9a400}
+#plan .conf small{font:700 13px Nunito,sans-serif;color:#5b6f86}
+#plan .err{color:#b3261e;font:800 13.5px Nunito,sans-serif;margin-top:3px;display:none}
+#plan .err.on{display:block}
+#plan .ft{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:10px}
+#plan .ft .saved{flex:1;font:700 13px Nunito,sans-serif;color:#2f7a4b}
+#plan .ft button{height:44px;border:0;border-radius:11px;padding:0 18px;font:900 17px Nunito,sans-serif;cursor:pointer}
+#plan .ft .back{background:#7fc4ea;color:var(--deep)}
+#plan .ft .next{background:#f58220;color:#fff;box-shadow:0 3px 0 #c45f0c}
+#plan .done{display:flex;align-items:center;gap:8px;background:#e3f5e9;border-radius:10px;padding:8px 12px;font:800 15px Nunito,sans-serif;color:#1d6b38;margin-top:8px}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
 <script src="../assets/js/karten-player.js"></script>
@@ -114,6 +153,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
         <div class="chip" id="chipStep">1 step = 1 cm – miss mit dem Lineal nach!</div>
       </div>
     </div>
+    <div id="plan" aria-label="Planungsbogen"></div>
     <div id="actions">
       <a id="ozoBtn" class="ozo" href="https://ozoblockly.com/editor?lang=en&amp;robot=evo&amp;mode=2" target="_blank" rel="noopener">
         <span class="ol"><span class="o">OZO</span><span class="bl">Blockly</span></span>Editor öffnen
@@ -140,7 +180,7 @@ const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 let tok=0;
 
 /* ---------- Hervorhebungen auf der Map ---------- */
-function clearHl(){document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
+function clearHl(){showPlan(false);document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
 const hl=id=>$(id).classList.add('on');
 
 /* ---------- Selbstkontrolle ---------- */
@@ -154,6 +194,61 @@ function renderChecks(){
 $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[step].task)return;const i=+b.dataset.c;checks[i]=!checks[i];renderChecks();
   if(checks.every(Boolean)){lsDone();KP.done();}else lsTouch();};
 
+
+/* ---------- SRL Phase 1: Ziele setzen und planen (Planungsbogen) ---------- */
+const GOALS=['Evo bleibt auf dem Blatt.','Evo fährt einmal ganz um den Block.','Evo kommt wieder im Startkreis an.'];
+const STUFF=['Map, mit 100 % gedruckt','Lineal','iPad oder Computer','Stift'];
+const RISKS=['Strecken richtig messen','Links und rechts verwechseln','Überspielen klappt nicht','Evo verlässt das Blatt'];
+const CONF=['','gar nicht','eher nicht','vielleicht','ziemlich','ganz sicher'];
+let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};
+const evoName=()=>LS.evo||'mein Evo';
+const ICON_ZIEL='<svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="#ffc928"/><circle cx="17" cy="17" r="10" fill="#fff"/><circle cx="17" cy="17" r="5" fill="#f58220"/><path d="M17 17l12-12M24 4.5h5v5" fill="none" stroke="#12355b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function chips(list,sel,key){return `<div class="chips" data-k="${key}">${list.map((t,i)=>`<button type="button" data-i="${i}" class="${sel.includes(i)?'on':''}">${t}</button>`).join('')}</div>`;}
+function renderPlan(){
+  const p=plan,pg=p.page;
+  let h=`<div class="ph"><span class="on">1 · Ziele setzen &amp; planen</span><i>›</i><span>2 · Programmieren &amp; testen</span><i>›</i><span>3 · Auswerten</span></div>
+   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Mein Block«</h3><span class="pg">Seite ${pg+1} von 2</span></div>`;
+  if(pg===0){
+    h+=`<div class="q"><b>Was ist genau deine Aufgabe? <em>Schreib es mit deinen Worten.</em></b>
+       <textarea id="pAufgabe" rows="2" maxlength="300" placeholder="Evo soll …">${esc(p.aufgabe)}</textarea><div class="err" id="eAufgabe">Schreib kurz auf, was Evo tun soll.</div></div>
+     <div class="q"><b>Woran erkennst du, dass du es geschafft hast? <em>Tippe an.</em></b>${chips(GOALS,p.kriterien,'kriterien')}<div class="err" id="eKrit">Wähle mindestens ein Erkennungszeichen.</div></div>
+     <div class="q"><b>Was brauchst du?</b>${chips([`Evo (${esc(evoName())})`,...STUFF],p.material,'material')}</div>
+     <div class="q"><b>Wie sicher bist du, dass du es schaffst?</b><div class="conf">${[1,2,3,4,5].map(n=>`<button type="button" data-z="${n}" class="${p.zuversicht===n?'on':''}" aria-label="${CONF[n]}">${n}</button>`).join('')}<small>${p.zuversicht?CONF[p.zuversicht]:'1 = gar nicht · 5 = ganz sicher'}</small></div></div>`;
+  }else{
+    h+=`<div class="q"><b>Welche Schritte planst du? <em>Deine To-do-Liste</em></b><div class="steps">
+       ${['Zuerst …','Dann …','Zum Schluss …'].map((l,i)=>`<label><span>${l}</span><input type="text" data-s="${i}" maxlength="120" value="${esc(p.schritte[i])}"></label>`).join('')}</div><div class="err" id="eSchritte">Plane mindestens einen Schritt.</div></div>
+     <div class="q"><b>Wie viel Zeit brauchst du?</b><div class="time"><input type="range" id="pMin" min="5" max="45" step="5" value="${p.minuten}"><output id="pMinO">${p.minuten} Minuten</output></div></div>
+     <div class="q"><b>Was könnte schwierig werden?</b>${chips(RISKS,p.risiken,'risiken')}</div>
+     <div class="q"><b>Und was machst du dann?</b><textarea id="pGegen" rows="2" maxlength="300" placeholder="Dann …">${esc(p.gegenmittel)}</textarea></div>`;
+  }
+  h+=(p.fertig?`<div class="done">✓ Plan fertig – du kannst ihn trotzdem noch ändern.</div>`:'')+
+    `<div class="ft"><span class="saved" id="pSaved">${LS.saved||lsReady?'Wird automatisch gespeichert.':''}</span>`+
+    (pg===1?'<button type="button" class="back" id="pBack">‹ Zurück</button>':'')+
+    `<button type="button" class="next" id="pNext">${pg===0?'Weiter ›':(p.fertig?'Plan speichern ✓':'Plan fertig ✓')}</button></div>`;
+  $('plan').innerHTML=h;
+}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function planSave(){lsTouch();const s=$('pSaved');if(s)s.textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function planCheck(){let ok=true;const show=(id,bad)=>{const e=$(id);if(e)e.classList.toggle('on',bad);if(bad)ok=false;};
+  if(plan.page===0){show('eAufgabe',plan.aufgabe.trim().length<5);show('eKrit',!plan.kriterien.length);}
+  else show('eSchritte',!plan.schritte.some(x=>x.trim()));
+  return ok;}
+$('plan').addEventListener('input',e=>{const t=e.target;
+  if(t.id==='pAufgabe'){plan.aufgabe=t.value;$('eAufgabe').classList.remove('on');}
+  else if(t.id==='pGegen')plan.gegenmittel=t.value;
+  else if(t.dataset.s!==undefined){plan.schritte[+t.dataset.s]=t.value;$('eSchritte').classList.remove('on');}
+  else if(t.id==='pMin'){plan.minuten=+t.value;$('pMinO').textContent=t.value+' Minuten';}
+  planSave();});
+$('plan').addEventListener('click',e=>{const c=e.target.closest('.chips button'),z=e.target.closest('[data-z]');
+  if(c){const k=c.parentNode.dataset.k,i=+c.dataset.i,a=plan[k];const j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();c.classList.toggle('on');if(k==='kriterien')$('eKrit').classList.remove('on');planSave();return;}
+  if(z){plan.zuversicht=+z.dataset.z;renderPlan();planSave();return;}
+  if(e.target.closest('#pBack')){plan.page=0;renderPlan();planSave();return;}
+  if(e.target.closest('#pNext')){if(!planCheck())return;
+    if(plan.page===0){plan.page=1;renderPlan();planSave();return;}
+    const first=!plan.fertig;plan.fertig=true;plan.fertigAm=plan.fertigAm||new Date().toISOString();renderPlan();planSave();
+    if(first&&STEPS[step].plan)solved();}});
+function showPlan(on){$('plan').classList.toggle('on',on);if(on)renderPlan();}
+
 /* ---------- Schritte ---------- */
 const STEPS=[
  {h:'Deine erste Map',
@@ -165,6 +260,9 @@ const STEPS=[
  {h:'Start und Ziel',
   x:'Stelle Evo in den orangen Kreis – er ist genau so groß wie Evo. Überlege: In welche Richtung schaut Evo? Wie weit muss er fahren, und wo muss er abbiegen?',
   run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
+ {h:'Plane dein Vorgehen',task:true,plan:true,
+  x:'Bevor du programmierst, planst du: Was ist dein Ziel, was brauchst du, welche Schritte machst du? Fülle den Planungsbogen aus. Alles wird in deinem Lernstand gespeichert.',
+  run:async t=>{clearHl();showPlan(true);}},
  {h:'Programmieren',
   x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue dein Programm mit »move« und »rotate«.',
   run:async t=>{clearHl();$('ozoBtn').classList.add('pulse');await sleep(3500,t);}},
@@ -195,8 +293,9 @@ let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
 try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
 const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
 let lsReady=false;
-function collectCard(){return {checks:checks.slice()};}
-function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(STEPS[step].task)renderChecks();}
+function collectCard(){return {checks:checks.slice(),plan};}
+function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);
+  if(STEPS[step].plan)renderPlan();else if(STEPS[step].task)renderChecks();}
 function lsTouch(){if(!lsReady)return;LS.current={card:THIS,step};const c=cardState(THIS);c.step=step;c.data=collectCard();
   try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}renderCards();}
 function lsDone(){cardState(THIS).done=true;lsTouch();}
@@ -218,7 +317,7 @@ function lsSave(){LS.saved=new Date().toISOString();lsTouch();
   const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   renderCards('Gespeichert als '+f);}
-function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);
+function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d.plan)plan=Object.assign(plan,d.plan);
   if(c&&c.step&&STEPS[c.step]){go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
 async function lsLoadFile(file){
   try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
@@ -236,7 +335,7 @@ $('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
 $('cards').onclick=e=>{
   if(e.target.closest('#lsSave')){lsSave();return;}
   if(e.target.closest('#lsLoad')){lsFile.click();return;}
-  if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}checks=[false,false,false];setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
+  if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}checks=[false,false,false];plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
   const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
 
