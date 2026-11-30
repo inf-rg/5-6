@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernkarte: Mein Block mit Straße</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Karte 6: Mein Block mit Straße – Map-Karte im Stil von Karte 4 (noch in Entwicklung). */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+/* Kopf */
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:#7fc4ea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}.burger.open i{background:var(--deep)}
+.burger:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:#eef3f8}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a.cur .n{background:var(--acc);color:var(--deep)}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .st.work{background:#f58220}
+#cards a .tt{flex:1}
+#cards a em{font-style:normal;font-size:12px;font-weight:800;color:#b35c00;background:#ffe7cf;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#cards .lsbar{display:flex;gap:6px;margin:8px 4px 4px;border-top:1px solid #e3e9f0;padding-top:10px}
+#cards .lsbar button{flex:1;min-height:40px;border:0;border-radius:9px;background:#7fc4ea;color:var(--deep);font:800 14px Nunito,sans-serif;cursor:pointer}
+#cards .lsinfo{padding:4px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+#cards .lsreset{margin:4px 8px 2px;border:0;background:none;color:#a33;font:800 12.5px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+#cards .soon{padding:8px 10px 6px;font-size:13.5px;color:#7a8899;font-weight:700}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+.dots{display:flex;gap:5px}
+.dots button{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--acc);border-color:var(--acc)}
+.dots button.done{background:rgba(255,255,255,.55)}
+
+.nav{display:flex;gap:6px;margin-left:6px}
+.nav button{height:34px;min-width:34px;border:0;border-radius:9px;font:900 14px Nunito,sans-serif;cursor:pointer;background:#7fc4ea;color:var(--deep);padding:0 10px}
+.nav #prev,.nav #next{width:34px;padding:0}
+.nav #next{background:#f58220;color:#fff}
+.nav #auto.on{background:#2fb6b2;color:#fff}
+.nav button:disabled{background:#8a9099;color:#c9ced5;opacity:1;cursor:default}
+.nav button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* Arbeitsfläche: Tisch mit der Map */
+#ed{position:absolute;left:14px;top:70px;width:996px;height:684px;border-radius:8px;overflow:hidden;background:#262a33;box-shadow:0 0 0 2px #1b1e25}
+#desk{position:absolute;left:0;top:0;width:620px;bottom:0}
+#paper{position:absolute;left:24px;top:62px;width:576px;height:407px;background:#fff;border-radius:3px;box-shadow:0 10px 26px rgba(0,0,0,.5);transform:rotate(-1.2deg);transition:box-shadow .4s}
+#paper img{display:block;width:100%;height:100%}
+#paper.glow{box-shadow:0 0 0 5px #ffc928,0 10px 26px rgba(0,0,0,.5)}
+.hl{position:absolute;border:4px solid #ffc928;border-radius:10px;opacity:0;transform:scale(1.15);transition:opacity .35s,transform .35s;pointer-events:none;box-shadow:0 0 18px rgba(255,201,40,.7)}
+.hl.round{border-radius:50%}
+.hl.on{opacity:1;transform:none;animation:hlP 1.2s ease-in-out infinite}
+@keyframes hlP{50%{box-shadow:0 0 30px rgba(255,201,40,1)}}
+.chip{position:absolute;left:112px;top:318px;background:#12355b;color:#fff;font:800 17px Nunito,sans-serif;padding:8px 14px;border-radius:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.chip.on{opacity:1;transform:none}
+#actions{position:absolute;left:34px;top:520px;width:560px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.ozo{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 20px 0 12px;border-radius:12px;background:#13a8b4;color:#fff;text-decoration:none;font:900 21px Nunito,sans-serif;box-shadow:0 4px 0 #0d7d86}
+.ozo:active{transform:translateY(2px);box-shadow:0 2px 0 #0d7d86}
+.ozo:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.ozo .ol{display:inline-flex;align-items:flex-end;background:#262a33;border-radius:8px;padding:5px 8px}
+.ozo .o{border:2px solid #e8e8e8;border-radius:4px;color:#fff;font:400 12px/1 Lato,sans-serif;letter-spacing:1px;padding:2px 4px 3px;margin-bottom:6px}
+.ozo .bl{background:#19b3bb;color:#fff;font:900 16px/1 Lato,sans-serif;padding:4px 6px 5px;border-radius:4px;margin-left:-2px}
+.ozo.pulse{animation:ozP 1.1s ease-in-out infinite}
+@keyframes ozP{0%,100%{box-shadow:0 4px 0 #0d7d86,0 0 0 0 rgba(255,201,40,.9)}50%{box-shadow:0 4px 0 #0d7d86,0 0 0 9px rgba(255,201,40,.5)}}
+.print{display:flex;align-items:center;gap:8px;color:#c9d2dd;font:800 15px Nunito,sans-serif}
+.print a{color:var(--deep);background:#7fc4ea;border-radius:8px;padding:5px 12px;text-decoration:none;font-weight:900}
+/* Schild */
+#chains{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
+#sign{position:absolute;left:668px;top:0;width:288px;z-index:4}
+.board{position:relative;margin-top:96px;min-height:380px;background:#fffdf6;border:3px solid #12355b;border-radius:12px;padding:18px 18px 16px;box-shadow:0 10px 24px rgba(0,0,0,.45);color:var(--ink)}
+.board .st{font-size:14px;font-weight:900;color:#5b6f86}
+.board h2{margin:4px 0 10px;font-size:23px;font-weight:900;line-height:1.15;color:var(--deep);text-wrap:balance}
+.board p{margin:0;font-size:17.5px;line-height:1.42;font-weight:600}
+#fb{font-weight:800;font-size:16.5px;line-height:1.3;margin-top:10px}
+.checks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.checks button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid #c9d5e2;background:#fff;border-radius:10px;padding:8px 10px;font:800 16px/1.25 Nunito,sans-serif;color:var(--deep);cursor:pointer}
+.checks button.on{border-color:#2f9e55;background:#e3f5e9}
+.checks .bx{width:26px;height:26px;border-radius:7px;border:2px solid #9aa7b6;display:grid;place-items:center;flex:none;background:#fff}
+.checks button.on .bx{background:#2f9e55;border-color:#2f9e55}
+
+.dev-sticker{position:absolute;left:404px;top:528px;width:214px;z-index:20;transform:rotate(-7deg);background:#ffd60a;color:#1a1a1a;border-radius:10px;padding:12px 14px 13px;text-align:center;font:900 22px/1.15 Nunito,sans-serif;box-shadow:0 8px 18px rgba(0,0,0,.45);border:6px solid transparent;background-clip:padding-box;outline:6px solid transparent;
+  background-image:linear-gradient(#ffd60a,#ffd60a),repeating-linear-gradient(-45deg,#1a1a1a 0 10px,#ffd60a 10px 20px);background-origin:border-box;background-clip:padding-box,border-box;pointer-events:none}
+.dev-sticker small{display:block;font-size:13px;font-weight:800;margin-top:4px;opacity:.8}
+.variants{display:flex;align-items:center;gap:8px;color:#c9d2dd;font:800 15px Nunito,sans-serif}
+.variants button{min-width:38px;height:32px;border:0;border-radius:8px;background:#7fc4ea;color:var(--deep);font:900 16px Nunito,sans-serif;cursor:pointer}
+.variants button.on{background:#ffc928}
+@media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
+</style>
+<script src="../assets/js/karten-player.js"></script>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">Karte 6</span>
+    <h1>Mein Block mit Straße</h1>
+    <div class="dots" id="dots"></div>
+    <div class="nav"><button id="prev" aria-label="Zurück"><svg width="12" height="14" viewBox="0 0 12 14" style="display:block;margin:auto;transform:scaleX(-1)"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><button id="again" aria-label="Schritt wiederholen">↻</button><button id="next" aria-label="Abspielen / weiter"><svg width="12" height="14" viewBox="0 0 12 14" style="display:block;margin:auto"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button><button id="auto" aria-label="Automatisch bis zur nächsten Aufgabe"><svg width="15" height="11" viewBox="0 0 15 11" style="vertical-align:-1px;margin-right:5px"><path d="M0 0l7 5.5L0 11zM7.5 0l7 5.5-7 5.5z" fill="currentColor"/></svg>Auto</button></div>
+  </div>
+
+  <nav id="cards" aria-label="Lernkarten"></nav>
+  <div id="ed">
+    <div id="desk">
+      <div id="paper">
+        <img id="mapImg" src="maps/Mein-Block-Strasse-A4.png" alt="Map »Mein Block« mit Straße: Block in der Mitte, Ecken A bis D, Startfeld unten">
+        <div class="hl" id="hlStart" style="left:244px;top:281px;width:87px;height:96px"></div>
+        <div class="chip" id="chipStep" style="left:250px;top:311px">1 Punkt auf der Straße = 1 Schritt = 1 cm</div>
+      </div>
+    </div>
+    <div id="actions">
+      <a id="ozoBtn" class="ozo" href="https://ozoblockly.com/editor?lang=en&amp;robot=evo&amp;mode=2" target="_blank" rel="noopener">
+        <span class="ol"><span class="o">OZO</span><span class="bl">Blockly</span></span>Editor öffnen
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <div class="print"><span>Map drucken (100 %):</span><a id="pr0" href="maps/Mein-Block-Strasse-A4.pdf" target="_blank" rel="noopener">A4</a><a id="pr1" href="maps/Mein-Block-Strasse-A3.pdf" target="_blank" rel="noopener">A3</a></div>
+    </div>
+    <div class="dev-sticker" role="note">Noch im Entwicklungs&shy;stadium!<small>Diese Karte wird noch überarbeitet.</small></div>
+    <div id="sign">
+      <svg id="chains" width="288" height="108" viewBox="0 0 288 108"></svg>
+      <div class="board">
+        <div class="st" id="stn">Schritt 1 von 5</div>
+        <h2 id="sth">…</h2>
+        <p id="stx"></p>
+        <div id="extra"></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
+let tok=0;
+
+/* ---------- Hervorhebungen auf der Map ---------- */
+function clearHl(){document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
+const hl=id=>$(id).classList.add('on');
+
+/* ---------- Selbstkontrolle ---------- */
+const CHECKS=["Evo bleibt auf der Straße.", "Evo fährt an A, B, C und D vorbei.", "Evo kommt wieder im Startfeld an."];
+let checks=CHECKS.map(()=>false);
+function renderChecks(){
+  const all=checks.every(Boolean);
+  $('extra').innerHTML=`<ul class="checks">${CHECKS.map((c,i)=>`<li><button type="button" data-c="${i}" class="${checks[i]?'on':''}" aria-pressed="${checks[i]}"><span class="bx">${checks[i]?'<svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</span>${c}</button></li>`).join('')}</ul>`+
+    (all?'<div id="fb" style="color:#237a41">Super! Du hast »Mein Block mit Straße« geschafft.</div>':'');
+}
+$('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[step].task)return;const i=+b.dataset.c;checks[i]=!checks[i];renderChecks();
+  if(checks.every(Boolean)){lsDone();KP.done();}else lsTouch();};
+
+/* ---------- Schritte ---------- */
+const STEPS=[
+ {h:'Die Map',
+  x:"Hol dir die Map »Mein Block mit Straße« und lege sie vor dich auf den Tisch.",
+  run:async t=>{clearHl();$('paper').classList.add('glow');await sleep(2500,t);}},
+ {h:'Die Aufgabe',
+  x:"Fahre einmal um den Block und zurück zu Start und Ziel. Bleib dabei auf der Straße.",
+  run:async t=>{clearHl();$('paper').classList.add('glow');await sleep(3000,t);}},
+ {h:'Start',
+  x:"Stelle Evo ins Startfeld, die Nase zeigt in Pfeilrichtung. Zähle die Punkte auf der Straße: Ein Punkt ist ein Schritt.",
+  run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
+ {h:'Programmieren',
+  x:"Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue dein Programm.",
+  run:async t=>{clearHl();$('ozoBtn').classList.add('pulse');await sleep(3500,t);}},
+ {h:'Überspielen und testen',task:true,
+  x:'Übertrage dein Programm wie in Karte 3 und teste es auf der Map. Hake ab, was schon klappt:',
+  run:async t=>{clearHl();renderChecks();}}
+];
+
+/* ---------- Alle Lernkarten (hier neue Karten ergänzen) ---------- */
+const CARDS=[
+ {n:1,title:'Stufen umschalten',url:'Karte-1_Stufen-umschalten.html'},
+ {n:2,title:'Programm zusammenklicken',url:'Karte-2_Programm-zusammenklicken.html'},
+ {n:3,title:'Programm auf Evo überspielen',url:'Karte-3_Programm-ueberspielen.html'},
+ {n:4,title:'Erste Map: Mein Block',url:'Karte-4_Erste-Map.html'},
+ {n:5,title:'Karnevalsfahrt um den Block',url:'Karte-5_Karnevalsfahrt.html'},
+ {n:6,title:'Mein Block mit Straße',url:'Karte-6_Mein-Block-Strasse.html'},
+ {n:7,title:'Zum Training',url:'Karte-7_Zum-Training.html'},
+ {n:8,title:'Aufs Dach',url:'Karte-8_Aufs-Dach.html'},
+ {n:9,title:'Bleib im Gehege',url:'Karte-9_Bleib-im-Gehege.html'},
+ {n:10,title:'Pylonen-Parcours',url:'Karte-10_Pylonen-Parcours.html'},
+ {n:11,title:'Fehlersuche',url:'Karte-11_Fehlersuche.html'},
+ {n:12,title:'Rennstrecke',url:'Karte-12_Rennstrecke.html'}
+];
+const THIS=6;
+/* ---------- Lernstand: als JSON-Datei speichern/laden, zusätzlich automatisch im Browser ---------- */
+const LS_KEY='ozobot-lernstand';
+let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
+try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
+const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
+let lsReady=false;
+function collectCard(){return {checks:checks.slice()};}
+function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(STEPS[step].task)renderChecks();}
+function lsTouch(){if(!lsReady)return;LS.current={card:THIS,step};const c=cardState(THIS);c.step=step;c.data=collectCard();
+  try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}renderCards();}
+function lsDone(){cardState(THIS).done=true;lsTouch();}
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+const ICON_WORK='<span class="st work" title="in Arbeit"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2l-5.6 5.6a1.6 1.6 0 0 0 2.3 2.3l5.6-5.6a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.1-.5-.5-2.1z" fill="#fff"/></svg></span>';
+function fmtTime(iso){try{const d=new Date(iso);return d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';}catch(e){return iso;}}
+function renderCards(msg){
+  const cur=LS.current?LS.current.card:THIS;
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
+    const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
+    return `<a href="${c.n===THIS||!c.url?'#':c.url}" target="_top" class="${c.n===THIS?'cur':''}">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
+   +'<div class="soon">Weitere Karten folgen.</div>'
+   +'<div class="lsbar"><button type="button" id="lsSave">Lernstand speichern</button><button type="button" id="lsLoad">Lernstand laden</button></div>'
+   +`<div class="lsinfo">${msg||(LS.saved?'Zuletzt gespeichert: '+fmtTime(LS.saved):'Noch nicht als Datei gespeichert.')}</div>`
+   +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>';
+}
+function lsSave(){LS.saved=new Date().toISOString();lsTouch();
+  const d=new Date(),f=`ozobot-lernstand-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  renderCards('Gespeichert als '+f);}
+function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);
+  if(c&&c.step&&STEPS[c.step]){go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
+async function lsLoadFile(file){
+  try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
+    LS=o;try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
+    const c=LS.current;
+    if(c&&c.card!==THIS){const k=CARDS.find(x=>x.n===c.card);renderCards(`Lernstand geladen. Du warst zuletzt bei Karte ${c.card}${k?' – »'+k.title+'«':''}. Tippe die Karte oben an.`);}
+    else{lsApply();renderCards('Lernstand geladen.');}
+  }catch(e){renderCards('Diese Datei ist kein Lernstand der Ozobot-Lernkarten.');}
+}
+const lsFile=document.createElement('input');lsFile.type='file';lsFile.accept='.json,application/json';lsFile.style.display='none';document.body.appendChild(lsFile);
+lsFile.addEventListener('click',e=>e.stopPropagation());
+lsFile.onchange=e=>{const f=e.target.files[0];if(f)lsLoadFile(f);lsFile.value='';};
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);}
+$('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
+$('cards').onclick=e=>{
+  if(e.target.closest('#lsSave')){lsSave();return;}
+  if(e.target.closest('#lsLoad')){lsFile.click();return;}
+  if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}checks=CHECKS.map(()=>false);setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
+  const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+/* ---------- Schritt-Steuerung (wie in den anderen Karten) ---------- */
+let step=0;
+/* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
+KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+  onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
+  nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;}});
+function go(i,play=true){KP.go(i,play);}
+function solved(){KP.solved();}
+function setAuto(){}
+
+/* ---------- Ketten und Skalierung ---------- */
+(function drawChains(){
+  const N={x:144,y:5},E=[{x:30,y:98},{x:258,y:98}];let g='';
+  for(const e of E){
+    const dx=e.x-N.x,dy=e.y-N.y,L=Math.hypot(dx,dy),a=Math.atan2(dy,dx)*180/Math.PI,n=Math.round(L/6.2);
+    for(let i=0;i<n;i++){const q=(i+.5)/n,x=(N.x+dx*q).toFixed(1),y=(N.y+dy*q).toFixed(1);
+      g+=i%2?`<line x1="-3.2" y1="0" x2="3.2" y2="0" stroke="#8b96a3" stroke-width="1.7" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${a})"/>`
+            :`<ellipse rx="4.1" ry="2.1" fill="none" stroke="#c3cbd4" stroke-width="1.1" transform="translate(${x} ${y}) rotate(${a})"/>`;}
+    g+=`<circle cx="${e.x}" cy="${e.y}" r="5.5" fill="#262a33" stroke="#aeb7c1" stroke-width="2"/>`;
+  }
+  g+=`<circle cx="${N.x}" cy="${N.y}" r="4.5" fill="#7d8794" stroke="#c3cbd4" stroke-width="1.5"/>`;
+  $('chains').innerHTML=g;
+})();
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+setTimeout(()=>{lsReady=true;renderCards();lsApply();KP.showStart();},200);
+}
+</script>
+</body>
+</html>

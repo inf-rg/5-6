@@ -64,6 +64,8 @@ const CSS = `
 .kp-start .go{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 30px;border:0;border-radius:14px;background:#f58220;color:#fff;font:900 24px Nunito,sans-serif;cursor:pointer;box-shadow:0 4px 0 #c45f0c}
 .kp-start .go:focus-visible{outline:3px solid #ffc928;outline-offset:3px}
 .kp-start .alt{display:block;margin:14px auto 0;border:0;background:none;color:#12355b;font:800 14px Nunito,sans-serif;text-decoration:underline;cursor:pointer}
+#cards a{padding:5px 10px!important;font-size:14.5px!important}
+#cards a .n,#cards a .st{width:24px!important;height:24px!important}
 .kp-paused *,.kp-paused *::before,.kp-paused *::after{animation-play-state:paused!important}
 .kp-paused .kp-start *,.kp-paused .kp-weiter{animation-play-state:running!important}
 `;

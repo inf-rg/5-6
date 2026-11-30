@@ -14,7 +14,8 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `karten/Karte-3_Programm-ueberspielen.html` | Karte 3: Programm auf Evo überspielen |
 | `karten/Karte-4_Erste-Map.html` | Karte 4: Erste Map »Mein Block« mit dem echten Evo, Link zum OzoBlockly-Editor |
 | `karten/Karte-5_Karnevalsfahrt.html` | Karte 5: Karnevalsfahrt um den Block – tanzen, blinken, Töne (Animation mit dem 3D-Evo) |
-| `karten/maps/` | Map »Mein Block« als Bild (SVG) und zum Drucken (PDF, A4/A3) |
+| `karten/Karte-6_…` bis `Karte-12_…` | Weitere Map-Karten (noch in Entwicklung): Mein Block mit Straße, Zum Training, Aufs Dach, Bleib im Gehege, Pylonen-Parcours, Fehlersuche, Rennstrecke a/b/c |
+| `karten/maps/` | Maps als Bild (SVG/PNG) und zum Drucken (PDF) – ohne Lösungsblätter |
 | `evo-modell/Evo-Modell.html` | Drehbares 3D-Modell des Evo mit Sensoren |
 | `assets/js/karten-player.js` | Gemeinsame Steuerung aller Karten (Player mit Pause, Tempo, Startfenster) |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |

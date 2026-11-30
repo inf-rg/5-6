@@ -165,6 +165,12 @@ $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[
 /* ---------- Karnevals-Evo: tanzt einmal um den Block (3D-Modell aus evo-sim.js) ---------- */
 const DANCE={on:false};
 const PATH=[[62,345],[470,345],[470,118],[275,118],[275,345],[62,345]];   /* Papier-Pixel: Start → um den Block → Start */
+/* Bewegungsart je Strecke: Zickzack, Welle (»skate«) oder gerade mit Wackeln */
+const SEGTYPE=['zig','wave','line','wave','zig'];
+function segShape(a,b,type){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  const P=type==='zig'?70:110,n=Math.max(1,Math.round(L/P)),amp=type==='zig'?17:15;
+  const off=s=>type==='zig'?amp*2/Math.PI*Math.asin(Math.sin(2*Math.PI*s*n/L)):type==='wave'?amp*Math.sin(2*Math.PI*s*n/L):0;
+  const pos=s=>[a[0]+ux*s+nx*off(s),a[1]+uy*s+ny*off(s)];return {L,pos};}
 const KOL=['red','white','yellow','green','lightblue','magenta','orange','white'];
 const dModel=new EvoSim.Model();
 const dView=new EvoSim.View3D($('evo3d'),dModel,{labels:false,ranges:false,floor:false,interactive:false});
@@ -235,16 +241,18 @@ const ease=q=>q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
 async function turnTo(target,ms,t){let a=E.rot,d=((target-a)%360+540)%360-180;await tween(ms,t,q=>{E.rot=a+d*ease(q);});E.rot=target;}
 async function blowHorn(t,ms=1500){await tween(350,t,q=>{E.horn=q;});confetti(E.x+headingVec(E.rot)[0]*90,E.y+headingVec(E.rot)[1]*90-10);
   await tween(ms,t,()=>{});await tween(300,t,q=>{E.horn=1-q;});E.horn=0;}
-async function danceSeg(a,b,t){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),base=evoRot(dx,dy);
-  await turnTo(base,500,t);let lastTrail=0;
-  await tween(L/90*1000,t,q=>{E.x=a[0]+dx*q;E.y=a[1]+dy*q;const ph=q*L/90*2*Math.PI*1.6;
-    E.rot=base+Math.sin(ph)*28;E.hop=Math.abs(Math.sin(ph))*6;
-    if(q-lastTrail>.01){E.trail.push([E.x,E.y]);lastTrail=q;}});
+async function danceSeg(a,b,t,type='line'){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),base=evoRot(dx,dy),sh=segShape(a,b,type);
+  const p1=sh.pos(2);await turnTo(type==='line'?base:evoRot(p1[0]-a[0],p1[1]-a[1]),500,t);let lastTrail=0;
+  await tween(L/80*1000,t,q=>{const s=q*L,p=sh.pos(s),pa=sh.pos(Math.max(0,s-1.5)),pb=sh.pos(Math.min(L,s+1.5));E.x=p[0];E.y=p[1];
+    const ph=q*L/80*2*Math.PI*1.6;
+    if(type==='line'){E.rot=base+Math.sin(ph)*28;E.hop=Math.abs(Math.sin(ph))*6;}
+    else{E.rot=evoRot(pb[0]-pa[0],pb[1]-pa[1]);E.hop=Math.abs(Math.sin(ph))*2;}
+    if(q-lastTrail>.006){E.trail.push([E.x,E.y]);lastTrail=q;}});
   E.hop=0;E.trail.push([b[0],b[1]]);}
 async function dance(t){DANCE.on=true;resetDance();DANCE.on=true;
   try{await tween(500,t,()=>{});
     for(let i=0;i<PATH.length-1;i++){
-      await danceSeg(PATH[i],PATH[i+1],t);
+      await danceSeg(PATH[i],PATH[i+1],t,SEGTYPE[i]);
       if(i<PATH.length-2){notes();const r0=E.rot;await tween(900,t,q=>{E.rot=r0+360*ease(q);E.hop=Math.sin(q*Math.PI)*8;});E.rot=r0;E.hop=0;
         if(i===1||i===3)await blowHorn(t,900);}
     }
@@ -256,13 +264,13 @@ resetDance();
 /* ---------- Schritte ---------- */
 const STEPS=[
  {h:'Evo feiert Karneval',
-  x:'Kölle Alaaf! Evo fährt wieder um den Block – aber diesmal tanzt er, blinkt bunt und macht Musik. Schau ihm zu!',
+  x:'Kölle Alaaf! Evo fährt wieder um den Block – aber diesmal tanzt er im Zickzack und in Kurven, blinkt bunt und macht Musik. Schau ihm zu!',
   run:async t=>{clearHl();await dance(t);}},
  {h:'Die Aufgabe',
   x:'Nimm wieder die Map »Mein Block«. Evo soll einmal um den Block fahren und dabei tanzen, bunt blinken und Töne spielen. Am Ende steht er wieder im Startkreis.',
   run:async t=>{clearHl();hl('hlBlock');await sleep(2600,t);clearHl();hl('hlStart');await sleep(2600,t);}},
  {h:'Ideen für deinen Tanz',
-  x:'Tanzen: kurz hin und her drehen mit »rotate« (slight left, slight right). Blinken: »set top light color« oder ein Lichteffekt. Töne: ein Block aus »Sounds«.',
+  x:'Tanzen: »zigzag«, »skate« (Kurven) oder »spin« aus »Movement« – oder kurz hin und her drehen mit »rotate«. Blinken: »set top light color« oder ein Lichteffekt. Töne: ein Block aus »Sounds«.',
   run:async t=>{clearHl();$('chipStep').classList.add('on');await sleep(4000,t);}},
  {h:'Programmieren',
   x:'Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 2 ein und baue deine Karnevalsfahrt.',
@@ -278,7 +286,14 @@ const CARDS=[
  {n:2,title:'Programm zusammenklicken',url:'Karte-2_Programm-zusammenklicken.html'},
  {n:3,title:'Programm auf Evo überspielen',url:'Karte-3_Programm-ueberspielen.html'},
  {n:4,title:'Erste Map: Mein Block',url:'Karte-4_Erste-Map.html'},
- {n:5,title:'Karnevalsfahrt um den Block',url:'Karte-5_Karnevalsfahrt.html'}
+ {n:5,title:'Karnevalsfahrt um den Block',url:'Karte-5_Karnevalsfahrt.html'},
+ {n:6,title:'Mein Block mit Straße',url:'Karte-6_Mein-Block-Strasse.html'},
+ {n:7,title:'Zum Training',url:'Karte-7_Zum-Training.html'},
+ {n:8,title:'Aufs Dach',url:'Karte-8_Aufs-Dach.html'},
+ {n:9,title:'Bleib im Gehege',url:'Karte-9_Bleib-im-Gehege.html'},
+ {n:10,title:'Pylonen-Parcours',url:'Karte-10_Pylonen-Parcours.html'},
+ {n:11,title:'Fehlersuche',url:'Karte-11_Fehlersuche.html'},
+ {n:12,title:'Rennstrecke',url:'Karte-12_Rennstrecke.html'}
 ];
 const THIS=5;
 /* ---------- Lernstand: als JSON-Datei speichern/laden, zusätzlich automatisch im Browser ---------- */
