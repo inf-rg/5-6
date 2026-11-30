@@ -183,6 +183,8 @@ Antworten: `srl.cards[n].emotionen` / `srl.cards[n].motivation` im Lernstand. Sy
 
 ### Karte »Mein Lernprozess« (zentral, vor jeder Map)
 
+
+**Einbindung (Stand 30.11.2026):** In jeder Map-Karte (4–12) ist »Mein Lernprozess« ein eigener Schritt direkt nach der Aufgabenstellung, gefolgt vom Planungsbogen (»Plane dein Vorgehen«). Ablauf: Map → Aufgabe → Mein Lernprozess → Plan → Start → Programmieren → Testen. Negative Aussagen nur solche, die vor dem Arbeiten zutreffen; der Tipp »Aufmerksamkeitssteuerung« öffnet als Flyover, danach T-Knopf. Teilziele: ein Feld, weitere über »+«. Sind Ziel und Plan ausgefüllt, erscheint in der Titelleiste der Knopf »Mein Plan« zurück zu diesen Formularen.
 Aufbau wie das Poster: In der Mitte **Mein Lernprozess** mit »Ziel setzen« (Ziel, drei Teilziele, Selbstcheck an den Poster-Kriterien individuell · in Teilziele einteilbar · realistisch · nicht zu leicht; die weiteren Stationen Lernstrategie, Überprüfen, Reagieren sind als Ausblick zu sehen). Links begleitend **Meine Emotionen steuern** (Gefühl in fünf Stufen, Ablenkungen und positive Aussagen; je nach Antwort Aufmerksamkeitssteuerung oder Situationsauswahl), rechts **Meine Motivation steuern** (Lust und Schwierigkeit 1–5; bei wenig Lust Poster-Frage »Aufgabe uninteressant?«, bei großer Schwierigkeit »Aufgabe zu schwer?« mit Verweis auf die Teilziele).
 Erreichbar über das Kartenmenü und über den Knopf oben auf jeder Map-Karte. Daten: `srl.cards[n].ziel`, `.einschaetzung`, `.emotionen`, `.motivation` – dieselben Felder wie die Poster-Seiten in den Karten.
 

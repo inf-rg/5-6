@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Lernkarte: Mein Block mit Straße</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Karte 6: Mein Block mit Straße – Map-Karte im Stil von Karte 4 (noch in Entwicklung). */
 :root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8}
@@ -98,6 +98,135 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .variants button.on{background:#ffc928}
 .lpbtn{position:absolute;left:24px;top:12px;z-index:6;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 4px;border-radius:19px;background:#fffdf6;color:#12355b;text-decoration:none;font:900 14.5px Nunito,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .lpbtn img{width:32px;height:32px}
+/* ---------- SRL Phase 1: Planungsbogen ---------- */
+#plan{position:absolute;left:22px;top:18px;width:600px;height:648px;z-index:8;display:none;background:#fffdf6;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.5);padding:14px 20px 14px;color:var(--ink);font-family:Nunito,sans-serif;flex-direction:column}
+#plan.on{display:flex}
+#plan .ph{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+#plan .ph span{flex:1;text-align:center;font:900 12.5px Nunito,sans-serif;padding:5px 4px;border-radius:8px;background:#e8eef5;color:#7a8899}
+#plan .ph span.on{background:#12355b;color:#fff}
+#plan .ph i{color:#9aa7b6;font-style:normal;font-weight:900}
+#plan .hd{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+#plan .hd svg{flex:none}
+#plan .hd h3{margin:0;font-size:22px;font-weight:900;color:var(--deep);flex:1}
+#plan .hd .pg{font:800 13px Nunito,sans-serif;color:#5b6f86}
+#plan .q{margin:9px 0 0}
+#plan .q>b{display:block;font-size:16px;font-weight:900;color:var(--deep);margin-bottom:5px}
+#plan .q>b em{font-style:normal;font-weight:700;color:#5b6f86;font-size:13.5px}
+#plan textarea,#plan input[type=text]{width:100%;box-sizing:border-box;border:2px solid #c9d5e2;border-radius:9px;padding:7px 10px;font:700 15.5px Nunito,sans-serif;color:var(--ink);background:#fff;resize:none;-webkit-user-select:text;user-select:text}
+#plan textarea:focus,#plan input[type=text]:focus{outline:none;border-color:#2fb6b2;box-shadow:0 0 0 3px rgba(47,182,178,.25)}
+#plan .chips{display:flex;flex-wrap:wrap;gap:6px}
+#plan .chips button{border:2px solid #c9d5e2;background:#fff;border-radius:18px;padding:5px 11px;font:800 14px Nunito,sans-serif;color:var(--deep);cursor:pointer}
+#plan .chips button.on{background:#e3f5e9;border-color:#2f9e55;color:#1d6b38}
+#plan .chips button.on::before{content:"✓ ";font-weight:900}
+#plan .steps{display:flex;flex-direction:column;gap:6px}
+#plan .steps label{display:flex;align-items:center;gap:8px;font:900 14px Nunito,sans-serif;color:#5b6f86}
+#plan .steps label span{width:112px;flex:none}
+#plan .time{display:flex;align-items:center;gap:12px}
+#plan .time input{flex:1;accent-color:#f58220}
+#plan .time output{font:900 18px Nunito,sans-serif;color:var(--deep);min-width:110px}
+#plan .conf{display:flex;gap:8px;align-items:center}
+#plan .conf button{width:42px;height:42px;border-radius:50%;border:2px solid #c9d5e2;background:#fff;font:900 16px Nunito,sans-serif;color:var(--deep);cursor:pointer}
+#plan .conf button.on{background:#ffc928;border-color:#d9a400}
+#plan .conf small{font:700 13px Nunito,sans-serif;color:#5b6f86}
+#plan .err{color:#b3261e;font:800 13.5px Nunito,sans-serif;margin-top:3px;display:none}
+#plan .err.on{display:block}
+#plan .ft{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:10px}
+#plan .ft .saved{flex:1;font:700 13px Nunito,sans-serif;color:#2f7a4b}
+#plan .ft button{height:44px;border:0;border-radius:11px;padding:0 18px;font:900 17px Nunito,sans-serif;cursor:pointer}
+#plan .ft .back{background:#7fc4ea;color:var(--deep)}
+#plan .ft .next{background:#f58220;color:#fff;box-shadow:0 3px 0 #c45f0c}
+#plan .zielbox{margin-top:4px;background:#fff8e1;border:2px solid #e3b81f;border-radius:12px;padding:9px 12px;font:700 15px Nunito,sans-serif}
+#plan .zielbox b{font:900 16px Nunito,sans-serif;color:var(--deep)}
+#plan .zielbox a{font:800 13.5px Nunito,sans-serif;color:#215968;margin-left:6px}
+#plan .zielbox ol{margin:4px 0 0;padding-left:22px}
+#plan .zielbox.leer{background:#fdecea;border-color:#943634}
+#plan .zielbox .zielgo{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;height:40px;padding:0 14px 0 4px;border-radius:20px;background:#f58220;color:#fff;text-decoration:none;font:900 15px Nunito,sans-serif}
+#plan .zielbox .zielgo img{width:34px;height:34px}
+#plan .done{display:flex;align-items:center;gap:8px;background:#e3f5e9;border-radius:10px;padding:8px 12px;font:800 15px Nunito,sans-serif;color:#1d6b38;margin-top:8px}
+/* ---------- SRL: Mein Lernprozess (eingebettet, Aufbau wie das Poster) ---------- */
+#lp{position:absolute;inset:0;z-index:9;display:none;background:#fff;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
+#lp.on{display:block}
+#lp .side{position:absolute;top:88px;width:286px;height:584px;border:1px solid #222;display:flex;flex-direction:column}
+#lp .side.emo{left:10px;background:#f2dcdb}
+#lp .side.mot{right:10px;background:#dce6f2}
+#lp .side h2{margin:0;color:#fff;font:700 22px Calibri,Carlito,Nunito,sans-serif;padding:8px 12px;flex:none}
+#lp .side.emo h2{background:#943634}
+#lp .side.mot h2{background:#215968}
+#lp .side .pico{position:absolute;top:-80px;width:66px;height:66px}
+#lp .side.emo .pico{left:4px}
+#lp .side.mot .pico{right:4px}
+#lp .side .arrow{position:absolute;top:-62px;width:96px;height:62px}
+#lp .side.emo .arrow{left:178px}
+#lp .side.mot .arrow{right:178px}
+#lp .side .body{padding:10px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#lp .q{font:700 16px Calibri,Carlito,Nunito,sans-serif}
+#lp .faces{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#lp .faces button{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;opacity:.55}
+#lp .faces button.on{opacity:1;box-shadow:0 0 0 3px #943634}
+#lp .faces button svg{width:44px;height:44px;display:block}
+#lp .lbl{flex-basis:100%;font:700 13.5px Nunito,sans-serif;color:#555;min-height:17px}
+#lp .chips{display:flex;flex-wrap:wrap;gap:5px}
+#lp .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 9px;font:700 13px Nunito,sans-serif;cursor:pointer}
+#lp .chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
+#lp .chips{flex-direction:column;gap:4px}
+#lp .egrp{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;padding:3px 5px 4px;border-radius:9px;border-left:5px solid}
+#lp .egrp .eh{width:auto;margin-right:2px;font:900 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#lp .egrp.neg{background:#fbe3e2;border-color:#c0392b}#lp .egrp.neg .eh{color:#a0281d}
+#lp .egrp.pos{background:#e2f4e8;border-color:#2f9e55}#lp .egrp.pos .eh{color:#1d6b38}
+#lp .egrp.neu{background:#eceef1;border-color:#7d8794}#lp .egrp.neu .eh{color:#4d5560}
+#lp .chips button.neg{border-color:#e0928b;color:#7a2019}#lp .chips button.neg.on{background:#c0392b;border-color:#a0281d;color:#fff}
+#lp .chips button.pos{border-color:#8fcca3;color:#1d6b38}#lp .chips button.pos.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+#lp .chips button.neu{border-color:#aab2bd;color:#3b424b}#lp .chips button.neu.on{background:#6b7480;border-color:#4d5560;color:#fff}
+#lp .chips button.on::before{content:"✓ "}
+#lp .tpair{display:inline-flex;align-items:center;gap:3px}
+#lp .chips .tbtn{width:22px;height:22px;border-radius:50%;border:2px solid #a0281d;background:#fff;color:#a0281d;font:900 13px Nunito,sans-serif;padding:0!important;cursor:pointer;line-height:1}
+#lp .tbtn::before{content:none!important}
+#lp .flywrap{position:absolute;inset:0;z-index:20}
+#lp .flywrap[hidden]{display:none}
+#lp .flyback{position:absolute;inset:0;background:rgba(18,53,91,.28)}
+#lp .fly{position:absolute;left:60px;top:330px;width:380px;background:#fff;border:3px solid #943634;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:14px 16px 14px;font:15px/1.35 Calibri,Carlito,Nunito,sans-serif;color:#111}
+#lp .fly::before{content:"";position:absolute;left:40px;top:-14px;border:12px solid transparent;border-top:0;border-bottom:14px solid #943634}
+#lp .fly .tico{float:left;width:30px;height:30px;border-radius:50%;background:#943634;color:#fff;font:900 17px Nunito,sans-serif;display:grid;place-items:center;margin:0 10px 4px 0}
+#lp .fly .flyx{position:absolute;right:6px;top:4px;border:0;background:none;font:900 24px Nunito,sans-serif;color:#943634;cursor:pointer;line-height:1}
+#lp .fly textarea{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:6px 8px;font:600 14.5px Nunito,sans-serif;resize:none;margin-top:8px;-webkit-user-select:text;user-select:text}
+#lp .fly .flyok{display:block;margin:10px 0 0 auto;border:0;border-radius:10px;background:#943634;color:#fff;font:800 14px Nunito,sans-serif;padding:7px 14px;cursor:pointer}
+
+#lp .egrp button{padding:2px 8px!important;font-size:12.5px!important}
+#lp .side.emo .tip{font-size:12.5px;line-height:1.25}
+#lp .teil .tplus{margin:4px 0 0 22px;border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 10px;font:800 13px Nunito,sans-serif;color:#12355b;cursor:pointer}
+#lp .tip{font-size:14.5px;line-height:1.3}
+#lp .tip textarea,#lp .motq textarea,#lp #ziel,#lp .teil input{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 14.5px Nunito,sans-serif;resize:none;background:#fff;margin-top:5px;-webkit-user-select:text;user-select:text}
+#lp .scale{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#lp .scale button{width:40px;height:40px;border-radius:50%;border:2px solid #215968;background:#fff;color:#215968;font:900 16px Nunito,sans-serif;cursor:pointer}
+#lp .scale button.on{background:#215968;color:#fff}
+#lp .motq .mh{font:700 15.5px Calibri,Carlito,Nunito,sans-serif;margin-top:6px}
+#lp .motq .mq{font:700 14.5px/1.25 Calibri,Carlito,Nunito,sans-serif}
+#lp .motq em{font-style:normal;color:#215968;display:block}
+#lp .mid{position:absolute;left:316px;top:10px;width:362px;height:662px;border:3px dashed #111;border-radius:44px;box-sizing:border-box;padding:12px 20px 14px;display:flex;flex-direction:column;gap:6px;background:#fff}
+#lp .mid h2{margin:0;text-align:center;font:700 30px Calibri,Carlito,Nunito,sans-serif;letter-spacing:.3px}
+#lp .mid .for{font:700 14px Nunito,sans-serif;color:#333;display:flex;flex-direction:column;gap:3px}
+#lp .mid select{height:34px;border:1.5px solid #9aa7b6;border-radius:8px;font:800 14.5px Nunito,sans-serif;padding:0 8px;background:#fff}
+#lp .stage1{display:flex;gap:10px;align-items:center;margin-top:4px}
+#lp .stage1 img{width:58px;height:58px;flex:none}
+#lp .stage1 b{display:block;font:700 22px Calibri,Carlito,Nunito,sans-serif}
+#lp .stage1 small{display:block;font:700 14px/1.2 Calibri,Carlito,Nunito,sans-serif}
+#lp .err{display:none;color:#b3261e;font:800 13px Nunito,sans-serif}
+#lp .err.on{display:block}
+#lp .tl{font:700 15px Calibri,Carlito,Nunito,sans-serif;margin-top:2px}
+#lp .teil label{display:flex;align-items:center;gap:6px}
+#lp .teil label span{font:900 14px Nunito,sans-serif;width:16px}
+#lp .teil input{margin-top:3px;padding:4px 8px}
+#lp .check{display:flex;flex-direction:column;gap:3px}
+#lp .check button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:2px 0;font:600 13.5px/1.2 Nunito,sans-serif;color:#111;cursor:pointer}
+#lp .check .bx{width:22px;height:22px;flex:none;border:2px solid #555;border-radius:5px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:#fff;background:#fff}
+#lp .check button.on .bx{background:#2f9e55;border-color:#2f9e55}
+#lp .cycle{display:flex;justify-content:space-between;gap:4px;margin-top:2px;opacity:.55}
+#lp .cycle span{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px/1.1 Calibri,Carlito,Nunito,sans-serif;text-align:center;width:33%}
+#lp .cycle img{width:34px;height:34px}
+#lp .go{margin-top:auto;height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+#lp .mid .for{display:block;font:800 14.5px Nunito,sans-serif;color:#333;text-align:center}
+#lp textarea{font:700 14px Nunito,sans-serif}
+#lp .lpsaved{position:absolute;right:16px;bottom:8px;font:800 12.5px Nunito,sans-serif;color:#2f7a4b}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
 <script src="../assets/js/karten-player.js"></script>
@@ -114,7 +243,58 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 
   <nav id="cards" aria-label="Lernkarten"></nav>
   <div id="ed">
-    <a class="lpbtn" href="Mein-Lernprozess.html?karte=6"><img src="../assets/srl/ziel.png" alt="">Mein Lernprozess: Ziel setzen, Gefühl und Motivation einschätzen</a>
+    <div id="plan" aria-label="Planungsbogen"></div>
+    <div id="lp" aria-label="Mein Lernprozess">
+<!-- links: Meine Emotionen steuern -->
+    <div class="flywrap" id="lp_fly" hidden></div>
+    <section class="side emo" aria-label="Meine Emotionen steuern">
+      <img class="pico" src="../assets/srl/emotionen.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M8 68 C18 30 40 16 78 18" fill="none" stroke="#943634" stroke-width="14" stroke-linecap="butt"/><path d="M74 2 L106 19 L76 36 Z" fill="#943634"/></svg>
+      <h2>Meine Emotionen steuern</h2>
+      <div class="body">
+        <div class="q">Wie fühlst du dich gerade?</div>
+        <div class="faces" id="lp_faces" role="radiogroup" aria-label="Wie fühlst du dich gerade?"></div>
+        <div class="q">Gibt es etwas, was dich ablenkt oder ärgert?</div>
+        <div class="chips" id="lp_ablenkung"></div>
+        <div class="tip" id="lp_emoTip"></div>
+      </div>
+    </section>
+
+    <!-- Mitte: Mein Lernprozess -->
+    <section class="mid" aria-label="Mein Lernprozess">
+      <h2>MEIN LERNPROZESS</h2>
+      <div class="for">Aufgabe: Karte 6 – »Mein Block mit Straße«</div>
+      <div class="stage1">
+        <img src="../assets/srl/ziel.png" alt="Ziel setzen">
+        <div><b>Ziel setzen</b><small>(gute Ziele sind: individuell, in Teilziele einteilbar, realistisch, nicht zu leicht)</small></div>
+      </div>
+      <textarea id="lp_ziel" rows="2" maxlength="300" placeholder="Mein Ziel: Ich möchte …"></textarea>
+      <div class="err" id="lp_eZiel">Schreib dein Ziel auf.</div>
+      <div class="teil" id="lp_teil"></div>
+      <div class="check" id="lp_check"></div>
+      <div class="cycle" aria-hidden="true">
+        <span><img src="../assets/srl/strategie.png" alt="">Lernstrategie anwenden</span>
+        <span><img src="../assets/srl/ueberpruefen.png" alt="">Überprüfen</span>
+        <span><img src="../assets/srl/reagieren.png" alt="">Reagieren</span>
+      </div>
+      <button type="button" class="go" id="lp_goBtn">Ziel gesetzt – weiter zur Planung ›</button>
+    </section>
+
+    <!-- rechts: Meine Motivation steuern -->
+    <section class="side mot" aria-label="Meine Motivation steuern">
+      <img class="pico" src="../assets/srl/motivation.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M102 68 C92 30 70 16 32 18" fill="none" stroke="#215968" stroke-width="14"/><path d="M36 2 L4 19 L34 36 Z" fill="#215968"/></svg>
+      <h2>Meine Motivation steuern</h2>
+      <div class="body">
+        <div class="q">Wie viel Lust hast du auf die Aufgabe?</div>
+        <div class="scale" id="lp_lust" role="radiogroup" aria-label="Lust auf die Aufgabe"></div>
+        <div class="q">Wie schwer findest du die Aufgabe?</div>
+        <div class="scale" id="lp_schwer" role="radiogroup" aria-label="Wie schwer"></div>
+        <div class="motq" id="lp_motQ"></div>
+      </div>
+    </section>
+      <span class="lpsaved" id="lp_saved">Wird automatisch gespeichert.</span>
+    </div>
     <div id="desk">
       <div id="paper">
         <img id="mapImg" src="maps/Mein-Block-Strasse-A4.png" alt="Map »Mein Block« mit Straße: Block in der Mitte, Ecken A bis D, Startfeld unten">
@@ -149,7 +329,7 @@ const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 let tok=0;
 
 /* ---------- Hervorhebungen auf der Map ---------- */
-function clearHl(){document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
+function clearHl(){showPlan(false);showLP(false);document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
 const hl=id=>$(id).classList.add('on');
 
 /* ---------- Selbstkontrolle ---------- */
@@ -163,6 +343,122 @@ function renderChecks(){
 $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[step].task)return;const i=+b.dataset.c;checks[i]=!checks[i];renderChecks();
   if(checks.every(Boolean)){lsDone();KP.done();}else lsTouch();};
 
+/* ---------- SRL Phase 1: Ziele setzen und planen (Planungsbogen) ---------- */
+const GOALS=['Evo bleibt auf dem Blatt.','Evo fährt einmal ganz um den Block.','Evo kommt wieder im Startkreis an.'];
+const STUFF=['Map, mit 100 % gedruckt','Lineal','iPad oder Computer','Stift'];
+const RISKS=['Strecken richtig messen','Links und rechts verwechseln','Überspielen klappt nicht','Evo verlässt das Blatt'];
+const CONF=['','gar nicht','eher nicht','vielleicht','ziemlich','ganz sicher'];
+let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};
+const evoName=()=>LS.evo||'mein Evo';
+const ICON_ZIEL='<img src="../assets/srl/ziel.png" width="40" height="40" alt="Ziel setzen">';
+function chips(list,sel,key){return `<div class="chips" data-k="${key}">${list.map((t,i)=>`<button type="button" data-i="${i}" class="${sel.includes(i)?'on':''}">${t}</button>`).join('')}</div>`;}
+function zielLP(){const d=LS.srl&&LS.srl.cards&&LS.srl.cards[THIS];return d&&d.ziel?d.ziel:null;}
+function renderPlan(){
+  const p=plan,z=zielLP(),hasZiel=!!(z&&z.text&&z.text.trim().length>=5);
+  let h=`<div class="ph"><span class="on">1 · Ziele setzen &amp; planen</span><i>›</i><span>2 · Programmieren &amp; testen</span><i>›</i><span>3 · Auswerten</span></div>
+   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Mein Block mit Straße«</h3></div>`;
+  h+=hasZiel?`<div class="zielbox"><b>Mein Ziel</b> <a href="#" class="toLP">ändern</a><div>${esc(z.text)}</div>${z.teilziele.filter(x=>x&&x.trim()).length?'<ol>'+z.teilziele.filter(x=>x&&x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':''}</div>`
+     :`<div class="zielbox leer"><b>Zuerst: Ziel setzen</b><div>Setze dir in »Mein Lernprozess« ein Ziel und schätze ein, wie du dich fühlst und wie viel Lust du hast.</div>
+       <a class="zielgo toLP" href="#"><img src="../assets/srl/ziel.png" alt="">Zurück zu »Mein Lernprozess«</a><div class="err" id="eZiel">Ohne Ziel geht es nicht weiter.</div></div>`;
+  h+=`<div class="q"><b>Was brauchst du?</b>${chips([`Evo (${esc(evoName())})`,...STUFF],p.material,'material')}</div>
+     <div class="q"><b>Wie viel Zeit brauchst du?</b><div class="time"><input type="range" id="pMin" min="5" max="45" step="5" value="${p.minuten}"><output id="pMinO">${p.minuten} Minuten</output></div></div>
+     <div class="q"><b>Was könnte schwierig werden?</b>${chips(RISKS,p.risiken,'risiken')}</div>
+     <div class="q"><b>Und was machst du dann?</b><textarea id="pGegen" rows="2" maxlength="300" placeholder="Dann …">${esc(p.gegenmittel)}</textarea></div>`;
+  h+=(p.fertig?`<div class="done">✓ Plan fertig – du kannst ihn trotzdem noch ändern.</div>`:'')+
+    `<div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span>`+
+    `<button type="button" class="next" id="pNext">${p.fertig?'Plan speichern ✓':'Plan fertig ✓'}</button></div>`;
+  $('plan').innerHTML=h;
+}
+function esc(t){return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function planSave(){lsTouch();KP.srlRefresh&&KP.srlRefresh();const s=$('pSaved');if(s)s.textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function planCheck(){const z=zielLP(),ok=!!(z&&z.text&&z.text.trim().length>=5);const e=$('eZiel');if(e)e.classList.toggle('on',!ok);return ok;}
+$('plan').addEventListener('input',e=>{const t=e.target;
+  if(t.id==='pAufgabe'){plan.aufgabe=t.value;$('eAufgabe').classList.remove('on');}
+  else if(t.id==='pGegen')plan.gegenmittel=t.value;
+  else if(t.dataset.s!==undefined){plan.schritte[+t.dataset.s]=t.value;$('eSchritte').classList.remove('on');}
+  else if(t.id==='pMin'){plan.minuten=+t.value;$('pMinO').textContent=t.value+' Minuten';}
+  planSave();});
+$('plan').addEventListener('click',e=>{if(e.target.closest('.toLP')){e.preventDefault();go(STEPS.findIndex(x=>x.lp));return;}const c=e.target.closest('.chips button'),z=e.target.closest('[data-z]');
+  if(c){const k=c.parentNode.dataset.k,i=+c.dataset.i,a=plan[k];const j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();c.classList.toggle('on');if(k==='kriterien')$('eKrit').classList.remove('on');planSave();return;}
+  if(z){plan.zuversicht=+z.dataset.z;renderPlan();planSave();return;}
+  if(e.target.closest('#pBack')){plan.page=0;renderPlan();planSave();return;}
+  if(e.target.closest('#pNext')){if(!planCheck())return;
+    const first=!plan.fertig;plan.fertig=true;plan.fertigAm=plan.fertigAm||new Date().toISOString();renderPlan();planSave();
+    if(first&&STEPS[step].plan)solved();}});
+function showPlan(on){$('plan').classList.toggle('on',on);const lb=document.querySelector('.lpbtn');if(lb)lb.style.display=on?'none':'';if(on)renderPlan();}
+
+
+/* ---------- SRL: Mein Lernprozess (eingebettet) ---------- */
+/* ---------- Inhalte (Texte und Fragen wie auf dem SRL-Poster) ---------- */
+const LP_FACES=[['ganz schlecht','M14 30 Q22 22 30 30'],['eher schlecht','M14 29 Q22 25 30 29'],['geht so','M14 27 L30 27'],['eher gut','M14 25 Q22 29 30 25'],['richtig gut','M13 24 Q22 33 31 24']];
+const LP_ABL=['Evo macht nicht, was ich will','Es ist laut','Ich komme nicht weiter','Jemand stört mich','Ich bin müde','Ich bin nicht abgelenkt.','Ich bin konzentriert.','Ich bin fit.','Ich fühle mich ok. Nichts Besonderes heute.'];
+const LP_POS=[5,6,7];
+const lp_NEUTRAL=[8];
+/* Gruppen: [Klasse, Überschrift, Indizes] */
+/* Negativ nur, was schon VOR dem Arbeiten zutrifft (0 und 2 entstehen erst beim Arbeiten und werden nicht mehr angeboten) */
+const lp_EMOGRP=[['neg','Negativ',[1,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
+const lp_emoKind=i=>LP_POS.includes(i)?'pos':lp_NEUTRAL.includes(i)?'neu':'neg';
+const LP_KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
+const LP_LUST=['gar keine','wenig','geht so','Lust','große Lust'];
+const LP_SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
+const LP_MOTQ={uninteressant:'Wie fühle ich mich, wenn ich die Aufgabe erfolgreich erledigt habe?',schwer:'Kann ich die Aufgabe in Teilaufgaben zerlegen?'};
+
+
+function LPD(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
+  const d=LS.srl.cards[THIS]||(LS.srl.cards[THIS]={});
+  d.emotionen=d.emotionen||{ablenkung:[],fokus:'',vorher:''};
+  d.motivation=d.motivation||{uninteressant:['','',''],schwer:['','',''],nachher:''};
+  d.ziel=d.ziel||{text:'',teilziele:['','',''],kriterien:[],gesetztAm:null};
+  d.einschaetzung=d.einschaetzung||{gefuehl:0,lust:0,schwierigkeit:0,am:null};
+  return d;}
+function lpStore(){LPD().einschaetzung.am=new Date().toISOString();lsTouch();KP.srlRefresh&&KP.srlRefresh();$('lp_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+const TEIL_MAX=5;let lp_teilN=1;
+let lp_tipOpen=false;
+function lpRender(){
+  const d=LPD(),e=d.emotionen,m=d.motivation,z=d.ziel,s=d.einschaetzung;
+  $('lp_faces').innerHTML=LP_FACES.map(([l,p],i)=>`<button type="button" data-v="${i+1}" class="${s.gefuehl===i+1?'on':''}" role="radio" aria-checked="${s.gefuehl===i+1}" aria-label="${l}" title="${l}"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg></button>`).join('')+
+    `<span class="lbl">${s.gefuehl?LP_FACES[s.gefuehl-1][0]:'&nbsp;'}</span>`;
+  $('lp_ablenkung').innerHTML=lp_EMOGRP.map(([k,h,ix])=>`<div class="egrp ${k}" aria-label="${h}">`+ix.map(i=>(k==='neg'&&e.ablenkung.includes(i)&&!lp_tipOpen?`<span class="tpair">`:'')+`<button type="button" data-i="${i}" class="${k}${e.ablenkung.includes(i)?' on':''}">${LP_ABL[i]}</button>`+(k==='neg'&&e.ablenkung.includes(i)&&!lp_tipOpen?`<button type="button" class="tbtn" aria-label="Tipp öffnen" title="Tipp öffnen">T</button></span>`:'')).join('')+'</div>').join('');
+  e.ablenkung=e.ablenkung.filter(i=>lp_EMOGRP.some(g=>g[2].includes(i)));
+  const neg=e.ablenkung.some(i=>lp_emoKind(i)==='neg');
+  const fly=$('lp_fly');fly.hidden=!(neg&&lp_tipOpen);
+  fly.innerHTML=neg&&lp_tipOpen?`<div class="flyback"></div><div class="fly" role="dialog" aria-label="Tipp"><button type="button" class="flyx" aria-label="Tipp schließen">×</button><span class="tico">T</span><b>Aufmerksamkeitssteuerung:</b> Ich lenke meine Aufmerksamkeit <u>während ich etwas tue</u> nicht auf die Dinge, die mich ärgern / ablenken, sondern <b>auf etwas Anderes oder Positives.</b>
+      <textarea data-f="fokus" rows="2" maxlength="300" placeholder="Ich lenke meine Aufmerksamkeit auf …">${esc(e.fokus)}</textarea><button type="button" class="flyok">Verstanden ✓</button></div>`:'';
+  $('lp_emoTip').innerHTML=neg?'':(s.gefuehl&&s.gefuehl<=2?`<b>Situationsauswahl:</b> Ich überlege <u>bevor eine Situation eintritt</u>, wie ich sie positiv für mich verändern kann.
+      <textarea data-f="vorher" rows="2" maxlength="300" placeholder="Damit es mir besser geht, …">${esc(e.vorher)}</textarea>`:'');
+  const scale=(arr,val,key)=>arr.map((l,i)=>`<button type="button" data-k="${key}" data-v="${i+1}" class="${val===i+1?'on':''}" role="radio" aria-checked="${val===i+1}" title="${l}">${i+1}</button>`).join('')+`<span class="lbl">${val?arr[val-1]:'&nbsp;'}</span>`;
+  $('lp_lust').innerHTML=scale(LP_LUST,s.lust,'lust');$('lp_schwer').innerHTML=scale(LP_SCHWER,s.schwierigkeit,'schwierigkeit');
+  let mq='';
+  if(s.lust&&s.lust<=2)mq+=`<div class="mh">AUFGABE UNINTERESSANT?</div><div class="mq">1. ${LP_MOTQ.uninteressant}</div><textarea data-g="uninteressant" data-i="0" rows="2" maxlength="300">${esc(m.uninteressant[0])}</textarea>`;
+  if(s.schwierigkeit>=4)mq+=`<div class="mh">AUFGABE ZU SCHWER?</div><div class="mq">2. ${LP_MOTQ.schwer} <em>Nutze die Teilziele in der Mitte!</em></div><textarea data-g="schwer" data-i="1" rows="2" maxlength="300">${esc(m.schwer[1])}</textarea>`;
+  $('lp_motQ').innerHTML=mq;
+  $('lp_ziel').value=z.text;
+  {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,lp_teilN));lp_teilN=n;
+  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
+  $('lp_check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+LP_KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b> – ${t}</span></button>`).join('');
+}
+/* ---------- Eingaben ---------- */
+$('lp').addEventListener('input',ev=>{const t=ev.target,d=LPD();
+  if(t.id==='lp_ziel'){d.ziel.text=t.value;$('lp_eZiel').classList.remove('on');}
+  else if(t.dataset.t!==undefined)d.ziel.teilziele[+t.dataset.t]=t.value;
+  else if(t.dataset.f)d.emotionen[t.dataset.f]=t.value;
+  else if(t.dataset.g)d.motivation[t.dataset.g][+t.dataset.i]=t.value;
+  else return;lpStore();});
+$('lp').addEventListener('click',ev=>{const d=LPD();let b;
+  if(b=ev.target.closest('#lp_faces button')){d.einschaetzung.gefuehl=+b.dataset.v;lpStore();lpRender();return;}
+  if(ev.target.closest('#lp_teil .tplus')){lp_teilN++;lpRender();const ins=document.querySelectorAll('#lp_teil input');ins[ins.length-1].focus();return;}
+  if(ev.target.closest('#lp_fly .flyx,#lp_fly .flyok,#lp_fly .flyback')){lp_tipOpen=false;lpRender();return;}
+  if(ev.target.closest('#lp_ablenkung .tbtn')){lp_tipOpen=true;lpRender();return;}
+  if(b=ev.target.closest('#lp_ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
+    if(j<0){const kd=lp_emoKind(i);for(let k=a.length-1;k>=0;k--)if(lp_emoKind(a[k])!==kd)a.splice(k,1);a.push(i);if(kd==='neg')lp_tipOpen=true;}else{a.splice(j,1);if(!a.some(x=>lp_emoKind(x)==='neg'))lp_tipOpen=false;}lpStore();lpRender();return;}
+  if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;lpStore();lpRender();return;}
+  if(b=ev.target.closest('#lp_check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();lpStore();lpRender();return;}
+  if(ev.target.closest('#lp_goBtn')){if(d.ziel.text.trim().length<5){$('lp_eZiel').classList.add('on');$('lp_ziel').focus();return;}
+    d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();lpStore();if(STEPS[step].lp)solved();}});
+
+
+function showLP(on){$('lp').classList.toggle('on',on);if(on)lpRender();}
+
 /* ---------- Schritte ---------- */
 const STEPS=[
  {h:'Die Map',
@@ -171,6 +467,12 @@ const STEPS=[
  {h:'Die Aufgabe',
   x:"Fahre einmal um den Block und zurück zu Start und Ziel. Bleib dabei auf der Straße.",
   run:async t=>{clearHl();$('paper').classList.add('glow');await sleep(3000,t);}},
+ {h:'Mein Lernprozess',task:true,lp:true,
+  x:'Setze dir ein Ziel für »Mein Block mit Straße« und schätze ein, wie du dich fühlst und wie viel Lust du hast.',
+  run:async t=>{clearHl();showLP(true);}},
+ {h:'Plane dein Vorgehen',task:true,plan:true,
+  x:'Dein Ziel steht oben. Überlege jetzt, was du brauchst, wie lange es dauert und was schwierig werden könnte.',
+  run:async t=>{clearHl();showPlan(true);}},
  {h:'Start',
   x:"Stelle Evo ins Startfeld, die Nase zeigt in Pfeilrichtung. Zähle die Punkte auf der Straße: Ein Punkt ist ein Schritt.",
   run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
@@ -204,8 +506,9 @@ let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
 try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
 const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
 let lsReady=false;
-function collectCard(){return {checks:checks.slice()};}
-function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(STEPS[step].task)renderChecks();}
+function collectCard(){return {checks:checks.slice(),plan};}
+function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);
+  if(STEPS[step].plan)renderPlan();else if(STEPS[step].lp)lpRender();else if(STEPS[step].task)renderChecks();}
 function lsTouch(){if(!lsReady)return;LS.current={card:THIS,step};const c=cardState(THIS);c.step=step;c.data=collectCard();
   try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}renderCards();}
 function lsDone(){cardState(THIS).done=true;lsTouch();}
@@ -214,7 +517,7 @@ const ICON_WORK='<span class="st work" title="in Arbeit"><svg viewBox="0 0 24 24
 function fmtTime(iso){try{const d=new Date(iso);return d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';}catch(e){return iso;}}
 function renderCards(msg){
   const cur=LS.current?LS.current.card:THIS;
-  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a><a href="Mein-Lernprozess.html?karte=6" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a><a href="#" data-lp="1"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
     const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
     return `<a href="${c.n===THIS||!c.url?'#':c.url}" target="_top" class="${c.n===THIS?'cur':''}">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
    +'<div class="soon">Weitere Karten folgen.</div>'
@@ -227,7 +530,7 @@ function lsSave(){LS.saved=new Date().toISOString();lsTouch();
   const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
   a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   renderCards('Gespeichert als '+f);}
-function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);
+function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d.plan)plan=Object.assign(plan,d.plan);
   if(c&&c.step&&STEPS[c.step]){go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
 async function lsLoadFile(file){
   try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
@@ -245,14 +548,14 @@ $('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
 $('cards').onclick=e=>{
   if(e.target.closest('#lsSave')){lsSave();return;}
   if(e.target.closest('#lsLoad')){lsFile.click();return;}
-  if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}checks=CHECKS.map(()=>false);setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
-  const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
+  if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};checks=CHECKS.map(()=>false);setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
+  const a=e.target.closest('a');if(a&&a.dataset.lp){e.preventDefault();toggleCards(false);go(STEPS.findIndex(x=>x.lp));return;}if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
 
 /* ---------- Schritt-Steuerung (wie in den anderen Karten) ---------- */
 let step=0;
 /* Steuerung: gemeinsamer Player (assets/js/karten-player.js) */
-KP.init({steps:()=>STEPS,bump:()=>++tok,enter:i=>{step=i;lsTouch();},
+KP.init({steps:()=>STEPS,srlShow:()=>!!(plan.fertig&&((zielLP()||{}).text||'').trim().length>=5),srlGo:()=>go(STEPS.findIndex(x=>x.lp)),bump:()=>++tok,enter:i=>{step=i;lsTouch();},
   onStatic:()=>{const c=document.getElementById('cur');if(c)c.classList.add('hide');},
   nextCard:()=>{const nx=CARDS.find(c=>c.n===THIS+1&&c.url);return nx?nx.url:null;},
   ls:()=>LS,save:()=>lsTouch(),no:()=>THIS,done:()=>!!(LS.cards[THIS]&&LS.cards[THIS].done)});
