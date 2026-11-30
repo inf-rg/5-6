@@ -234,6 +234,47 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .rip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #ffc928;background:#ffc92844;z-index:49;pointer-events:none;animation:rip .55s ease-out forwards}
 @keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.4);opacity:0}}
 @media (prefers-reduced-motion:reduce){#cur{transition-duration:.01s}.hl,.cat.new,.rip{animation:none}}
+
+/* ---------- Flash-Bereich: Nachbau der OzoBlockly-Oberfläche (Vorlage: Bildschirmvideo, Maßstab 0,6955) ---------- */
+#fpan{position:absolute;left:0;right:0;bottom:0;height:216px;background:#2c3341;z-index:4;transform:translateY(100%);visibility:hidden;transition:transform .35s ease,visibility 0s .35s;font-family:Lato,Helvetica,Arial,sans-serif}
+#ed.flash #fpan{transform:none;visibility:visible;transition:transform .35s ease}
+#ed.flash.inst #fpan,#ed.inst #fpan{transition:none}
+#ed.flash .side{bottom:216px}
+#ed.flash .tools{bottom:242px}
+#ed.flash .flashing{display:none}
+#fpan .fbarH{position:absolute;left:413px;width:492px;top:-17px;height:12px;border-radius:6px;background:#39455b}
+#fpan .fchev{position:absolute;left:430px;top:-26px;width:35px;height:26px;background:#1babbd;border-radius:3px 3px 0 0;display:grid;place-items:center}
+#fpan .fleft{position:absolute;left:0;top:0;bottom:0;width:200px;border-right:1px solid #19aeb5;overflow:hidden}
+#fpan .tri{position:absolute;top:104px;width:0;height:0;border-top:45.5px solid transparent;border-bottom:45.5px solid transparent}
+#fpan .tri.l{left:0;border-left:24px solid #242730}
+#fpan .tri.r{right:0;border-right:24px solid #242730}
+#fpan .stp{position:absolute;left:0;top:7.5px;width:200px;height:22px}
+#fpan .stp i{position:absolute;top:0;width:21px;height:21px;border-radius:50%;box-sizing:border-box;border:2px solid #1cacb9;background:#262b35;color:#fff;font:900 11.5px/17px Lato,sans-serif;font-style:normal;text-align:center}
+#fpan .stp i.on{background:#1cacb9}
+#fpan .stp .ln{position:absolute;top:10px;height:2px;background:#18adb4}
+#fpan .stp .gt{position:absolute;left:40px;top:3px;width:9px;height:14px}
+#fpan .stp .q{border:0;background:#11afc1;font-size:12px;line-height:21px}
+#fpan .ftx{position:absolute;left:14px;top:30px;width:182px;color:#fff;font:400 11.8px/14px Lato,sans-serif}
+#fpan .ftx a{color:#2eb5c0;text-decoration:underline;margin-left:3px}
+#fpan .ftx .g{color:#3cb15a}#fpan .ftx .r{color:#e8382c}#fpan .ftx .h{color:#ea3a8c}
+#fpan .ccomp{position:absolute;left:14px;top:62px;color:#97a2ad;font:700 11.8px/18px Lato,sans-serif}
+#fpan .cbox{position:absolute;left:169px;top:61px;width:18px;height:18px;border-radius:3px;background:#f6f6f6;border:1px solid #c9ced4;box-sizing:border-box;display:grid;place-items:center}
+#fpan .ccirc{position:absolute;left:39.5px;top:89px;width:121px;height:121px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #3696ad;box-sizing:border-box}
+#fpan .fimg{position:absolute;left:21.5px;top:85.5px;width:152px;height:125px;border-radius:9px;background:#fff;border:2px solid #2aa7b4;box-sizing:border-box;overflow:hidden}
+#fpan .fimg svg{display:block;width:100%;height:100%}
+#fpan .fbtns{position:absolute;left:200px;right:0;top:14px;height:31px;display:flex;justify-content:center;align-items:center;gap:11px}
+#fpan .lbtn{height:31px;padding:0 13px;min-width:101px;border-radius:7px;background:#19adb7;color:#fff;font:700 16px/31px Lato,sans-serif;text-align:center;box-sizing:border-box}
+#fpan .lbtn.cancel{min-width:87px}
+#fpan .ftime{color:#fff;font:italic 700 12px Lato,sans-serif;white-space:nowrap}
+#fpan .fprog{width:106px;height:11px;border-radius:6px;border:2px solid #2aa7b4;box-sizing:border-box;overflow:hidden;padding:1px}
+#fpan .fprog b{display:block;height:100%;width:0;border-radius:4px;background:#1cacb9}
+#fpan .sil{position:absolute;top:69px;width:126.6px;height:118px}
+#fpan .sil svg{display:block;width:100%;height:100%;overflow:visible}
+#fpan .sil span{position:absolute;left:0;right:0;top:31px;text-align:center;color:#fff;font:400 16px/21px Lato,sans-serif}
+#fevo{position:absolute;width:140px;height:140px;pointer-events:none;display:none;z-index:2}
+#fmsg{position:absolute;left:222px;top:372px;z-index:5;display:none;align-items:center;gap:8px;background:rgba(18,26,38,.92);color:#fff;font:800 14px Nunito,sans-serif;padding:7px 13px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+#fmsg i{width:12px;height:12px;border-radius:50%;flex:none}
+#sign.short .board{min-height:0}
 </style>
 </head>
 <body>
@@ -282,6 +323,15 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       </div>
       <div class="flashing"><span><svg width="12" height="16" viewBox="0 0 12 16"><path d="M7 0 L0 9 H5 L4 16 L12 6 H7 Z" fill="#fff"/></svg></span>FLASHING</div>
     </div>
+    <div id="fpan" aria-label="Flash-Bereich (nachgebaut)">
+      <div class="fbarH"></div>
+      <div class="fchev"><svg width="16" height="10" viewBox="0 0 16 10"><path d="M2 2l6 6 6-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="fleft" id="fleft"></div>
+      <div class="fbtns"><div class="lbtn" id="fload">Load Evo</div><span class="ftime">0m 19s</span><div class="fprog"><b id="fprogI"></b></div></div>
+      <div id="fsils"></div>
+      <canvas id="fevo" width="280" height="280"></canvas>
+    </div>
+    <div id="fmsg"><i></i><span></span></div>
     <div id="fly"></div>
     <div id="sign">
       <svg id="chains" width="288" height="130" viewBox="0 0 288 130"></svg>
@@ -1162,6 +1212,67 @@ function prog(){buildUpTo(5);}
 function ui(html){$('ui3').innerHTML=html;$('ui3').classList.toggle('on',!!html);}
 const FLASHHEAD=(st)=>`<div class="fhd"><span class="bolt">⚡</span>Flashing<span class="tabs"><b class="${st==='cal'?'on':''}">1 Calibrate</b><b class="${st!=='cal'?'on':''}">2 Load</b></span></div>
   ${st==='load'?'<div class="fbar"><button id="loadBtn">Load Evo</button><div class="prog"><i id="progI"></i></div></div>':''}`;
+
+/* ---------- Flash-Bereich (Nachbau nach Bildschirmvideo) ---------- */
+const SIL_PATH='M10,108 C10,52 52,8 100,8 C148,8 190,52 190,108 L190,110 Q190,115 185,115 L176,115 L176,146 L166,160 Q140,176 100,177 Q60,176 34,160 L24,146 L24,115 L15,115 Q10,115 10,110 Z';
+const silSVG=(fill,id='')=>`<svg viewBox="0 0 200 185"><path${id?` id="${id}"`:''} d="${SIL_PATH}" fill="${fill}"/><rect x="25" y="91" width="14" height="55" rx="4" fill="${fill}" stroke="#2c3341" stroke-width="2.4"/><rect x="161" y="91" width="14" height="55" rx="4" fill="${fill}" stroke="#2c3341" stroke-width="2.4"/></svg>`;
+const SIL_X=[359,519,679,839];
+$('fsils').innerHTML=SIL_X.map((x,i)=>`<div class="sil" style="left:${(x-63.3).toFixed(1)}px">${silSVG(i?'#95a9b7':'#ffffff',i?'':'silA')}${i?'<span>Press to<br>Activate</span>':''}</div>`).join('');
+const IMG2=`<svg viewBox="0 0 436 360" fill="none" stroke="#3cc4cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 120c-30 30-32 120 8 150 18 14 40 10 52-4"/><path d="M86 112c34-16 92-10 120 14 22 20 24 66 4 92-18 24-60 34-92 28"/>
+  <path d="M96 120c-14 28-12 84 6 112"/><path d="M118 104c40-8 86 4 104 30"/><path d="M98 228l70 8"/>
+  <ellipse cx="160" cy="230" rx="9" ry="7"/><path d="M210 80c40-20 110-20 160 6 30 16 48 50 44 90-4 46-30 92-64 118"/>
+  <path d="M206 82c12 10 30 16 52 14 26-2 58 4 74 22"/><path d="M232 130c20 6 38 22 44 44"/><path d="M200 232c20-10 46-12 60 0 12 10 8 30-8 38-22 10-52 8-70 0"/>
+  <g stroke="#3cb15a" stroke-width="3.5"><path d="M168 150v-12M168 194v12M146 172h-12M190 172h12M152 156l-8-8M184 188l8 8M152 188l-8 8M184 156l8-8"/></g>
+  <path d="M164 172l4-8 4 8-4 8z" stroke-width="2.5"/>
+  <g stroke="#3cb15a" stroke-width="3.5"><path d="M62 286v-10M62 318v10M46 302h-10M78 302h10M51 291l-7-7M73 313l7 7M51 313l-7 7M73 291l7-7"/><path d="M50 340l8 9 14-18" stroke-width="4.5"/></g>
+  <g stroke="#e8382c" stroke-width="3.5"><path d="M124 286v-10M124 318v10M108 302h-10M140 302h10M113 291l-7-7M135 313l7 7M113 313l-7 7M135 291l7-7"/><path d="M116 334l16 16M132 334l-16 16" stroke-width="4.5"/></g></svg>`;
+const IMG3=`<svg viewBox="0 0 436 360" fill="none" stroke="#3cc4cb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M62 148c6-60 66-90 134-90 70 0 128 32 132 92"/><ellipse cx="196" cy="148" rx="134" ry="44"/>
+  <path d="M62 150v96c0 30 60 52 134 52 50 0 92-10 116-26"/><path d="M330 150v40"/><path d="M62 186c40 22 110 30 168 24"/>
+  <path d="M64 222c40 20 104 28 160 22"/><rect x="70" y="236" width="44" height="18" rx="3" transform="rotate(8 92 245)"/>
+  <path d="M190 132l10-6 10 6-10 6z" stroke-width="3"/>
+  <path d="M296 196c10-30 50-38 58-10 6 24-10 60-34 70-20 8-34-14-24-60z"/><circle cx="318" cy="222" r="18" stroke="#5a6270" stroke-width="5"/>
+  <path d="M311 214a10 10 0 1 0 14 0M318 210v12" stroke="#5a6270" stroke-width="4"/>
+  <g fill="#5a6270" stroke="none"><path d="M362 222l24-16v10h20v12h-20v10z"/><path d="M402 222l24-16v10h12v12h-12v10z"/></g></svg>`;
+const FTXT={c:'Calibrate once per session, before the first load.<a>Get Help</a>',
+  2:'Ozobot flickers <span class="g">Green</span>. If <span class="r">Red</span>, click <span class="h">HELP</span> to troubleshoot.<a>Get Help</a>',
+  3:'<b>Double-press</b> the power button to run program.<a>Get Help</a>'};
+let fState='c',fCal=false;
+function fLeft(){
+  const on=k=>fState===k?' on':'';const X=[23.6,65.4,100.2,135];
+  let h=`<div class="tri l"></div><div class="tri r"></div><div class="stp">`+
+    `<i class="${on('c')}" style="left:${X[0]-10.5}px">C</i>`+
+    `<svg class="gt" viewBox="0 0 9 14"><path d="M2 2l5 5-5 5" fill="none" stroke="#1cacb9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`+
+    `<span class="ln" style="left:${X[1]+10.5}px;width:${X[2]-X[1]-21}px"></span><span class="ln" style="left:${X[2]+10.5}px;width:${X[3]-X[2]-21}px"></span>`+
+    ['1','2','3'].map((n,i)=>`<i class="${on(n)}" style="left:${X[i+1]-10.5}px">${n}</i>`).join('')+
+    `<i class="q on" style="left:${176.7-10.5}px">?</i></div><div class="ftx">${FTXT[fState==='c'?'c':fState]||FTXT.c}</div>`;
+  if(fState==='c'||fState==='1')h=h.replace('<div class="tri l">','<div class="tri l">')+`<div class="ccomp">Calibration Complete?</div><div class="cbox" id="fcbox">${fCal?'<svg width="12" height="10" viewBox="0 0 12 10"><path d="M1.5 5l3 3 6-6.5" fill="none" stroke="#19adb7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':''}</div><div class="ccirc" id="fcirc"></div>`;
+  else h=h.replace(/<div class="tri [lr]"><\/div>/g,'')+`<div class="fimg">${fState==='2'?IMG2:IMG3}</div>`;
+  $('fleft').innerHTML=h;
+}
+function fSet(st){fState=st;fLeft();const b=$('fload');b.textContent=st==='2'?'Cancel':'Load Evo';b.classList.toggle('cancel',st==='2');}
+function fOpen(st='c',instant=false){fSet(st);if(instant){ed.classList.add('inst');void ed.offsetWidth;}ed.classList.add('flash');$('sign').classList.add('short');
+  if(instant)requestAnimationFrame(()=>requestAnimationFrame(()=>ed.classList.remove('inst')));}
+function fClose(){ed.classList.add('inst');ed.classList.remove('flash');void ed.offsetWidth;ed.classList.remove('inst');$('sign').classList.remove('short');
+  fEvo(null);fMsg(null);$('fprogI').style.width='0';fCal=false;const p=$('silA');if(p)p.parentNode.querySelectorAll('path,rect').forEach(e=>e.setAttribute('fill','#ffffff'));}
+/* Evo von oben, auf Kreis oder Umriss gestellt */
+const fBot={x:70/3.3,y:70/3.3,heading:0,top:'#000000',front:EvoSim.FRONT_LED_X.map(()=>'#000000')};let fBlinkT=null;
+function fEvo(where,alpha=.92){const c=$('fevo');if(!where){c.style.display='none';fStopBlink();return;}
+  const p=where==='circle'?[100,149.5]:[SIL_X[0],128];c.style.left=(p[0]-70)+'px';c.style.top=(p[1]-70)+'px';c.style.opacity=alpha;c.style.display='block';fDraw();}
+function fDraw(){const c=$('fevo'),g=c.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,140,140);EvoSim.drawTop(g,fBot,{scale:3.3,sensors:false});}
+function fLed(col){fBot.top=col?EvoSim.Model.col(col):'#000000';fDraw();}
+function fBlink(col,ms){fStopBlink();let on=false;fBlinkT=setInterval(()=>{on=!on;fLed(on?col:null);},ms);}
+function fStopBlink(){if(fBlinkT){clearInterval(fBlinkT);fBlinkT=null;}}
+function fMsg(t,col){const m=$('fmsg');if(!t){m.style.display='none';return;}m.querySelector('span').textContent=t;m.querySelector('i').style.background=col||'#fff';m.style.display='flex';}
+/* Lichtblitze im Umriss: schnelle Farbwechsel wie im Original */
+const FCOLS=['#ffffff','#000000','#ff2a00','#00e040','#0000ff','#ffff00','#00ffff','#ff00ff'];
+async function fFlash(ms,t){const p=[...$('silA').parentNode.querySelectorAll('path,rect')],bar=$('fprogI'),t0=performance.now();let last=-1;
+  try{while(true){const q=Math.min(1,(performance.now()-t0)/ms);bar.style.width=(q*100).toFixed(1)+'%';
+    let c;do{c=FCOLS[Math.floor(Math.random()*FCOLS.length)];}while(c===last);last=c;p.forEach(e=>e.setAttribute('fill',c));
+    if(q>=1)break;await sleep(50+Math.random()*50,t);}}
+  finally{p.forEach(e=>e.setAttribute('fill','#ffffff'));}
+  bar.style.width='0';}
 const STEPS_L=[
  {h:'Bildschirm vorbereiten',
   x:'Evo liest das Programm als Lichtblitze vom Bildschirm. Stelle deshalb die Helligkeit auf 100 % und schalte die automatische Helligkeit aus.',
@@ -1171,16 +1282,20 @@ const STEPS_L=[
  {h:'»FLASHING« öffnen',
   x:'Tippe unten auf »FLASHING«. Es öffnet sich ein Bereich mit einem weißen Kreis. Darauf stellst du Evo gleich.',
   run:async t=>{setup(2);prog();await move(document.querySelector('.flashing'),t,.5,.5);await click(t);
-   simShow('screen');ui(FLASHHEAD('cal'));simModel.setTopLight('off');await sleep(1500,t);}},
+   fOpen('c');await sleep(1500,t);}},
  {h:'Kalibrieren',
   x:'Halte die Ein-/Aus-Taste 2 Sekunden gedrückt, bis die LED weiß blinkt. Stelle Evo dann auf den weißen Kreis. Blinkt er grün, hat es geklappt. Blinkt er rot, versuche es noch einmal.',
-  run:async t=>{setup(2);prog();simShow('screen');ui(FLASHHEAD('cal'));cur.classList.add('hide');const k=simTok;
-   try{await simWait(600,k);await pressBtn('2 s halten',2000,k);blink('white',250);ledMsg=['LED blinkt weiß – Evo kalibriert','#ffffff'];await simWait(2600,k);blink('green',350);ledMsg=['LED blinkt grün – geklappt!','#3ddc84'];await simWait(2500,k);stopBlink();simModel.setTopLight('green');}catch(e){}}},
+  run:async t=>{setup(2);prog();fOpen('c',true);await sleep(500,t);
+   fMsg('Ein-/Aus-Taste 2 Sekunden halten …','#ffffff');await sleep(2000,t);
+   fBlink('white',250);fMsg('LED blinkt weiß – Evo auf den Kreis stellen','#ffffff');await sleep(1200,t);
+   fEvo('circle');await sleep(1600,t);
+   fBlink('green',350);fMsg('LED blinkt grün – geklappt!','#3ddc84');await sleep(2200,t);fStopBlink();fLed('green');
+   await move($('fcbox'),t);await click(t);fCal=true;fLeft();await sleep(900,t);}},
  {h:'Programm laden',
-  x:'Lass Evo auf dem Kreis stehen und tippe auf »Load Evo«. Bewege weder Evo noch das iPad, bis der Balken voll ist. Evo blinkt dabei grün.',
-  run:async t=>{setup(2);prog();simShow('screen');ui(FLASHHEAD('load'));await sleep(500,t);
-   await move($('loadBtn'),t);await click(t);const k=simTok;blink('green',220);ledMsg=['LED blinkt grün – Programm wird geladen','#3ddc84'];
-   for(let p=0;p<=100;p+=2){$('progI').style.width=p+'%';await sleep(90,t);}stopBlink();ledMsg=['Fertig geladen','#3ddc84'];simModel.setTopLight('green');await sleep(800,t);}},
+  x:'Stelle Evo auf den weißen Umriss und tippe auf »Load Evo«. Bewege weder Evo noch das iPad, bis der Balken voll ist. Evo blinkt dabei grün.',
+  run:async t=>{setup(2);prog();fCal=true;fOpen('c',true);fEvo('silhouette',.42);fLed('green');await sleep(700,t);
+   await move($('fload'),t);await click(t);fSet('2');fBlink('green',220);fMsg('Evo blinkt grün – Programm wird geladen','#3ddc84');
+   await fFlash(6000,t);fStopBlink();fLed('green');fSet('3');fMsg('Fertig geladen','#3ddc84');await sleep(1500,t);}},
  {h:'Programm starten',
   x:'Stelle Evo auf den Tisch und drücke zweimal kurz auf die Ein-/Aus-Taste. Evo führt jetzt dein Programm aus.',
   run:async t=>{setup(2);prog();simShow('table');cur.classList.add('hide');const k=simTok;
@@ -1242,7 +1357,7 @@ let STEPS=[INTRO];
 function setPath(p){path=p;STEPS=[INTRO,...(p==='light'?STEPS_L:STEPS_B),OUTRO];
   $('dots').innerHTML=STEPS.map((_,i)=>`<button data-s="${i}" aria-label="Schritt ${i+1}"></button>`).join('');}
 /* setup erweitern: Vorführ-Elemente zurücksetzen */
-const _setup=setup;setup=function(l){_setup(l);ui('');sticker=null;lens=true;press=null;stopBlink();$('ui3').onclick=null;$('extra').onclick=null;};
+const _setup=setup;setup=function(l){_setup(l);ui('');if(typeof fClose==='function')fClose();sticker=null;lens=true;press=null;stopBlink();$('ui3').onclick=null;$('extra').onclick=null;};
 
 /* ---------- Alle Lernkarten (hier neue Karten ergänzen) ---------- */
 const CARDS=[
