@@ -65,7 +65,7 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`
 | Thema | Festlegung |
 |---|---|
 | **Lizenz** | CC BY-NC-SA 4.0 für alle eigenen Inhalte (`LICENSE`, `docs/rechte.md`) |
-| **Rechte Dritter** | Block-Grafiken aus dem OzoBlockly-Editor (Karten 1–3) ungeklärt → Freigabe bei Ozobot anfragen oder eigene Blöcke zeichnen. Editor-Nachbau heißt »Ozos Editor« mit eigenem Logo. SRL-Plakatsymbole: Freigabe durch das SRL-Team offen. |
+| **Rechte Dritter** | Block-Grafiken aus dem OzoBlockly-Editor (Karten 1–3) ungeklärt → Freigabe bei Ozobot anfragen oder eigene Blöcke zeichnen. Editor-Nachbau heißt »Ozos Editor« mit eigenem Logo. SRL-Plakatsymbole: vom SRL-Team freigegeben. |
 | **Schülerdaten** | nur auf dem Gerät, kein Upload; Abgabe der JSON-Datei über schulische Wege |
 | **Lösungen** | Musterlösungen nur lokal (`Lernkarten\Maps`), nicht im Repository |
 | **Technik** | statische HTML-Dateien, nur relative Pfade, klassische `<script>`-Dateien, kein Build-Schritt; läuft über Pages und lokal per `file://` |
@@ -88,9 +88,9 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M3 Gesamtauswertung | 4 von 4 |
 | M4 Lernstand und Datenschutz | 6 von 7 |
 | M5 Lehrkraft-Ansicht | 3 von 3 |
-| M6 Rechte und Bereitstellung | 3 von 6 |
+| M6 Rechte und Bereitstellung | 4 von 6 |
 | M7 Qualität und Inhalte | 5 von 7 |
-| **Gesamt** | **38 von 44 (86 %)** |
+| **Gesamt** | **39 von 44 (89 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -140,7 +140,7 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 - [x] Musterlösungen nur lokal, per `.gitignore` ausgeschlossen
 - [x] Rechteliste aktuell (OzoBlockly-Blöcke als ungeklärt markiert)
 - [ ] Freigabe der Block-Grafiken bei Ozobot anfragen – oder eigene Blöcke zeichnen (Karten 1–3)
-- [ ] Freigabe der SRL-Plakatsymbole durch das SRL-Team
+- [x] Freigabe der SRL-Plakatsymbole durch das SRL-Team (Dezember 2026)
 - [ ] Bereitstellungsweg festlegen: öffentliche Pages oder privates Repository + Schulplattform (LMS/Teams)
 
 ### M7 – Qualität und Inhalte
@@ -162,7 +162,7 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 
 ## Offene Entscheidungen
 
-1. [ ] **Rechte Schulmaterial:** Freigabe der Plakatsymbole durch das SRL-Team
+1. [x] **Rechte Schulmaterial:** Plakatsymbole vom SRL-Team freigegeben
 2. [x] **Lizenz:** CC BY-NC-SA 4.0
 3. [ ] **iPads:** persönlich oder geteilt? (bestimmt, ob »Sichern & abmelden« nötig ist)
 4. [ ] **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
