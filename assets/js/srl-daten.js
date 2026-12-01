@@ -37,7 +37,7 @@
     12: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert', 'Stoppuhr zum Vergleich'],
           risks: ['Evo verliert die Linie in Kurven', 'An einer Kreuzung falsch abgebogen', 'Timer startet zu früh oder gar nicht', 'Zu schnell eingestellt'] }
   };
-  const KEY = 'ozobot-lernstand';
+  const KEY = (window.LSX && LSX.KEY) || 'inf-rg-5-6:lernstand';
   window.SRLD = {
     CARDS, KEY,
     /* Lernstand aus dem Browser-Speicher lesen */

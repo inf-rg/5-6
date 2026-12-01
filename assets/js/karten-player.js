@@ -220,7 +220,7 @@ function showStart() {
 KP.init = function (c) {
   cfg = c;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
-  try { const v = parseFloat(localStorage.getItem('ozobot-lernkarten:tempo')); const T = TEMPI.find(x => x[0] === v); if (T) tempo = T[0]; } catch (e) {}
+  try { const v = parseFloat(localStorage.getItem((window.LSX?LSX.TEMPO:'ozobot-lernkarten:tempo'))); const T = TEMPI.find(x => x[0] === v); if (T) tempo = T[0]; } catch (e) {}
   const nav = document.querySelector('.top .nav');
   if (nav) {
     nav.innerHTML = `<button id="kpPrev" aria-label="Schritt zurück">${ICON.back}</button>` +
@@ -233,7 +233,7 @@ KP.init = function (c) {
     $('kpAgain').onclick = () => { if (!started) { start(idx); return; } go(idx); };
     $('kpPlay').onclick = togglePlay;
     const tb = $('kpTempo'), showT = () => { const T = TEMPI.find(x => x[0] === tempo) || TEMPI[0]; tb.textContent = T[1]; tb.title = 'Tempo: ' + T[2]; };
-    tb.onclick = () => { const i = TEMPI.findIndex(x => x[0] === tempo); tempo = TEMPI[(i + 1) % TEMPI.length][0]; try { localStorage.setItem('ozobot-lernkarten:tempo', tempo); } catch (e) {} showT(); };
+    tb.onclick = () => { const i = TEMPI.findIndex(x => x[0] === tempo); tempo = TEMPI[(i + 1) % TEMPI.length][0]; try { localStorage.setItem((window.LSX?LSX.TEMPO:'ozobot-lernkarten:tempo'), tempo); } catch (e) {} showT(); };
     showT();
   }
   const d = $('dots'); if (d) d.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (!started) { started = true; $('kpStart') && $('kpStart').remove(); } go(+b.dataset.s); };

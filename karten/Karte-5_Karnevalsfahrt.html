@@ -358,6 +358,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #lp .vors span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
+<script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
@@ -859,7 +860,7 @@ const CARDS=[
 ];
 const THIS=5;
 /* ---------- Lernstand: als JSON-Datei speichern/laden, zusätzlich automatisch im Browser ---------- */
-const LS_KEY='ozobot-lernstand';
+const LS_KEY=LSX.KEY;
 let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
 try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
 const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
@@ -881,12 +882,12 @@ function renderCards(msg){
    +'<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'
    +'<div class="lsbar"><button type="button" id="lsSave">Lernstand speichern</button><button type="button" id="lsLoad">Lernstand laden</button></div>'
    +`<div class="lsinfo">${msg||(LS.saved?'Zuletzt gespeichert: '+fmtTime(LS.saved):'Noch nicht als Datei gespeichert.')}</div>`
-   +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>';
+   +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>'+LSX.footer('../');
 }
 function lsSave(){LS.saved=new Date().toISOString();lsTouch();
   const d=new Date(),f=`ozobot-lernstand-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  a.href=URL.createObjectURL(blob);a.download=f;a.onclick=e=>e.stopPropagation();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   renderCards('Gespeichert als '+f);}
 function lsApply(){const c=LS.cards[THIS],d=(c&&c.data)||{};if(Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d.plan)plan=Object.assign(plan,d.plan);
   if(c&&c.step&&STEPS[c.step]){go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
@@ -903,7 +904,8 @@ lsFile.addEventListener('click',e=>e.stopPropagation());
 lsFile.onchange=e=>{const f=e.target.files[0];if(f)lsLoadFile(f);lsFile.value='';};
 function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o);}
 $('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
-$('cards').onclick=e=>{
+$('cards').onclick=e=>{e.stopPropagation();
+  if(e.target.closest('#lsOut')){LSX.logout(lsSave,m=>renderCards(m),'../index.html');return;}
   if(e.target.closest('#lsSave')){lsSave();return;}
   if(e.target.closest('#lsLoad')){lsFile.click();return;}
   if(e.target.closest('#lsReset')){LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};try{localStorage.removeItem(LS_KEY);}catch(x){}plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};checks=CHECKS.map(()=>false);setAuto(false);go(0,false);renderCards('Alles zurückgesetzt.');return;}
