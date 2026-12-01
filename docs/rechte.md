@@ -2,7 +2,7 @@
 
 Stand: 01.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (siehe `LICENSE`)
 
-Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bearbeitbar, Weitergabe nur kostenlos und unter gleichen Bedingungen. Bitte keine eigenen Logos einbauen (Bitte, keine Lizenzbedingung). Inhalte Dritter stehen unten mit ihrem eigenen Status.
+Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bearbeitbar, Weitergabe nur kostenlos und unter gleichen Bedingungen. Inhalte Dritter stehen unten mit ihrem eigenen Status.
 
 ## Eigene Inhalte (CC BY-NC-SA 4.0)
 

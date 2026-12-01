@@ -116,7 +116,7 @@ Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-
 
 ### M0 – Repository-Grundlage
 - [x] Repository anlegen, Pages aktivieren (Branch `main`, Stammordner), `.nojekyll`, README. *(Repo `inf-rg/5-6`)*
-- [x] Lizenz festlegen. *(CC BY-NC-SA 4.0 für alles; Bitte: keine eigenen Logos)*
+- [x] Lizenz festlegen. *(CC BY-NC-SA 4.0 für alles)*
 - [x] `docs/rechte.md`: Liste aller Medien und Symbole mit Herkunft und Freigabestatus.
 - [x] Vorhandene Karte 1 und `evo-sim.js` in die neue Struktur übernehmen, alle Pfade relativ.
 - [x] **Fertig, wenn:** Karte 1 über die Pages-URL und lokal identisch läuft.
@@ -180,7 +180,7 @@ Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-
 ## Offene Entscheidungen
 
 1. [ ] **Rechte Schulmaterial:** Dürfen Plakatsymbole und Reflexionsbogen öffentlich verwendet werden? → beim SRL-Team anfragen *(Plakatsymbole werden bereits genutzt)*
-2. [x] **Lizenz** des Repositorys: CC BY-NC-SA 4.0 – frei, Weitergabe nur kostenlos und unter gleichen Bedingungen; Bitte, keine eigenen Logos einzubauen
+2. [x] **Lizenz** des Repositorys: CC BY-NC-SA 4.0 – frei, Weitergabe nur kostenlos und unter gleichen Bedingungen
 3. [ ] **iPads:** persönlich oder geteilt?
 4. [ ] **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
 5. [x] **Repository-Konto:** Schul-Organisation `inf-rg`
