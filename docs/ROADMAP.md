@@ -97,66 +97,93 @@ Grundregeln: Felder dürfen ergänzt werden, aber nicht umgedeutet. Bei jeder Ä
 
 Jeder Meilenstein ist für sich lauffähig und wird auf iPad (Safari) und PC (Edge) getestet, jeweils über Pages **und** lokal per `file://`.
 
+### Stand am 01.12.2026
+
+Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-store.js`/`srl-ui.js` und eines Pilots in Karte 1 wurde SRL direkt in die Map-Karten 4–12 eingebaut (Mein Lernprozess → Plan → Auswertung, dazu die Gesamtauswertung, siehe Teil D). Viele Punkte aus M4 und M5 sind dadurch schon erledigt, die Infrastruktur aus M1–M3 dagegen kaum.
+
+| Meilenstein | erledigt | Stand |
+|---|---|---|
+| M0 Repository-Grundlage | 3 von 5 | Lizenz und Rechteliste fehlen |
+| M1 Datenkern | 2 von 6 | Speichern und JSON-Export laufen, aber ohne eigenes Modul, Schema v2 und Tests |
+| M2 SRL-Bausteine | 3 von 6 | Überprüfen/Reagieren und Sprachregel umgesetzt; Phasenleiste, Vorhersage, Hilfeleiter fehlen |
+| M3 Pilot in Karte 1 | 0 von 3 | Karte 1 hat noch kein SRL – dafür die Map-Karten |
+| M4 Startseite »Mein Lernprozess« | 5 von 7 | Ziele, Zeit, Material, Vorsatz, Menü vorhanden |
+| M5 Reflexionsseite | 5 von 8 | Auswertung je Map + Gesamtauswertung |
+| M6 Lehrkraft-Ansicht | 0 von 3 | offen |
+| M7 Offline und Qualitätssicherung | 0 von 3 | offen |
+| Danach – fortlaufend | 1 von 2 | Karten 4–12 ergänzt |
+| **Gesamt** | **19 von 43** | **etwa 44 %** |
+
 ### M0 – Repository-Grundlage
-- Repository anlegen, Pages aktivieren (Branch `main`, Stammordner), `.nojekyll`, README.
-- Lizenz festlegen (Vorschlag: Code MIT, Inhalte CC BY-SA 4.0).
-- `docs/rechte.md`: Liste aller Medien und Symbole mit Herkunft und Freigabestatus.
-- Vorhandene Karte 1 und `evo-sim.js` in die neue Struktur übernehmen, alle Pfade relativ.
-- **Fertig, wenn:** Karte 1 über die Pages-URL und lokal identisch läuft.
+- [x] Repository anlegen, Pages aktivieren (Branch `main`, Stammordner), `.nojekyll`, README. *(Repo `inf-rg/5-6`)*
+- [ ] Lizenz festlegen (Vorschlag: Code MIT, Inhalte CC BY-SA 4.0). *(noch »alle Rechte vorbehalten«)*
+- [ ] `docs/rechte.md`: Liste aller Medien und Symbole mit Herkunft und Freigabestatus.
+- [x] Vorhandene Karte 1 und `evo-sim.js` in die neue Struktur übernehmen, alle Pfade relativ.
+- [x] **Fertig, wenn:** Karte 1 über die Pages-URL und lokal identisch läuft.
 
 ### M1 – Datenkern `srl-store.js`
-- Speichern/Laden mit Präfix, automatische Sicherung, Export/Import als JSON-Datei (iPad: Download in „Dateien“, Laden per Dateiauswahl).
-- Schema Version 2 und Migration der heutigen Lernstand-Datei.
-- „Sichern & abmelden“ sowie Startdialog (Weiterarbeiten / Laden / Neu).
-- `tests/store.test.js` (Node): Migration, Präfix-Isolation, Export → Import ergibt denselben Stand.
-- **Fertig, wenn:** Alte Lernstand-Dateien laden fehlerfrei, die Tests laufen grün.
+- [x] Speichern/Laden, automatische Sicherung, Export/Import als JSON-Datei. *(in jeder Karte über »Lernstand speichern/laden«, gemeinsamer Schlüssel `ozobot-lernstand`)*
+- [ ] Präfix `rg-ozobot-srl:` für alle Schlüssel. *(heute ohne Präfix)*
+- [ ] Schema Version 2 und Migration der heutigen Lernstand-Datei. *(Version 1 wurde um `srl` erweitert)*
+- [x] Startdialog (Weiterarbeiten / Neu). *(»Los geht's / Weitermachen« und »Neu beginnen«; »Laden« über das Menü)*
+- [ ] »Sichern & abmelden« für geteilte iPads.
+- [ ] `tests/store.test.js` (Node): Migration, Präfix-Isolation, Export → Import ergibt denselben Stand.
 
 ### M2 – SRL-Bausteine `srl-ui.js`
-- Phasenleiste mit 4 Symbolen (zunächst eigene SVG-Platzhalter, bei Freigabe Originalsymbole).
-- Dialoge Vorhersage, Überprüfen, Reagieren, Hilfeleiter. Die Fehlerstrategien kommen aus einer Liste, die sich je Einheit erweitern lässt.
-- Sprachregel: Rückmeldungen ermutigend und ohne „falsch“-Stempel (DigitUS: nicht bedrohliches, erfolgsorientiertes Feedback).
-- **Fertig, wenn:** Eine Demo-Seite zeigt alle Dialoge im 4:3-Format ohne Scrollbalken.
+- [ ] Phasenleiste mit 4 Symbolen in der Titelleiste. *(Plakatsymbole sind vorhanden und werden auf den Seiten genutzt, eine Leiste gibt es noch nicht)*
+- [ ] Dialog Vorhersage.
+- [x] Dialog Überprüfen. *(Auswertung je Map: Ziel/Teilziele ja–teils–nein)*
+- [x] Dialog Reagieren. *(Vorsatz, der in der nächsten Map wieder erscheint; Flyover-Tipps zu Emotionen)*
+- [ ] Hilfeleiter (Tipp 1 → Tipp 2 → Lösungsweg).
+- [x] Sprachregel: Rückmeldungen ermutigend und ohne »falsch«-Stempel.
 
 ### M3 – Pilot in Karte 1
-- `SRL.karte` / `SRL.aufgabe` an den Aufgaben-Schritten einbauen. Auto-Button, Play, Zurück und Wiederholen verhalten sich unverändert.
-- Messwerte landen im Lernstand (Zeit, Versuche, Hilfen, Vorhersage).
-- **Fertig, wenn:** Ein Durchlauf von Karte 1 ergibt einen vollständigen Lernstand nach Schema v2. Erprobung in einer Lerngruppe.
+- [ ] `SRL.karte` / `SRL.aufgabe` an den Aufgaben-Schritten einbauen.
+- [ ] Messwerte landen im Lernstand (Zeit, Versuche, Hilfen, Vorhersage).
+- [ ] **Fertig, wenn:** Ein Durchlauf von Karte 1 ergibt einen vollständigen Lernstand. Erprobung in einer Lerngruppe.
 
-### M4 – Startseite „Mein Lernprozess“
-- Problemfrage der Einheit (aus `daten/einheit-*.js`).
-- Ziele wählen (Kann-Sätze aus `daten/karten.js`) → To-do-Liste, Zeitschätzung je Ziel, Material (Evo-Nummer Ozobot01–18).
-- Vorsatz aus der letzten Reflexion anzeigen, dazu die Leitfragen des Methodenblatts („Was ist genau eure Aufgabe? Was braucht ihr? Welche Schritte? Was habt ihr aus ähnlichen Aufgaben gelernt?“).
-- Kartenmenü um „Ziel“-Markierung, Start- und Reflexionsseite erweitern.
+### M4 – Startseite »Mein Lernprozess«
+- [ ] Problemfrage der Einheit.
+- [x] Ziele wählen → eigenes Ziel und Teilziele (»Sehe ich Teilziele?«) mit Prüfkriterien vom Poster.
+- [x] Zeitschätzung je Ziel. *(Plan: Minuten-Regler)*
+- [x] Material (Evo-Nummer). *(Startseite und Plan)*
+- [x] Vorsatz aus der letzten Reflexion anzeigen, dazu Leitfragen des Methodenblatts. *(Plan: Was brauchst du? Wie lange? Was wird schwierig?)*
+- [x] Kartenmenü um Start- und Reflexionsseite erweitern. *(»Mein Lernprozess«, »Gesamtauswertung«)*
+- [ ] »Ziel«-Markierung im Kartenmenü.
 
 ### M5 – Reflexionsseite
-- Kriterienbogen zum Lernprodukt, mit Sprung zur Nachbesserung in der passenden Karte.
-- Reflexionsbogen zum Lernprozess. Fragen aus dem Schulbogen, wenn er freigegeben ist, sonst eigene Formulierungen.
-- Geplante gegen gebrauchte Zeit, genutzte Hilfen, Zielscheibe, Vorsatz fürs nächste Mal.
-- Druckansicht / PDF (A4) für Schulplaner oder Abgabe.
+- [x] Kriterienbogen zum Lernprodukt, mit Sprung zur Nachbesserung in der passenden Karte. *(Gesamtauswertung: Überblick mit Links zu den Karten)*
+- [x] Reflexionsbogen zum Lernprozess (eigene Formulierungen). *(Auswertung je Map + Gesamteinschätzung)*
+- [x] Geplante gegen gebrauchte Zeit.
+- [ ] Genutzte Hilfen.
+- [ ] Zielscheibe. *(stattdessen Sterne und Verlauf)*
+- [x] Vorsatz fürs nächste Mal.
+- [x] Emotion und Motivation vorher/nachher. *(zusätzlich, nach dem SRL-Poster)*
+- [ ] Druckansicht / PDF (A4) für Schulplaner oder Abgabe.
 
 ### M6 – Lehrkraft-Ansicht `lehrkraft.html`
-- Mehrere JSON-Dateien per Dateiauswahl laden, die Verarbeitung findet nur im Browser statt.
-- Übersicht: Zielscheibe und Punktabfrage der Lerngruppe, Karten mit vielen Hilfen oder Versuchen (Hinweis für den Unterricht), Zeitschätzung gegen tatsächliche Zeit.
-- Kein Speichern, kein Upload. Ein Hinweis darauf steht auf der Seite.
+- [ ] Mehrere JSON-Dateien per Dateiauswahl laden, nur im Browser.
+- [ ] Übersicht der Lerngruppe (Zielerreichung, Hilfen/Versuche, Zeitschätzung gegen tatsächliche Zeit).
+- [ ] Hinweis »kein Speichern, kein Upload«.
 
 ### M7 – Offline und Qualitätssicherung
-- Optional Web-App (Manifest + Service Worker) für schwaches Schul-WLAN und Home-Bildschirm. Unter `file://` wird das einfach ignoriert.
-- GitHub Actions: Prüfung auf absolute Pfade und tote Links, Tests aus `tests/`.
-- Checkliste für jede neue Karte: Eintrag in `karten.js`, Kann-Sätze, Kriterien, Hilfen, Rechte-Eintrag.
+- [ ] Optional Web-App (Manifest + Service Worker).
+- [ ] GitHub Actions: Prüfung auf absolute Pfade und tote Links, Tests aus `tests/`.
+- [ ] Checkliste für jede neue Karte.
 
 ### Danach – fortlaufend
-- Weitere Karten nach Schema (Menüpunkte und Blöcke weiterhin aus den Dateien in `Befehle/Stufe 1–5`).
-- Weitere Einheiten als `daten/einheit-*.js`, jeweils mit eigener Problemfrage.
+- [x] Weitere Karten nach Schema. *(Karten 4–12 mit Maps; Musterlösungen nur lokal im OneDrive)*
+- [ ] Weitere Einheiten mit eigener Problemfrage.
 
 ---
 
-## Offene Entscheidungen (vor M0 klären)
+## Offene Entscheidungen
 
-1. **Rechte Schulmaterial:** Dürfen Plakatsymbole und Reflexionsbogen („Selfie 2 go“) öffentlich verwendet werden? → beim SRL-Team anfragen
-2. **Lizenz** des Repositorys (Vorschlag oben)
-3. **iPads:** persönlich oder geteilt? Das bestimmt, wie wichtig „Sichern & abmelden“ ist
-4. **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
-5. **Repository-Konto:** privates Konto oder Schul-Organisation (wegen des gemeinsamen Browser-Speichers und der URL)
+1. [ ] **Rechte Schulmaterial:** Dürfen Plakatsymbole und Reflexionsbogen öffentlich verwendet werden? → beim SRL-Team anfragen *(Plakatsymbole werden bereits genutzt)*
+2. [ ] **Lizenz** des Repositorys
+3. [ ] **iPads:** persönlich oder geteilt?
+4. [ ] **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
+5. [x] **Repository-Konto:** Schul-Organisation `inf-rg`
 
 ---
 
