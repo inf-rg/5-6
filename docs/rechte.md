@@ -11,7 +11,7 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 | Lernkarten 1–12, Willkommen, Mein Lernprozess, Gesamtauswertung | `index.html`, `karten/*.html` | eigene Arbeit | frei |
 | Karten-Steuerung, Lernstand, SRL-Seiten | `assets/js/karten-player.js` | eigene Arbeit | frei |
 | 3D-Modell und Simulation des Evo | `assets/js/evo-sim.js`, `evo-modell/` | eigener Nachbau | frei |
-| Nachbau der Editor-Oberfläche (Blöcke, Flash-Dialog) | in den Karten 1–3 | eigener Nachbau nach Bildschirmvorlagen | frei; Aussehen der Ozobot-Blöcke siehe »Dritte« |
+| Nachbau der Editor-Oberfläche (Arbeitsfläche, Menüs, Flash-Dialog, Simulation) | in den Karten 1–3 | eigener Nachbau nach Bildschirmvorlagen | frei; die eingebetteten Block-Grafiken siehe »Dritte« |
 | Maps »Mein Block«, »Mein Block mit Straße« | `karten/maps/Mein-Block*` | eigene Arbeit, z. T. mit KI-Unterstützung erstellt | frei |
 | Arbeitskarten-Maps AK2–AK6 | `karten/maps/AK*` | eigene Arbeit | frei |
 | Konzept und Roadmap | `docs/` | eigene Arbeit | frei |
@@ -21,14 +21,14 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 | Inhalt | Ort | Rechteinhaber | Status |
 |---|---|---|---|
 | SRL-Plakatsymbole (Ziel, Strategie, Überprüfen, Reagieren, Emotionen, Motivation) | `assets/srl/*.png` | SRL-Team, Rhein-Gymnasium Köln | **Freigabe angefragt / offen** – nicht von der CC-Lizenz erfasst; bei fehlender Freigabe durch eigene Symbole ersetzen |
-| Namen und Marken »Ozobot«, »Evo«, »OzoBlockly« | überall im Text | Ozobot / Evollve, Inc. | Marken; nur beschreibende Nennung, keine Logos |
-| Gestaltung der OzoBlockly-Blöcke (Farben, Symbole) im Editor-Nachbau | Karten 1–3 | Ozobot / Evollve, Inc. (OzoBlockly basiert auf Google Blockly, Apache 2.0) | Nachbau zu Unterrichtszwecken; nicht von der CC-Lizenz erfasst |
+| Namen und Marken »Ozobot«, »Evo«, »OzoBlockly« | überall im Text | Ozo Edu, Inc. (früher Evollve, Inc.) | Marken; nur beschreibende Nennung, keine Logos |
+| Block-Grafiken aus dem OzoBlockly-Editor (exportierte SVG-Blöcke mit 172 eingebetteten Symbolen) | Karten 1–3 | Ozo Edu, Inc.; Blockform aus Google Blockly (Apache 2.0) | **ungeklärt** – laut Nutzungsbedingungen von Ozobot ist Veröffentlichung ohne schriftliche Zustimmung nicht erlaubt. Nicht von der CC-Lizenz erfasst. Freigabe bei Ozobot anfragen oder durch eigene Grafiken ersetzen (siehe Recherche 01.12.2026). |
 | Schriften Lato, Nunito, Carlito | per Google Fonts geladen | jeweilige Urheber | SIL Open Font License 1.1 |
 | Link auf den OzoBlockly-Editor | `ozoblockly.com` | Ozobot / Evollve, Inc. | nur Verlinkung |
 
 ## Nicht im Repository
 
-- Musterlösungen zu den Maps (`karten/maps/Musterloesungen*`) – nur lokal im OneDrive der Lehrkraft, per `.gitignore` ausgeschlossen.
+- Musterlösungen zu den Maps (`karten/maps/Musterloesungen*`) – nur lokal im OneDrive der Lehrkraft, per `.gitignore` ausgeschlossen. Sie enthalten Block-Grafiken aus dem Editor und sind nur für den eigenen Unterricht bestimmt.
 - Schülerdaten – bleiben ausschließlich auf dem Gerät (Browser-Speicher und JSON-Datei).
 - Original-Lehrgang, Screenshots und Videos der Ozobot-Software.
 
