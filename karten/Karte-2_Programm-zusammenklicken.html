@@ -65,9 +65,10 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #ed.collapsed #levels button:not(.on){display:none}
 #ed.collapsed .cat img{margin:0 auto;transform:translateX(-4px)}
 #ed.collapsed #fly{left:74px}
-.logo{display:flex;align-items:flex-end;margin:12px 0 0 20px;height:38px}
-.logo .o{border:2px solid #e8e8e8;border-radius:5px;background:#1d2027;color:#fff;font:400 17px/1 Lato,sans-serif;letter-spacing:1px;padding:3px 6px 4px;margin-bottom:12px;position:relative;z-index:1}
-.logo .bl{background:#19b3bb;color:#fff;font:900 22px/1 Lato,sans-serif;padding:5px 9px 7px;border-radius:5px;margin-left:-2px;box-shadow:0 0 0 2px #2c313b}
+.logo{display:flex;align-items:center;gap:7px;margin:12px 0 0 18px;height:38px}
+.logo .lgi{width:32px;height:32px;flex:none}
+.logo .t1{color:#f5a623;font:900 23px/1 Nunito,sans-serif;letter-spacing:.2px}
+.logo .t2{color:#dfe6ee;font:600 19px/1 Nunito,sans-serif;margin-top:2px}
 .robot{margin:8px auto 0;border:2px solid #19b3bb;background:transparent;padding:3px 5px;display:grid;grid-template-columns:auto auto;gap:3px 4px;justify-items:center}
 .robot span{font:700 11px/1 Lato,Arial,sans-serif;padding:2px 6px 3px;border-radius:3px;background:#a9a9a9;color:#333}
 .robot span.on{background:#f58220;color:#fff}
@@ -217,7 +218,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
   <nav id="cards" aria-label="Lernkarten"></nav>
   <div id="ed">
     <div class="side">
-      <div class="logo"><span class="o">OZO</span><span class="bl">Blockly</span></div>
+      <div class="logo" aria-label="Ozos Editor"><svg class="lgi" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="7" width="34" height="27" rx="13" fill="#f5a623"/><rect x="9" y="13" width="22" height="13" rx="6.5" fill="#1b2230"/><circle cx="15.5" cy="19.5" r="2.6" fill="#7ee0c3"/><circle cx="24.5" cy="19.5" r="2.6" fill="#7ee0c3"/><path d="M20 7V3" stroke="#f5a623" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="2.6" r="2" fill="#f5a623"/></svg><span class="t1">Ozos</span><span class="t2">Editor</span></div>
       <div class="lmini"><i class="a"></i><i class="t"></i></div>
       <div class="robot"><span class="on" id="evo">Evo</span><span>Bit+/Bit</span><span class="mb">MetaBot</span></div>
       <div class="lvlab">Levels</div>
