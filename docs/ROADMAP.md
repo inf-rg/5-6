@@ -47,7 +47,7 @@ Ziel aus Schritt 3 (änderbar) · Material (Evo-Nummer) · geschätzte Zeit · m
 `karten/Gesamtauswertung.html`, erreichbar über das Menü und am Ende von Karte 12. Links Überblick über alle Map-Ziele (Erreichung, Teilziele, Sterne mit Verlauf, Schwierigkeit vorher → nachher, Vorsätze). Rechts Gesamteinschätzung: Hat alles so geklappt? Habe ich mich verbessert? Wie? Was nehme ich mir für die Zukunft vor?
 
 ### Daten
-Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `ozobot-lernstand`) und wird mit »Lernstand speichern« als JSON-Datei gesichert.
+Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`; der alte Schlüssel `ozobot-lernstand` wird einmalig übernommen) und wird mit »Lernstand speichern« als JSON-Datei gesichert. »Sichern & abmelden« sichert die Datei und löscht danach alles vom Gerät. Druckansicht: `karten/Druck.html`, Lehrkraft-Ansicht: `lehrkraft.html`.
 
 | Feld | Inhalt |
 |---|---|
@@ -72,7 +72,7 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `ozobot-lernstand`) un
 | **Versionen** | Git-Historie; Sicherungs-Builds auf Aufforderung unter `Lernkarten\Builds\Build-NNN_Datum` |
 | **iPad / Safari** | Browser-Speicher kann nach Tagen ohne Besuch gelöscht werden → JSON-Datei ist die verbindliche Sicherung |
 
-Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause, Lernstand), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (Poster-Symbole).
+Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (Poster-Symbole). Prüfung: `tools/pruefen.py` (GitHub Action).
 
 ---
 
