@@ -5,3 +5,6 @@ desktop.ini
 *.zip
 *.tmp
 lernstand-*.json
+
+# Musterlösungen nur lokal (nicht öffentlich veröffentlichen)
+karten/maps/Musterloesungen*
