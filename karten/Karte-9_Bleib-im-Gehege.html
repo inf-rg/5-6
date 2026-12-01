@@ -139,6 +139,9 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #plan .zielbox b{font:900 16px Nunito,sans-serif;color:var(--deep)}
 #plan .zielbox a{font:800 13.5px Nunito,sans-serif;color:#215968;margin-left:6px}
 #plan .zielbox ol{margin:4px 0 0;padding-left:22px}
+#plan .pscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;-webkit-overflow-scrolling:touch}
+#plan .pscroll::-webkit-scrollbar{width:8px}#plan .pscroll::-webkit-scrollbar-thumb{background:#c9d5e2;border-radius:4px}
+#plan .ft{flex:none}
 #plan .zielbox.leer{background:#fdecea;border-color:#943634}
 #plan .zielbox .zielgo{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;height:40px;padding:0 14px 0 4px;border-radius:20px;background:#f58220;color:#fff;text-decoration:none;font:900 15px Nunito,sans-serif}
 #plan .zielbox .zielgo img{width:34px;height:34px}
@@ -217,6 +220,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #lp .teil label span{font:900 14px Nunito,sans-serif;width:16px}
 #lp .teil input{margin-top:3px;padding:4px 8px}
 #lp .check{display:flex;flex-direction:column;gap:3px}
+#lp .teil{max-height:200px;overflow-y:auto;overscroll-behavior:contain;flex:none}
+#lp .mid .go{flex:none}
 #lp .check button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:2px 0;font:600 13.5px/1.2 Nunito,sans-serif;color:#111;cursor:pointer}
 #lp .check .bx{width:22px;height:22px;flex:none;border:2px solid #555;border-radius:5px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:#fff;background:#fff}
 #lp .check button.on .bx{background:#2f9e55;border-color:#2f9e55}
@@ -227,6 +232,134 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #lp .mid .for{display:block;font:800 14.5px Nunito,sans-serif;color:#333;text-align:center}
 #lp textarea{font:700 14px Nunito,sans-serif}
 #lp .lpsaved{position:absolute;right:16px;bottom:8px;font:800 12.5px Nunito,sans-serif;color:#2f7a4b}
+/* ---------- SRL: Auswertung (gleicher Aufbau wie Mein Lernprozess) ---------- */
+#aw{position:absolute;inset:0;z-index:9;display:none;background:#fff;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
+#aw.on{display:block}
+#aw .side{position:absolute;top:88px;width:286px;height:584px;border:1px solid #222;display:flex;flex-direction:column}
+#aw .side.emo{left:10px;background:#f2dcdb}
+#aw .side.mot{right:10px;background:#dce6f2}
+#aw .side h2{margin:0;color:#fff;font:700 22px Calibri,Carlito,Nunito,sans-serif;padding:8px 12px;flex:none}
+#aw .side.emo h2{background:#943634}
+#aw .side.mot h2{background:#215968}
+#aw .side .pico{position:absolute;top:-80px;width:66px;height:66px}
+#aw .side.emo .pico{left:4px}
+#aw .side.mot .pico{right:4px}
+#aw .side .arrow{position:absolute;top:-62px;width:96px;height:62px}
+#aw .side.emo .arrow{left:178px}
+#aw .side.mot .arrow{right:178px}
+#aw .side .body{padding:10px 12px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+#aw .q{font:700 16px Calibri,Carlito,Nunito,sans-serif}
+#aw .faces{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+#aw .faces button{width:44px;height:44px;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;opacity:.55}
+#aw .faces button.on{opacity:1;box-shadow:0 0 0 3px #943634}
+#aw .faces button svg{width:44px;height:44px;display:block}
+#aw .lbl{flex-basis:100%;font:700 13.5px Nunito,sans-serif;color:#555;min-height:17px}
+#aw .chips{display:flex;flex-wrap:wrap;gap:5px}
+#aw .chips button{border:1.5px solid #9aa7b6;background:#fff;border-radius:16px;padding:4px 9px;font:700 13px Nunito,sans-serif;cursor:pointer}
+#aw .chips button.on{background:#fde2e1;border-color:#943634;color:#6e1f1d}
+#aw .chips{flex-direction:column;gap:4px}
+#aw .egrp{display:flex;flex-wrap:wrap;gap:3px 4px;align-items:center;padding:3px 5px 4px;border-radius:9px;border-left:5px solid}
+#aw .egrp .eh{width:auto;margin-right:2px;font:900 11px Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+#aw .egrp.neg{background:#fbe3e2;border-color:#c0392b}#aw .egrp.neg .eh{color:#a0281d}
+#aw .egrp.pos{background:#e2f4e8;border-color:#2f9e55}#aw .egrp.pos .eh{color:#1d6b38}
+#aw .egrp.neu{background:#eceef1;border-color:#7d8794}#aw .egrp.neu .eh{color:#4d5560}
+#aw .chips button.neg{border-color:#e0928b;color:#7a2019}#aw .chips button.neg.on{background:#c0392b;border-color:#a0281d;color:#fff}
+#aw .chips button.pos{border-color:#8fcca3;color:#1d6b38}#aw .chips button.pos.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+#aw .chips button.neu{border-color:#aab2bd;color:#3b424b}#aw .chips button.neu.on{background:#6b7480;border-color:#4d5560;color:#fff}
+#aw .chips button.on::before{content:"✓ "}
+#aw .tpair{display:inline-flex;align-items:center;gap:3px}
+#aw .chips .tbtn{width:22px;height:22px;border-radius:50%;border:2px solid #a0281d;background:#fff;color:#a0281d;font:900 13px Nunito,sans-serif;padding:0!important;cursor:pointer;line-height:1}
+#aw .tbtn::before{content:none!important}
+#aw .flywrap{position:absolute;inset:0;z-index:20}
+#aw .flywrap[hidden]{display:none}
+#aw .flyback{position:absolute;inset:0;background:rgba(18,53,91,.28)}
+#aw .fly{position:absolute;left:60px;top:330px;width:380px;background:#fff;border:3px solid #943634;border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:14px 16px 14px;font:15px/1.35 Calibri,Carlito,Nunito,sans-serif;color:#111}
+#aw .fly::before{content:"";position:absolute;left:40px;top:-14px;border:12px solid transparent;border-top:0;border-bottom:14px solid #943634}
+#aw .fly .tico{float:left;width:30px;height:30px;border-radius:50%;background:#943634;color:#fff;font:900 17px Nunito,sans-serif;display:grid;place-items:center;margin:0 10px 4px 0}
+#aw .fly .flyx{position:absolute;right:6px;top:4px;border:0;background:none;font:900 24px Nunito,sans-serif;color:#943634;cursor:pointer;line-height:1}
+#aw .fly textarea{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:6px 8px;font:600 14.5px Nunito,sans-serif;resize:none;margin-top:8px;-webkit-user-select:text;user-select:text}
+#aw .fly .flyok{display:block;margin:10px 0 0 auto;border:0;border-radius:10px;background:#943634;color:#fff;font:800 14px Nunito,sans-serif;padding:7px 14px;cursor:pointer}
+#aw .egrp button{padding:2px 8px!important;font-size:12.5px!important}
+#aw .side.emo .tip{font-size:12.5px;line-height:1.25}
+#aw .teil .tplus{margin:4px 0 0 22px;border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 10px;font:800 13px Nunito,sans-serif;color:#12355b;cursor:pointer}
+#aw .tip{font-size:14.5px;line-height:1.3}
+#aw .tip textarea,#aw .motq textarea,#aw #ziel,#aw .teil input{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:600 14.5px Nunito,sans-serif;resize:none;background:#fff;margin-top:5px;-webkit-user-select:text;user-select:text}
+#aw .scale{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#aw .scale button{width:40px;height:40px;border-radius:50%;border:2px solid #215968;background:#fff;color:#215968;font:900 16px Nunito,sans-serif;cursor:pointer}
+#aw .scale button.on{background:#215968;color:#fff}
+#aw .motq .mh{font:700 15.5px Calibri,Carlito,Nunito,sans-serif;margin-top:6px}
+#aw .motq .mq{font:700 14.5px/1.25 Calibri,Carlito,Nunito,sans-serif}
+#aw .motq em{font-style:normal;color:#215968;display:block}
+#aw .mid{position:absolute;left:316px;top:10px;width:362px;height:662px;border:3px dashed #111;border-radius:44px;box-sizing:border-box;padding:12px 20px 14px;display:flex;flex-direction:column;gap:6px;background:#fff}
+#aw .mid h2{margin:0;text-align:center;font:700 30px Calibri,Carlito,Nunito,sans-serif;letter-spacing:.3px}
+#aw .mid .for{font:700 14px Nunito,sans-serif;color:#333;display:flex;flex-direction:column;gap:3px}
+#aw .mid select{height:34px;border:1.5px solid #9aa7b6;border-radius:8px;font:800 14.5px Nunito,sans-serif;padding:0 8px;background:#fff}
+#aw .stage1{display:flex;gap:10px;align-items:center;margin-top:4px}
+#aw .stage1 img{width:58px;height:58px;flex:none}
+#aw .stage1 b{display:block;font:700 22px Calibri,Carlito,Nunito,sans-serif}
+#aw .stage1 small{display:block;font:700 14px/1.2 Calibri,Carlito,Nunito,sans-serif}
+#aw .err{display:none;color:#b3261e;font:800 13px Nunito,sans-serif}
+#aw .err.on{display:block}
+#aw .tl{font:700 15px Calibri,Carlito,Nunito,sans-serif;margin-top:2px}
+#aw .teil label{display:flex;align-items:center;gap:6px}
+#aw .teil label span{font:900 14px Nunito,sans-serif;width:16px}
+#aw .teil input{margin-top:3px;padding:4px 8px}
+#aw .check{display:flex;flex-direction:column;gap:3px}
+#aw .check button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:2px 0;font:600 13.5px/1.2 Nunito,sans-serif;color:#111;cursor:pointer}
+#aw .check .bx{width:22px;height:22px;flex:none;border:2px solid #555;border-radius:5px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:#fff;background:#fff}
+#aw .check button.on .bx{background:#2f9e55;border-color:#2f9e55}
+#aw .cycle{display:flex;justify-content:space-between;gap:4px;margin-top:2px;opacity:.55}
+#aw .cycle span{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 11.5px/1.1 Calibri,Carlito,Nunito,sans-serif;text-align:center;width:33%}
+#aw .cycle img{width:34px;height:34px}
+#aw .go{margin-top:auto;height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+#aw .mid .for{display:block;font:800 14.5px Nunito,sans-serif;color:#333;text-align:center}
+#aw textarea{font:700 14px Nunito,sans-serif}
+#aw .lpsaved{position:absolute;right:16px;bottom:8px;font:800 12.5px Nunito,sans-serif;color:#2f7a4b}
+#aw .mid{gap:5px!important}
+#aw .stage1 img{width:44px;height:44px}
+#aw .stage1 b{font-size:20px}
+#aw .stage1 small{font-size:13.5px}
+#aw .stage1.st2{margin-top:2px}
+#aw .rows{display:flex;flex-direction:column;gap:3px;max-height:116px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;flex:none}
+#aw .rows::-webkit-scrollbar{width:6px}#aw .rows::-webkit-scrollbar-thumb{background:#c9d5e2;border-radius:3px}
+#aw .row{display:flex;align-items:center;gap:6px;border-top:1px solid #d6dde6;padding-top:3px}
+#aw .row .rt{flex:1;font:700 13.5px/1.2 Calibri,Carlito,Nunito,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#aw .row.main .rt{font-size:14.5px}
+#aw .seg{display:flex;gap:3px;flex:none}
+#aw .seg button{border:1.5px solid #9aa7b6;background:#fff;border-radius:7px;padding:2px 7px;font:800 12.5px Nunito,sans-serif;cursor:pointer}
+#aw .seg button.ja.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+#aw .seg button.teils.on{background:#e3b81f;border-color:#b38f0c;color:#3b2c00}
+#aw .seg button.nein.on{background:#c0392b;border-color:#a0281d;color:#fff}
+#aw .fakten span{white-space:nowrap}
+#aw .fakten{display:flex;justify-content:space-between;gap:6px;font:700 12px Nunito,sans-serif;color:#333;background:#f1f4f8;border-radius:8px;padding:4px 8px;align-items:center}
+#aw .fakten .mm{width:22px;height:22px;border-radius:50%;border:1.5px solid #12355b;background:#fff;font:900 14px Nunito,sans-serif;line-height:1;padding:0;margin:0 3px;cursor:pointer;color:#12355b}
+#aw .urs{display:flex;flex-wrap:wrap;gap:4px}
+#aw .urs button{border:1.5px solid #9aa7b6;background:#fff;border-radius:14px;padding:2px 8px;font:700 12.5px Nunito,sans-serif;cursor:pointer}
+#aw .urs button.vh{border-style:dashed;border-color:#215968}
+#aw .urs button.vh::after{content:" ◆";color:#215968;font-size:10px}
+#aw .urs button.on{background:#12355b;border-color:#12355b;color:#fff}
+#aw .urs button.ok.on{background:#2f9e55;border-color:#1d6b38}
+#aw .urs button.on::after{color:#fff}
+#aw #aw_ursText,#aw textarea{width:100%;box-sizing:border-box;border:1.5px solid #9aa7b6;border-radius:7px;padding:5px 8px;font:700 14px Nunito,sans-serif;resize:none;-webkit-user-select:text;user-select:text}
+#aw .mid .go{margin-top:auto}
+#aw .tl .leg{font:700 11.5px Nunito,sans-serif;color:#215968;white-space:nowrap}
+#aw .vorher{display:flex;align-items:center;gap:4px;font:700 12.5px Nunito,sans-serif;color:#6e1f1d;margin-top:3px}
+#aw .faces .lbl{display:flex;flex-direction:column}
+#aw .stars{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+#aw .stars button{width:42px;height:42px;border:0;background:none;font-size:36px;line-height:1;color:#b8c6d4;cursor:pointer;padding:0}
+#aw .stars button.on{color:#e3b81f;text-shadow:0 0 0 #b38f0c}
+#aw .scale .lbl,#aw .stars .lbl{flex-basis:100%;font:700 13px Nunito,sans-serif;color:#215968;min-height:16px}
+#aw .fly{top:372px}
+#extra .awhint{display:flex;gap:7px;align-items:center;margin-top:8px;font:700 14px/1.25 Nunito,sans-serif;color:#12355b;background:#eef6fb;border-radius:10px;padding:5px 8px}
+#extra .checks{margin-top:8px;gap:5px}
+#extra .checks button{padding:5px 9px;font-size:14.5px;line-height:1.2}
+#extra .awhint.ok{background:#e2f4e8;color:#1d6b38}
+#extra .awhint img{width:30px;height:30px;flex:none}
+#extra .awgo{margin-top:6px;height:38px;border:0;border-radius:11px;padding:0 16px;background:#215968;color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #123a45}
+#lp .vors{display:flex;gap:6px;align-items:center;background:#e8f3ee;border-radius:8px;padding:3px 7px;font:700 12.5px/1.2 Nunito,sans-serif;color:#1d4d3a}
+#lp .vors[hidden]{display:none}
+#lp .vors img{width:26px;height:26px;flex:none}
+#lp .vors span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
 <script src="../assets/js/karten-player.js"></script>
@@ -264,6 +397,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
     <section class="mid" aria-label="Mein Lernprozess">
       <h2>MEIN LERNPROZESS</h2>
       <div class="for">Aufgabe: Karte 9 – »Bleib im Gehege«</div>
+      <div class="vors" id="lp_vors" hidden></div>
       <div class="stage1">
         <img src="../assets/srl/ziel.png" alt="Ziel setzen">
         <div><b>Ziel setzen</b><small>(gute Ziele sind: individuell, in Teilziele einteilbar, realistisch, nicht zu leicht)</small></div>
@@ -294,6 +428,54 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       </div>
     </section>
       <span class="lpsaved" id="lp_saved">Wird automatisch gespeichert.</span>
+    </div>
+    <div id="aw" aria-label="Auswertung">
+    <div class="flywrap" id="aw_fly" hidden></div>
+    <section class="side emo" aria-label="Meine Emotionen steuern">
+      <img class="pico" src="../assets/srl/emotionen.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M8 68 C18 30 40 16 78 18" fill="none" stroke="#943634" stroke-width="14" stroke-linecap="butt"/><path d="M74 2 L106 19 L76 36 Z" fill="#943634"/></svg>
+      <h2>Meine Emotionen steuern</h2>
+      <div class="body">
+        <div class="q">Wie fühlst du dich jetzt?</div>
+        <div class="faces" id="aw_faces" role="radiogroup" aria-label="Wie fühlst du dich jetzt?"></div>
+        <div class="q">Wie war es beim Arbeiten?</div>
+        <div class="chips" id="aw_erlebt"></div>
+      </div>
+    </section>
+    <section class="mid" aria-label="Mein Lernprozess – Auswertung">
+      <h2>MEIN LERNPROZESS</h2>
+      <div class="for">Auswertung: Karte 9 – »Bleib im Gehege«</div>
+      <div class="stage1">
+        <img src="../assets/srl/ueberpruefen.png" alt="Überprüfen">
+        <div><b>Überprüfen</b><small>Habe ich mein Ziel und meine Teilziele erreicht?</small></div>
+      </div>
+      <div class="rows" id="aw_rows"></div>
+      <div class="fakten" id="aw_fakten"></div>
+      <div class="tl">Was hat nicht geklappt? Woran lag es? <small class="leg">◆ = im Plan vorhergesehen</small></div>
+      <div class="urs" id="aw_urs"></div>
+      <input type="text" id="aw_ursText" maxlength="140" placeholder="Etwas anderes: …">
+      <div class="stage1 st2">
+        <img src="../assets/srl/reagieren.png" alt="Reagieren">
+        <div><b>Reagieren</b><small>Was mache ich beim nächsten Mal anders?</small></div>
+      </div>
+      <textarea id="aw_vorsatz" rows="2" maxlength="200" placeholder="Beim nächsten Mal …"></textarea>
+      <div class="err" id="aw_err"></div>
+      <button type="button" class="go" id="aw_go">Auswertung fertig ✓</button>
+    </section>
+    <section class="side mot" aria-label="Meine Motivation steuern">
+      <img class="pico" src="../assets/srl/motivation.png" alt="">
+      <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M102 68 C92 30 70 16 32 18" fill="none" stroke="#215968" stroke-width="14"/><path d="M36 2 L4 19 L34 36 Z" fill="#215968"/></svg>
+      <h2>Meine Motivation steuern</h2>
+      <div class="body">
+        <div class="q">Wie zufrieden bist du mit deiner Leistung?</div>
+        <div class="stars" id="aw_sterne" role="radiogroup" aria-label="Zufriedenheit"></div>
+        <div class="q">Wie schwer war die Aufgabe?</div>
+        <div class="scale" id="aw_schwer" role="radiogroup" aria-label="Wie schwer war die Aufgabe?"></div>
+        <div class="q">Was ist dir richtig gut gelungen?</div>
+        <textarea id="aw_gelungen" rows="3" maxlength="200" placeholder="Gut gelungen ist mir …"></textarea>
+      </div>
+    </section>
+      <span class="lpsaved" id="aw_saved">Wird automatisch gespeichert.</span>
     </div>
     <div id="desk">
       <div id="paper">
@@ -330,7 +512,7 @@ const sleep=(ms,t)=>KP.wait(ms,()=>t===tok);
 let tok=0;
 
 /* ---------- Hervorhebungen auf der Map ---------- */
-function clearHl(){showPlan(false);showLP(false);document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
+function clearHl(){showPlan(false);showLP(false);showAW(false);document.querySelectorAll('.hl.on').forEach(e=>e.classList.remove('on'));$('chipStep').classList.remove('on');$('ozoBtn').classList.remove('pulse');$('paper').classList.remove('glow');}
 const hl=id=>$(id).classList.add('on');
 
 /* ---------- Selbstkontrolle ---------- */
@@ -342,7 +524,7 @@ function renderChecks(){
     (all?'<div id="fb" style="color:#237a41">Super! Du hast »Bleib im Gehege« geschafft.</div>':'');
 }
 $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[step].task)return;const i=+b.dataset.c;checks[i]=!checks[i];renderChecks();
-  if(checks.every(Boolean)){lsDone();KP.done();}else lsTouch();};
+  lsTouch();};
 
 /* ---------- SRL Phase 1: Ziele setzen und planen (Planungsbogen) ---------- */
 const GOALS=['Evo bleibt auf dem Blatt.','Evo fährt einmal ganz um den Block.','Evo kommt wieder im Startkreis an.'];
@@ -357,7 +539,7 @@ function zielLP(){const d=LS.srl&&LS.srl.cards&&LS.srl.cards[THIS];return d&&d.z
 function renderPlan(){
   const p=plan,z=zielLP(),hasZiel=!!(z&&z.text&&z.text.trim().length>=5);
   let h=`<div class="ph"><span class="on">1 · Ziele setzen &amp; planen</span><i>›</i><span>2 · Programmieren &amp; testen</span><i>›</i><span>3 · Auswerten</span></div>
-   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Bleib im Gehege«</h3></div>`;
+   <div class="hd">${ICON_ZIEL}<h3>Mein Plan für »Bleib im Gehege«</h3></div><div class="pscroll">`;
   h+=hasZiel?`<div class="zielbox"><b>Mein Ziel</b> <a href="#" class="toLP">ändern</a><div>${esc(z.text)}</div>${z.teilziele.filter(x=>x&&x.trim()).length?'<ol>'+z.teilziele.filter(x=>x&&x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')+'</ol>':''}</div>`
      :`<div class="zielbox leer"><b>Zuerst: Ziel setzen</b><div>Setze dir in »Mein Lernprozess« ein Ziel und schätze ein, wie du dich fühlst und wie viel Lust du hast.</div>
        <a class="zielgo toLP" href="#"><img src="../assets/srl/ziel.png" alt="">Zurück zu »Mein Lernprozess«</a><div class="err" id="eZiel">Ohne Ziel geht es nicht weiter.</div></div>`;
@@ -366,7 +548,7 @@ function renderPlan(){
      <div class="q"><b>Was könnte schwierig werden?</b>${chips(RISKS,p.risiken,'risiken')}</div>
      <div class="q"><b>Und was machst du dann?</b><textarea id="pGegen" rows="2" maxlength="300" placeholder="Dann …">${esc(p.gegenmittel)}</textarea></div>`;
   h+=(p.fertig?`<div class="done">✓ Plan fertig – du kannst ihn trotzdem noch ändern.</div>`:'')+
-    `<div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span>`+
+    `</div><div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span>`+
     `<button type="button" class="next" id="pNext">${p.fertig?'Plan speichern ✓':'Plan fertig ✓'}</button></div>`;
   $('plan').innerHTML=h;
 }
@@ -385,7 +567,7 @@ $('plan').addEventListener('click',e=>{if(e.target.closest('.toLP')){e.preventDe
   if(e.target.closest('#pBack')){plan.page=0;renderPlan();planSave();return;}
   if(e.target.closest('#pNext')){if(!planCheck())return;
     const first=!plan.fertig;plan.fertig=true;plan.fertigAm=plan.fertigAm||new Date().toISOString();renderPlan();planSave();
-    if(first&&STEPS[step].plan)solved();}});
+    if(first&&STEPS[step].plan)go(step+1);}});
 function showPlan(on){$('plan').classList.toggle('on',on);const lb=document.querySelector('.lpbtn');if(lb)lb.style.display=on?'none':'';if(on)renderPlan();}
 
 
@@ -455,10 +637,82 @@ $('lp').addEventListener('click',ev=>{const d=LPD();let b;
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;lpStore();lpRender();return;}
   if(b=ev.target.closest('#lp_check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();lpStore();lpRender();return;}
   if(ev.target.closest('#lp_goBtn')){if(d.ziel.text.trim().length<5){$('lp_eZiel').classList.add('on');$('lp_ziel').focus();return;}
-    d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();lpStore();if(STEPS[step].lp)solved();}});
+    d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();lpStore();if(STEPS[step].lp)go(step+1);}});
 
 
 function showLP(on){$('lp').classList.toggle('on',on);if(on)lpRender();}
+
+
+/* ---------- SRL Phase 3: Auswerten (Überprüfen & Reagieren, begleitet von Emotion und Motivation) ---------- */
+const AW_ERLEBT=['Evo machte nicht, was ich wollte','Ich kam nicht weiter','Ich wurde gestört','Ich bin stolz.','Es hat Spaß gemacht.','Ich war konzentriert.'];
+const AW_NEG=[0,1,2],AW_POS=[3,4,5];
+const AW_ERG=[['ja','ja'],['teils','teils'],['nein','nein']];
+const AW_STARS=['gar nicht zufrieden','wenig zufrieden','geht so','zufrieden','sehr zufrieden'];
+let aw_tipOpen=false;
+function AWD(){const d=LPD();d.auswertung=d.auswertung||{gefuehl:0,erlebt:[],hilfe:'',ergebnis:{},minuten:0,ursachen:[],ursacheText:'',vorsatz:'',sterne:0,schwierigkeit:0,gelungen:'',fertig:false,fertigAm:null,am:null};
+  const a=d.auswertung;a.ergebnis=a.ergebnis||{};a.erlebt=a.erlebt||[];a.ursachen=a.ursachen||[];return a;}
+function awStore(){AWD().am=new Date().toISOString();lsTouch();$('aw_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function awFace(i,on,small){const [l,p]=LP_FACES[i];const w=small?22:44;
+  return `<svg viewBox="0 0 44 44" width="${w}" height="${w}"><circle cx="22" cy="22" r="19" fill="#fff" stroke="#943634" stroke-width="2.5"/><circle cx="16" cy="18" r="2.4" fill="#3a1414"/><circle cx="28" cy="18" r="2.4" fill="#3a1414"/><path d="${p}" fill="none" stroke="#3a1414" stroke-width="2.6" stroke-linecap="round"/></svg>`;}
+function awRender(){
+  const a=AWD(),d=LPD(),z=d.ziel||{},v=d.einschaetzung||{};
+  /* links: Emotionen */
+  $('aw_faces').innerHTML=LP_FACES.map(([l],i)=>`<button type="button" data-v="${i+1}" class="${a.gefuehl===i+1?'on':''}" role="radio" aria-checked="${a.gefuehl===i+1}" aria-label="${l}" title="${l}">${awFace(i)}</button>`).join('')+
+    `<div class="lbl">${a.gefuehl?LP_FACES[a.gefuehl-1][0]:''}${v.gefuehl?`<span class="vorher">vorher: ${awFace(v.gefuehl-1,0,1)} ${LP_FACES[v.gefuehl-1][0]}</span>`:''}</div>`;
+  const neg=a.erlebt.some(i=>AW_NEG.includes(i));if(!neg)aw_tipOpen=false;
+  $('aw_erlebt').innerHTML=[['neg',AW_NEG],['pos',AW_POS]].map(([k,ix])=>`<div class="egrp ${k}">`+ix.map(i=>{const on=a.erlebt.includes(i);
+      const b=`<button type="button" data-i="${i}" class="${k}${on?' on':''}">${AW_ERLEBT[i]}</button>`;
+      return k==='neg'&&on&&!aw_tipOpen?`<span class="tpair">${b}<button type="button" class="tbtn" aria-label="Tipp öffnen" title="Tipp öffnen">T</button></span>`:b;}).join('')+'</div>').join('');
+  const fly=$('aw_fly');fly.hidden=!(neg&&aw_tipOpen);
+  fly.innerHTML=neg&&aw_tipOpen?`<div class="flyback"></div><div class="fly" role="dialog" aria-label="Tipp"><button type="button" class="flyx" aria-label="Tipp schließen">×</button><span class="tico">T</span><b>Das ist beim Lernen ganz normal.</b> Wichtig ist, wie du damit umgehst. Was hat dir geholfen – oder was könnte dir beim nächsten Mal helfen?<textarea id="aw_hilfe" rows="2" maxlength="200" placeholder="Geholfen hat mir …">${esc(a.hilfe)}</textarea><button type="button" class="flyok">Verstanden ✓</button></div>`:'';
+  /* Mitte: Überprüfen */
+  const rows=[['ziel','Mein Ziel:',z.text||'']].concat((z.teilziele||[]).map((t,i)=>[String(i),`${i+1}.`,t||'']).filter(r=>r[2].trim()));
+  $('aw_rows').innerHTML=(z.text&&z.text.trim()?'':`<div class="err on">Du hast in »Mein Lernprozess« noch kein Ziel gesetzt.</div>`)+
+    rows.filter(r=>r[2].trim()).map(([k,l,t])=>`<div class="row${k==='ziel'?' main':''}"><span class="rt"><b>${l}</b> ${esc(t)}</span><span class="seg" data-k="${k}">${AW_ERG.map(([val,lab])=>`<button type="button" data-v="${val}" class="${val}${a.ergebnis[k]===val?' on':''}">${lab}</button>`).join('')}</span></div>`).join('');
+  const nCk=checks.filter(Boolean).length,mins=a.minuten||plan.minuten||15;
+  $('aw_fakten').innerHTML=`<span>Test: <b>${nCk}/${CHECKS.length}</b> ✓</span><span>Zeit: geplant <b>${plan.minuten||15}</b> · gebraucht <button type="button" class="mm" data-m="-5" aria-label="5 Minuten weniger">−</button><b>${mins}</b><button type="button" class="mm" data-m="5" aria-label="5 Minuten mehr">+</button> min</span>`;
+  const plan_r=plan.risiken||[];
+  $('aw_urs').innerHTML=RISKS.map((t,i)=>`<button type="button" data-i="${i}" class="${a.ursachen.includes(i)?'on':''}${plan_r.includes(i)?' vh':''}" title="${plan_r.includes(i)?'Das hattest du im Plan vorhergesehen.':''}">${t}</button>`).join('')+
+    `<button type="button" data-i="99" class="ok${a.ursachen.includes(99)?' on':''}">Alles hat geklappt.</button>`;
+  $('aw_ursText').value=a.ursacheText||'';$('aw_vorsatz').value=a.vorsatz||'';
+  /* rechts: Motivation */
+  $('aw_sterne').innerHTML=AW_STARS.map((l,i)=>`<button type="button" data-v="${i+1}" class="${a.sterne>i?'on':''}" aria-label="${l}" title="${l}">★</button>`).join('')+`<div class="lbl">${a.sterne?AW_STARS[a.sterne-1]:''}</div>`;
+  $('aw_schwer').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-v="${n}" class="${a.schwierigkeit===n?'on':''}" title="${LP_SCHWER[n-1]}">${n}</button>`).join('')+
+    `<div class="lbl">${v.schwierigkeit?`vorher: ${v.schwierigkeit} (${LP_SCHWER[v.schwierigkeit-1]})`:''}${a.schwierigkeit&&v.schwierigkeit?' → '+(a.schwierigkeit<v.schwierigkeit?'leichter als gedacht':a.schwierigkeit>v.schwierigkeit?'schwerer als gedacht':'wie gedacht'):''}</div>`;
+  $('aw_gelungen').value=a.gelungen||'';
+  $('aw_go').textContent=a.fertig?'Auswertung speichern ✓':'Auswertung fertig ✓';
+}
+function awCheck(){const a=AWD(),z=LPD().ziel||{};const miss=[];
+  if(z.text&&z.text.trim()&&!a.ergebnis.ziel)miss.push('ob du dein Ziel erreicht hast');
+  if(!a.sterne)miss.push('wie zufrieden du bist');
+  if((a.vorsatz||'').trim().length<3)miss.push('was du nächstes Mal anders machst');
+  const e=$('aw_err');e.textContent=miss.length?'Trag noch ein, '+miss.join(', ')+'.':'';e.classList.toggle('on',!!miss.length);return !miss.length;}
+$('aw').addEventListener('click',ev=>{const a=AWD();let b;
+  if(ev.target.closest('#aw_fly .flyx,#aw_fly .flyok,#aw_fly .flyback')){aw_tipOpen=false;awRender();return;}
+  if(ev.target.closest('#aw_erlebt .tbtn')){aw_tipOpen=true;awRender();return;}
+  if(b=ev.target.closest('#aw_faces button')){a.gefuehl=+b.dataset.v;awRender();awStore();return;}
+  if(b=ev.target.closest('#aw_erlebt button')){const i=+b.dataset.i,j=a.erlebt.indexOf(i);if(j<0){a.erlebt.push(i);if(AW_NEG.includes(i))aw_tipOpen=true;}else a.erlebt.splice(j,1);awRender();awStore();return;}
+  if(b=ev.target.closest('#aw_rows .seg button')){const k=b.parentNode.dataset.k;a.ergebnis[k]=a.ergebnis[k]===b.dataset.v?'':b.dataset.v;awRender();awStore();$('aw_err').classList.remove('on');return;}
+  if(b=ev.target.closest('#aw_fakten .mm')){a.minuten=Math.max(5,Math.min(90,(a.minuten||plan.minuten||15)+(+b.dataset.m)));awRender();awStore();return;}
+  if(b=ev.target.closest('#aw_urs button')){const i=+b.dataset.i,j=a.ursachen.indexOf(i);if(j<0){if(i===99)a.ursachen=[99];else{a.ursachen=a.ursachen.filter(x=>x!==99);a.ursachen.push(i);}}else a.ursachen.splice(j,1);awRender();awStore();return;}
+  if(b=ev.target.closest('#aw_sterne button')){a.sterne=+b.dataset.v;awRender();awStore();$('aw_err').classList.remove('on');return;}
+  if(b=ev.target.closest('#aw_schwer button')){a.schwierigkeit=+b.dataset.v;awRender();awStore();return;}
+  if(ev.target.closest('#aw_go')){if(!awCheck())return;const first=!a.fertig;a.fertig=true;a.fertigAm=a.fertigAm||new Date().toISOString();awRender();awStore();
+    if(first){lsDone();$('aw_saved').textContent='Super! Auswertung gespeichert – dein Vorsatz begleitet dich zur nächsten Map.';}KP.done();}});
+$('aw').addEventListener('input',ev=>{const a=AWD(),t=ev.target;
+  if(t.id==='aw_hilfe')a.hilfe=t.value;else if(t.id==='aw_ursText')a.ursacheText=t.value;
+  else if(t.id==='aw_vorsatz'){a.vorsatz=t.value;$('aw_err').classList.remove('on');}else if(t.id==='aw_gelungen')a.gelungen=t.value;else return;awStore();});
+function showAW(on){$('aw').classList.toggle('on',on);if(on)awRender();}
+/* Hinweis und Knopf zur Auswertung unter den Selbsttests */
+(function(){const rc=renderChecks;renderChecks=function(){rc();const fb=$('fb'),all=checks.every(Boolean);if(fb)fb.remove();
+  $('extra').insertAdjacentHTML('beforeend',`<div class="awhint${all?' ok':''}"><img src="../assets/srl/ueberpruefen.png" alt=""><span>${all?'Super, alles klappt! Jetzt wertest du aus: Hast du <b>deine Ziele</b> erreicht?':'Danach wertest du aus: Hast du <b>deine Ziele</b> erreicht?'}</span></div><button type="button" class="awgo">Zur Auswertung ›</button>`);};})();
+$('extra').addEventListener('click',e=>{if(e.target.closest('.awgo'))go(STEPS.findIndex(x=>x.aw));});
+/* Vorsatz aus der letzten Auswertung in »Mein Lernprozess« zeigen (der Kreislauf schließt sich) */
+function awVorsatzAlt(){const c=(LS.srl&&LS.srl.cards)||{};let best=null;
+  Object.keys(c).map(Number).filter(n=>n<THIS&&c[n].auswertung&&(c[n].auswertung.vorsatz||'').trim()).forEach(n=>{if(best===null||n>best)best=n;});
+  return best===null?null:{n:best,t:c[best].auswertung.vorsatz.trim()};}
+(function(){const r=lpRender;lpRender=function(){r();const v=awVorsatzAlt(),el=$('lp_vors');if(!el)return;
+  el.innerHTML=v?`<img src="../assets/srl/reagieren.png" alt=""><span><b>Mein Vorsatz aus Karte ${v.n}:</b> ${esc(v.t)}</span>`:'';el.hidden=!v;};})();
 
 /* ---------- Schritte ---------- */
 const STEPS=[
@@ -482,7 +736,10 @@ const STEPS=[
   run:async t=>{clearHl();$('ozoBtn').classList.add('pulse');await sleep(3500,t);}},
  {h:'Überspielen und testen',task:true,
   x:'Übertrage dein Programm wie in Karte 3 und teste es auf der Map. Hake ab, was schon klappt:',
-  run:async t=>{clearHl();renderChecks();}}
+  run:async t=>{clearHl();renderChecks();}},
+ {h:'Auswerten',task:true,aw:true,
+  x:'Prüfe, ob du deine Ziele erreicht hast, und überlege, was du beim nächsten Mal anders machst.',
+  run:async t=>{clearHl();showAW(true);}}
 ];
 
 /* ---------- Alle Lernkarten (hier neue Karten ergänzen) ---------- */
@@ -509,7 +766,7 @@ const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);
-  if(STEPS[step].plan)renderPlan();else if(STEPS[step].lp)lpRender();else if(STEPS[step].task)renderChecks();}
+  if(STEPS[step].aw)awRender();else if(STEPS[step].plan)renderPlan();else if(STEPS[step].lp)lpRender();else if(STEPS[step].task)renderChecks();}
 function lsTouch(){if(!lsReady)return;LS.current={card:THIS,step};const c=cardState(THIS);c.step=step;c.data=collectCard();
   try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}renderCards();}
 function lsDone(){cardState(THIS).done=true;lsTouch();}
