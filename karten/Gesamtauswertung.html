@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernkarte: Gesamtauswertung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Nunito:wght@500;700;800;900&family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* SRL-Seite »Gesamtauswertung«: Überblick über alle Ziele und ihre Erreichung (links), Gesamteinschätzung am Ende des Lehrgangs (rechts). */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+/* Kopf */
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:#7fc4ea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}.burger.open i{background:var(--deep)}
+.burger:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:#eef3f8}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a.cur .n{background:var(--acc);color:var(--deep)}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .st.work{background:#f58220}
+#cards a .tt{flex:1}
+#cards a em{font-style:normal;font-size:12px;font-weight:800;color:#b35c00;background:#ffe7cf;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#cards .lsbar{display:flex;gap:6px;margin:8px 4px 4px;border-top:1px solid #e3e9f0;padding-top:10px}
+#cards .lsbar button{flex:1;min-height:40px;border:0;border-radius:9px;background:#7fc4ea;color:var(--deep);font:800 14px Nunito,sans-serif;cursor:pointer}
+#cards .lsinfo{padding:4px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+#cards .lsreset{margin:4px 8px 2px;border:0;background:none;color:#a33;font:800 12.5px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+#cards .soon{padding:8px 10px 6px;font-size:13.5px;color:#7a8899;font-weight:700}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+.dots{display:flex;gap:5px}
+.dots button{width:13px;height:13px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;padding:0;cursor:pointer}
+.dots button.on{background:var(--acc);border-color:var(--acc)}
+.dots button.done{background:rgba(255,255,255,.55)}
+
+.top .savestate{margin-left:auto;font:800 13px Nunito,sans-serif;color:#bfe9c9}
+#ed{position:absolute;left:14px;top:70px;width:996px;height:684px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 0 0 2px #1b1e25;font-family:Calibri,Carlito,Nunito,sans-serif;color:#111}
+/* ---------- Gesamtauswertung ---------- */
+.pan{position:absolute;top:10px;bottom:10px;border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.pan h2{margin:0;padding:8px 14px;color:#fff;font:700 21px Calibri,Carlito,Nunito,sans-serif;display:flex;align-items:center;gap:10px}
+.pan h2 img{width:40px;height:40px;margin:-4px 0}
+.ueb{left:10px;width:590px;background:#eef3f8;border:2px solid #12355b}
+.ueb h2{background:#12355b}
+.ein{right:10px;width:376px;background:#fff;border:2.5px dashed #12355b}
+.ein h2{background:#f58220;color:#fff}
+.sum{display:flex;gap:6px;padding:8px 12px 4px;flex-wrap:wrap}
+.sum span{background:#fff;border-radius:9px;padding:4px 9px;font:800 13.5px Nunito,sans-serif;color:#12355b;box-shadow:0 0 0 1.5px #c9d5e2}
+.sum b{font-weight:900}
+.sum .j{color:#1d6b38}.sum .t{color:#8a6a00}.sum .n{color:#a0281d}
+.chart{margin:4px 12px 2px;background:#fff;border-radius:10px;padding:6px 10px 4px;box-shadow:0 0 0 1.5px #c9d5e2}
+.chart .ct{font:800 13px Nunito,sans-serif;color:#12355b;display:flex;justify-content:space-between}
+.chart .ct em{font-style:normal;color:#215968}
+.bars{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;align-items:end;height:62px;margin-top:4px}
+.bars div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:2px}
+.bars i{display:block;width:70%;border-radius:4px 4px 0 0;background:#e3b81f;min-height:3px}
+.bars i.leer{background:#dfe5ec}
+.bars span{font:800 11px Nunito,sans-serif;color:#5b6f86}
+.list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:6px 12px 10px;display:flex;flex-direction:column;gap:6px}
+.list::-webkit-scrollbar{width:8px}.list::-webkit-scrollbar-thumb{background:#b9c7d6;border-radius:4px}
+.it{background:#fff;border-radius:10px;padding:7px 10px;display:grid;grid-template-columns:34px 1fr auto;gap:2px 10px;align-items:start;box-shadow:0 0 0 1.5px #d6dde6}
+.it.offen{opacity:.62}
+.it .nr{grid-row:span 3;width:30px;height:30px;border-radius:50%;background:#12355b;color:#fff;display:grid;place-items:center;font:900 14px Nunito,sans-serif;text-decoration:none}
+.it .tt{font:800 14px Nunito,sans-serif;color:#12355b}
+.it .tt a{color:inherit;text-decoration:none}
+.it .zl{font:700 14px/1.25 Calibri,Carlito,Nunito,sans-serif;color:#222;grid-column:2}
+.it .meta{grid-column:2/4;display:flex;gap:10px;flex-wrap:wrap;font:700 12.5px Nunito,sans-serif;color:#5b6f86}
+.it .meta .st{color:#b38f0c;letter-spacing:1px}
+.it .vs{grid-column:2/4;font:700 12.5px/1.25 Nunito,sans-serif;color:#1d4d3a;background:#e8f3ee;border-radius:6px;padding:2px 7px}
+.badge{grid-row:1;grid-column:3;border-radius:8px;padding:2px 9px;font:900 12.5px Nunito,sans-serif;white-space:nowrap}
+.badge.ja{background:#2f9e55;color:#fff}.badge.teils{background:#e3b81f;color:#3b2c00}.badge.nein{background:#c0392b;color:#fff}.badge.offen{background:#dfe5ec;color:#5b6f86}
+.ein .sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
+.ein .sc>*{flex:none}
+.ein textarea[hidden]{display:none}
+.ein .sc::-webkit-scrollbar{width:8px}.ein .sc::-webkit-scrollbar-thumb{background:#c9d5e2;border-radius:4px}
+.ein .q{font:700 16px/1.25 Calibri,Carlito,Nunito,sans-serif;color:#111;margin-top:4px}
+.ein .q small{display:block;font:700 12.5px Nunito,sans-serif;color:#5b6f86}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button,.chips button{border:1.8px solid #9aa7b6;background:#fff;border-radius:14px;padding:4px 10px;font:800 13.5px Nunito,sans-serif;cursor:pointer;color:#12355b}
+.seg button.on{background:#12355b;border-color:#12355b;color:#fff}
+.chips{display:flex;gap:4px;flex-wrap:wrap}
+.chips button{font-size:12.5px;padding:3px 9px}
+.chips button.on{background:#2f9e55;border-color:#1d6b38;color:#fff}
+.chips button.on::before{content:"✓ "}
+.ein textarea{width:100%;border:1.5px solid #9aa7b6;border-radius:8px;padding:6px 8px;font:700 14px Nunito,sans-serif;resize:none;-webkit-user-select:text;user-select:text}
+.stage{display:flex;align-items:center;gap:8px;margin-top:6px;font:700 19px Calibri,Carlito,Nunito,sans-serif;color:#12355b}
+.stage img{width:38px;height:38px}
+.ein .ft{flex:none;padding:6px 12px 10px;border-top:1px solid #e3e8ee}
+.err{display:none;color:#a0281d;font:800 12.5px Nunito,sans-serif;margin-bottom:4px}.err.on{display:block}
+.go{width:100%;height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+.done{background:#e2f4e8;color:#1d6b38;border-radius:8px;padding:4px 8px;font:800 12.5px Nunito,sans-serif;margin-bottom:4px}
+.leerhin{padding:16px;font:700 15px Nunito,sans-serif;color:#5b6f86;text-align:center}
+#cards .lsinfo{padding:6px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">SRL</span>
+    <h1>Gesamtauswertung</h1>
+    <span class="savestate" id="saveState">Wird automatisch gespeichert</span>
+  </div>
+  <nav id="cards" aria-label="Lernkarten"></nav>
+  <div id="ed">
+    <section class="pan ueb" aria-label="Meine Ziele im Überblick">
+      <h2><img src="../assets/srl/ziel.png" alt="">Meine Ziele im Überblick</h2>
+      <div class="sum" id="sum"></div>
+      <div class="chart"><div class="ct"><span>Wie zufrieden war ich? (Sterne je Map)</span><em id="trend"></em></div><div class="bars" id="bars"></div></div>
+      <div class="list" id="list"></div>
+    </section>
+    <section class="pan ein" aria-label="Meine Gesamteinschätzung">
+      <h2><img src="../assets/srl/ueberpruefen.png" alt="">Meine Gesamteinschätzung</h2>
+      <div class="sc">
+        <div class="q">Hat alles so geklappt?</div>
+        <div class="seg" id="geklappt"></div>
+        <textarea id="geklapptText" rows="2" maxlength="300" placeholder="Nicht geklappt hat …" hidden></textarea>
+        <div class="q">Habe ich mich verbessert?</div>
+        <div class="seg" id="verbessert"></div>
+        <div class="q">Wie habe ich mich verbessert?<small>Tippe an, was stimmt.</small></div>
+        <div class="chips" id="wie"></div>
+        <textarea id="wieText" rows="2" maxlength="300" placeholder="Ich merke das daran, dass …"></textarea>
+        <div class="stage"><img src="../assets/srl/reagieren.png" alt="">Für die Zukunft</div>
+        <div class="q">Was nehme ich mir für die Zukunft vor?<small>Schau dir deine Vorsätze links noch einmal an.</small></div>
+        <textarea id="vorsatz" rows="3" maxlength="300" placeholder="In Zukunft will ich …"></textarea>
+      </div>
+      <div class="ft"><div class="done" id="doneMsg" hidden></div><div class="err" id="err"></div><button type="button" class="go" id="goBtn">Gesamtauswertung abschließen ✓</button></div>
+    </section>
+  </div>
+</div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const CARDS=[
+ {n:1,title:'Stufen umschalten',url:'Karte-1_Stufen-umschalten.html'},
+ {n:2,title:'Programm zusammenklicken',url:'Karte-2_Programm-zusammenklicken.html'},
+ {n:3,title:'Programm auf Evo überspielen',url:'Karte-3_Programm-ueberspielen.html'},
+ {n:4,title:'Erste Map: Mein Block',url:'Karte-4_Erste-Map.html'},
+ {n:5,title:'Karnevalsfahrt um den Block',url:'Karte-5_Karnevalsfahrt.html'},
+ {n:6,title:'Mein Block mit Straße',url:'Karte-6_Mein-Block-Strasse.html'},
+ {n:7,title:'Zum Training',url:'Karte-7_Zum-Training.html'},
+ {n:8,title:'Aufs Dach',url:'Karte-8_Aufs-Dach.html'},
+ {n:9,title:'Bleib im Gehege',url:'Karte-9_Bleib-im-Gehege.html'},
+ {n:10,title:'Pylonen-Parcours',url:'Karte-10_Pylonen-Parcours.html'},
+ {n:11,title:'Fehlersuche',url:'Karte-11_Fehlersuche.html'},
+ {n:12,title:'Rennstrecke',url:'Karte-12_Rennstrecke.html'}
+];
+const LS_KEY='ozobot-lernstand';
+let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
+try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
+const mapCards=()=>CARDS.filter(c=>c.n>=4);
+const esc=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+const GEKLAPPT=[['ja','Ja, fast alles'],['teils','Teilweise'],['nein','Eher nicht']];
+const VERBESSERT=[['deutlich','Ja, deutlich'],['etwas','Ja, etwas'],['kaum','Kaum'],['nein','Nein']];
+const WIE=['Ich setze mir genauere Ziele.','Ich zerlege Aufgaben in Teilziele.','Ich plane besser.','Ich schätze die Zeit besser ein.','Ich teste genauer.','Ich finde Fehler schneller.','Ich programmiere sicherer.','Ich gebe nicht so schnell auf.','Ich lasse mich weniger ablenken.'];
+const ERG={ja:'erreicht',teils:'teilweise',nein:'nicht erreicht'};
+
+function G(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
+  return LS.srl.gesamt||(LS.srl.gesamt={geklappt:'',geklapptText:'',verbessert:'',wie:[],wieText:'',vorsatz:'',fertig:false,fertigAm:null,am:null});}
+function store(){G().am=new Date().toISOString();try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
+  $('saveState').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function info(c){const d=(LS.srl&&LS.srl.cards&&LS.srl.cards[c.n])||{},z=d.ziel||{},a=d.auswertung||{},e=a.ergebnis||{};
+  const tz=(z.teilziele||[]).map((t,i)=>[t,i]).filter(([t])=>t&&t.trim());
+  return {z:(z.text||'').trim(),tz,tzJa:tz.filter(([,i])=>e[i]==='ja').length,erg:e.ziel||'',sterne:a.sterne||0,
+    sv:(d.einschaetzung||{}).schwierigkeit||0,sn:a.schwierigkeit||0,vors:(a.vorsatz||'').trim(),fertig:!!a.fertig,done:!!(LS.cards[c.n]&&LS.cards[c.n].done)};}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const f1=x=>x.toFixed(1).replace('.',',');
+
+function render(){
+  const all=mapCards().map(c=>[c,info(c)]),aus=all.filter(([,i])=>i.fertig);
+  const cnt=k=>aus.filter(([,i])=>i.erg===k).length;
+  $('sum').innerHTML=`<span>Ausgewertet: <b>${aus.length} von ${all.length}</b> Maps</span><span class="j">Ziel erreicht: <b>${cnt('ja')}</b></span><span class="t">teilweise: <b>${cnt('teils')}</b></span><span class="n">nicht: <b>${cnt('nein')}</b></span>`;
+  $('bars').innerHTML=all.map(([c,i])=>`<div title="Karte ${c.n}: ${i.sterne?i.sterne+' von 5 Sternen':'noch nicht ausgewertet'}"><i class="${i.sterne?'':'leer'}" style="height:${i.sterne?i.sterne*10:3}px"></i><span>${c.n}</span></div>`).join('');
+  const st=aus.map(([,i])=>i.sterne).filter(Boolean);
+  if(st.length>=2){const h=Math.ceil(st.length/2),a1=avg(st.slice(0,h)),a2=avg(st.slice(st.length-h));
+    $('trend').textContent=`am Anfang Ø ${f1(a1)} → zuletzt Ø ${f1(a2)} ${a2>a1+0.2?'↗':a2<a1-0.2?'↘':'→'}`;}else $('trend').textContent='';
+  $('list').innerHTML=all.map(([c,i])=>{const b=i.fertig?(i.erg||'offen'):'offen';
+    const meta=[];
+    if(i.tz.length)meta.push(`Teilziele erreicht: ${i.tzJa} von ${i.tz.length}`);
+    if(i.sterne)meta.push(`<span class="st">${'★'.repeat(i.sterne)}${'☆'.repeat(5-i.sterne)}</span>`);
+    if(i.sv&&i.sn)meta.push(`Schwierigkeit: vorher ${i.sv} → danach ${i.sn}`);
+    return `<div class="it${i.fertig?'':' offen'}"><a class="nr" href="${c.url}" target="_top" title="Karte ${c.n} öffnen">${c.n}</a>
+      <div class="tt"><a href="${c.url}" target="_top">${c.title}</a></div><span class="badge ${b}">${i.fertig?(ERG[i.erg]||'ausgewertet'):i.z?'noch nicht ausgewertet':'noch offen'}</span>
+      <div class="zl">${i.z?esc(i.z):'<i>Noch kein Ziel gesetzt.</i>'}</div>
+      ${meta.length?`<div class="meta">${meta.join('<span>·</span>')}</div>`:''}
+      ${i.vors?`<div class="vs">Mein Vorsatz: ${esc(i.vors)}</div>`:''}</div>`;}).join('');
+  const g=G();
+  $('geklappt').innerHTML=GEKLAPPT.map(([k,l])=>`<button type="button" data-k="${k}" class="${g.geklappt===k?'on':''}">${l}</button>`).join('');
+  $('geklapptText').hidden=!(g.geklappt==='teils'||g.geklappt==='nein');
+  $('verbessert').innerHTML=VERBESSERT.map(([k,l])=>`<button type="button" data-k="${k}" class="${g.verbessert===k?'on':''}">${l}</button>`).join('');
+  $('wie').innerHTML=WIE.map((t,i)=>`<button type="button" data-i="${i}" class="${g.wie.includes(i)?'on':''}">${t}</button>`).join('');
+  $('geklapptText').value=g.geklapptText;$('wieText').value=g.wieText;$('vorsatz').value=g.vorsatz;
+  $('doneMsg').hidden=!g.fertig;$('doneMsg').textContent=g.fertig?'✓ Abgeschlossen am '+new Date(g.fertigAm).toLocaleDateString('de-DE')+' – du kannst noch ändern.':'';
+  $('goBtn').textContent=g.fertig?'Gesamtauswertung speichern ✓':'Gesamtauswertung abschließen ✓';
+}
+function check(){const g=G(),miss=[];
+  if(!g.geklappt)miss.push('ob alles geklappt hat');if(!g.verbessert)miss.push('ob du dich verbessert hast');
+  if(g.verbessert&&g.verbessert!=='nein'&&!g.wie.length&&g.wieText.trim().length<3)miss.push('wie du dich verbessert hast');
+  if(g.vorsatz.trim().length<5)miss.push('was du dir für die Zukunft vornimmst');
+  $('err').textContent=miss.length?'Trag noch ein, '+miss.join(', ')+'.':'';$('err').classList.toggle('on',!!miss.length);return !miss.length;}
+$('ed').addEventListener('click',ev=>{const g=G();let b;
+  if(b=ev.target.closest('#geklappt button')){g.geklappt=g.geklappt===b.dataset.k?'':b.dataset.k;store();render();return;}
+  if(b=ev.target.closest('#verbessert button')){g.verbessert=g.verbessert===b.dataset.k?'':b.dataset.k;store();render();return;}
+  if(b=ev.target.closest('#wie button')){const i=+b.dataset.i,j=g.wie.indexOf(i);if(j<0)g.wie.push(i);else g.wie.splice(j,1);g.wie.sort((x,y)=>x-y);store();render();return;}
+  if(ev.target.closest('#goBtn')){if(!check())return;g.fertig=true;g.fertigAm=g.fertigAm||new Date().toISOString();store();render();}});
+$('ed').addEventListener('input',ev=>{const g=G(),t=ev.target;if(!['geklapptText','wieText','vorsatz'].includes(t.id))return;g[t.id]=t.value;$('err').classList.remove('on');store();});
+
+/* ---------- Kartenmenü ---------- */
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function renderCards(msg){
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
+    '<a href="Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
+    '<a href="#" class="cur"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
+    `<div class="lsinfo">${msg||'Deine Eingaben werden mit »Lernstand speichern« in jeder Karte gesichert.'}</div>`;}
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
+$('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
+$('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();render();
+}
+</script>
+</body>
+</html>

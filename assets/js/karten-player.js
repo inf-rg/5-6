@@ -144,7 +144,7 @@ function ui() {
     const nextUrl = cfg.nextCard && cfg.nextCard();
     const show = started && ((phase === 'halt') || (phase === 'ende' && nextUrl));
     w.classList.toggle('on', !!show);
-    w.innerHTML = phase === 'ende' ? `Weiter zur nächsten Karte ${ICON.play}` : `Weiter ${ICON.play}`;
+    w.innerHTML = phase === 'ende' ? `${cfg.nextLabel||'Weiter zur nächsten Karte'} ${ICON.play}` : `Weiter ${ICON.play}`;
   }
 }
 function go(i, play = true) {

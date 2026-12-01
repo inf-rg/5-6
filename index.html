@@ -217,7 +217,7 @@ function render(msg){
    +'<a href="karten/Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'
    +CARDS.map(c=>{const {s,done,work}=cardInfo(c);const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
      return `<a href="${c.url}" target="_top">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
-   +'<div class="soon">Weitere Karten folgen.</div>'
+   +'<a href="karten/Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'
    +'<div class="lsbar"><button type="button" id="lsSave">Lernstand speichern</button><button type="button" id="lsLoad">Lernstand laden</button></div>'
    +`<div class="lsinfo">${msg||(LS.saved?'Zuletzt gespeichert: '+fmtTime(LS.saved):'Noch nicht als Datei gespeichert.')}</div>`
    +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>';

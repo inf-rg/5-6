@@ -190,3 +190,7 @@ Antworten: `srl.cards[n].emotionen` / `srl.cards[n].motivation` im Lernstand. Sy
 Aufbau wie das Poster: In der Mitte **Mein Lernprozess** mit »Ziel setzen« (Ziel, drei Teilziele, Selbstcheck an den Poster-Kriterien individuell · in Teilziele einteilbar · realistisch · nicht zu leicht; die weiteren Stationen Lernstrategie, Überprüfen, Reagieren sind als Ausblick zu sehen). Links begleitend **Meine Emotionen steuern** (Gefühl in fünf Stufen, Ablenkungen und positive Aussagen; je nach Antwort Aufmerksamkeitssteuerung oder Situationsauswahl), rechts **Meine Motivation steuern** (Lust und Schwierigkeit 1–5; bei wenig Lust Poster-Frage »Aufgabe uninteressant?«, bei großer Schwierigkeit »Aufgabe zu schwer?« mit Verweis auf die Teilziele).
 Erreichbar über das Kartenmenü und über den Knopf oben auf jeder Map-Karte. Daten: `srl.cards[n].ziel`, `.einschaetzung`, `.emotionen`, `.motivation` – dieselben Felder wie die Poster-Seiten in den Karten.
 
+
+
+### Gesamtauswertung (Stand 01.12.2026)
+`karten/Gesamtauswertung.html`, erreichbar über das Menü und nach Karte 12 (»Zur Gesamtauswertung«). Links: Überblick über alle Map-Ziele (erreicht/teilweise/nicht, Teilziele, Sterne, Schwierigkeit vorher → danach, Vorsätze) mit Sterne-Verlauf. Rechts: Gesamteinschätzung – Hat alles geklappt? Habe ich mich verbessert? Wie? Was nehme ich mir für die Zukunft vor? Gespeichert unter `srl.gesamt`.

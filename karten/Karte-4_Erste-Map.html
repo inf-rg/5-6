@@ -774,7 +774,7 @@ function renderCards(msg){
   $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a><a href="#" data-lp="1"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
     const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
     return `<a href="${c.n===THIS||!c.url?'#':c.url}" target="_top" class="${c.n===THIS?'cur':''}">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
-   +'<div class="soon">Weitere Karten folgen.</div>'
+   +'<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'
    +'<div class="lsbar"><button type="button" id="lsSave">Lernstand speichern</button><button type="button" id="lsLoad">Lernstand laden</button></div>'
    +`<div class="lsinfo">${msg||(LS.saved?'Zuletzt gespeichert: '+fmtTime(LS.saved):'Noch nicht als Datei gespeichert.')}</div>`
    +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>';
