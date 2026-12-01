@@ -84,13 +84,13 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause, L
 |---|---|
 | M0 Grundlage | 5 von 5 |
 | M1 SRL-Vorbereitung in den Map-Karten | 6 von 6 |
-| M2 SRL-Nachbereitung in den Map-Karten | 5 von 6 |
-| M3 Gesamtauswertung | 3 von 4 |
-| M4 Lernstand und Datenschutz | 3 von 6 |
-| M5 Lehrkraft-Ansicht | 0 von 3 |
+| M2 SRL-Nachbereitung in den Map-Karten | 6 von 6 |
+| M3 Gesamtauswertung | 4 von 4 |
+| M4 Lernstand und Datenschutz | 6 von 7 |
+| M5 Lehrkraft-Ansicht | 3 von 3 |
 | M6 Rechte und Bereitstellung | 3 von 6 |
-| M7 Qualität und Inhalte | 3 von 7 |
-| **Gesamt** | **28 von 43 (65 %)** |
+| M7 Qualität und Inhalte | 5 von 7 |
+| **Gesamt** | **38 von 44 (86 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -113,26 +113,27 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause, L
 - [x] Emotion und Motivation nachher im Vergleich zu vorher
 - [x] Karte gilt erst nach der Auswertung als erledigt
 - [x] Scrollbereiche bei vielen Teilzielen, Knöpfe reagieren sofort
-- [ ] Druckansicht / PDF von Plan und Auswertung (Schulplaner, Abgabe)
+- [x] Druckansicht / PDF von Plan und Auswertung (Schulplaner, Abgabe) – `karten/Druck.html?karte=n`
 
 ### M3 – Gesamtauswertung
 - [x] Überblick über alle Ziele und ihre Erreichung, Sterne-Verlauf, Vorsätze
 - [x] Gesamteinschätzung (geklappt? verbessert? wie? Vorsatz für die Zukunft)
 - [x] Menüeintrag und Weiterleitung am Ende von Karte 12
-- [ ] Druckansicht / PDF
+- [x] Druckansicht / PDF – `karten/Druck.html?gesamt`, mit `&alle` samt allen Karten
 
 ### M4 – Lernstand und Datenschutz
 - [x] Automatisches Speichern im Browser
 - [x] Export und Import als JSON-Datei (»Lernstand speichern / laden«)
 - [x] »Neu beginnen«
-- [ ] Präfix für den Speicherschlüssel (gemeinsamer Ursprung `inf-rg.github.io`)
-- [ ] »Sichern & abmelden« für geteilte iPads
-- [ ] Datenschutzhinweis in der Oberfläche
+- [x] Präfix für den Speicherschlüssel `inf-rg-5-6:` mit Übernahme der alten Daten (`assets/js/lernstand.js`)
+- [x] »Sichern & abmelden« für geteilte iPads (erst Datei sichern, dann vom Gerät löschen)
+- [x] Datenschutzhinweis im Menü und Seite `datenschutz.html`
+- [ ] Schriften (Lato, Nunito) lokal ausliefern statt über Google Fonts
 
 ### M5 – Lehrkraft-Ansicht `lehrkraft.html`
-- [ ] Mehrere JSON-Dateien per Dateiauswahl laden, Verarbeitung nur im Browser
-- [ ] Übersicht der Lerngruppe: Zielerreichung je Map, geplante gegen gebrauchte Zeit, Emotion und Motivation vorher/nachher, Vorsätze
-- [ ] Hinweis »kein Speichern, kein Upload«
+- [x] Mehrere JSON-Dateien per Dateiauswahl oder Ablegen laden, Verarbeitung nur im Browser
+- [x] Übersicht der Lerngruppe: Zielerreichung je Map, geplante gegen gebrauchte Zeit, Emotion und Motivation vorher/nachher, Vorsätze
+- [x] Hinweis »kein Speichern, kein Upload«
 
 ### M6 – Rechte und Bereitstellung
 - [x] Eigenes Editor-Logo »Ozos Editor«, kein fremdes Logo im Editor-Knopf
@@ -147,9 +148,9 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause, L
 - [x] Sicherungs-Builds auf der Festplatte
 - [x] Karten 4–12 mit Maps, Druckvorlagen und Editor-Stufe
 - [ ] Erprobung auf iPad (Safari) und mit echtem Evo, Musterlösungen testen
-- [ ] Material und Schwierigkeiten im Plan je Map anpassen (z. B. Karnevalsfahrt, Fehlersuche)
+- [x] Material und Schwierigkeiten im Plan je Map (zentral in `assets/js/srl-daten.js`)
 - [ ] Hinweis »Noch im Entwicklungsstadium!« auf den Karten 6–12 entfernen, wenn fertig
-- [ ] Automatische Prüfung (absolute Pfade, tote Links)
+- [x] Automatische Prüfung (absolute Pfade, tote Links, Module): `tools/pruefen.py` als GitHub Action
 
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)
