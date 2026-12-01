@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lehrkraft-Ansicht – OzoBlockly-Lernkarten</title>
+<!-- Liest abgegebene Lernstands-Dateien (JSON) nur im Browser. Nichts wird gespeichert oder hochgeladen. -->
+<style>
+*{box-sizing:border-box}
+:root{--deep:#12355b;--mut:#5b6f86;--line:#d3dce6;--ja:#2f8a4a;--teils:#d9a400;--nein:#c0392b;--offen:#c9d2dc}
+body{margin:0;background:#eef3f8;font:15px/1.45 Nunito,Arial,sans-serif;color:#1d2a38}
+header{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:20px;flex:1}
+header a{color:#fff;font-weight:800}
+button,.btn{border:0;border-radius:9px;padding:8px 14px;font:800 14px Nunito,Arial,sans-serif;cursor:pointer;background:#fff;color:var(--deep)}
+.btn.or{background:#f58220;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:14px 18px 40px}
+.note{background:#fff;border-left:6px solid #2f6f3e;border-radius:10px;padding:10px 14px;font-weight:700;margin-bottom:12px}
+.drop{display:block;cursor:pointer;border:3px dashed #9fb3c8;border-radius:14px;background:#fff;padding:22px;text-align:center;color:var(--mut);font-weight:800}
+.drop.over{border-color:#f58220;background:#fff7ef}
+.drop b{color:var(--deep)}
+.tabs{display:flex;gap:6px;margin:14px 0 0;flex-wrap:wrap}
+.tabs button{background:#dfe7f0;border-radius:9px 9px 0 0}
+.tabs button.on{background:#fff}
+.panel{background:#fff;border-radius:0 10px 10px 10px;padding:14px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:var(--deep);position:sticky;top:0}
+td.c{text-align:center}
+.cell{display:inline-block;min-width:26px;height:22px;border-radius:6px;font-weight:900;color:#fff;line-height:22px;text-align:center;padding:0 4px;font-size:12px}
+.cell.ja{background:var(--ja)}.cell.teils{background:var(--teils)}.cell.nein{background:var(--nein)}.cell.offen{background:var(--offen);color:#4d5b6b}.cell.leer{background:none;color:#b3bdc8}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0;font-size:13px;color:var(--mut);font-weight:700}
+.name input{width:150px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:700 13.5px Nunito,Arial,sans-serif}
+.k{color:var(--mut);font-size:12px}
+.x{border:0;background:none;color:#a33;font-weight:900;cursor:pointer;padding:0 4px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:12px}
+.stat{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat b{display:block;font-size:22px;color:var(--deep)}
+.bar{display:flex;height:16px;border-radius:5px;overflow:hidden;background:#eef3f8;margin-top:4px}
+.bar i{display:block;height:100%}
+select{font:800 14px Nunito,Arial,sans-serif;padding:6px 8px;border-radius:8px;border:1px solid var(--line)}
+.err{color:#a33;font-weight:700;margin-top:8px}
+.empty{color:#9aa6b2;font-style:italic}
+.pos{color:var(--ja);font-weight:800}.neg{color:var(--nein);font-weight:800}
+@media print{header,.drop,.tabs,.noprint{display:none!important}body{background:#fff}.panel{padding:0}main{max-width:none;padding:0}th{position:static}}
+</style>
+</head>
+<body>
+<header><h1>Lehrkraft-Ansicht · OzoBlockly-Lernkarten</h1><button class="btn or noprint" id="print" hidden>Drucken</button><button class="btn noprint" id="clear" hidden>Alles entfernen</button><a href="index.html">Startseite</a></header>
+<main>
+<div class="note">Die Dateien werden nur in diesem Browser-Fenster gelesen. Es wird nichts gespeichert und nichts hochgeladen. Beim Schließen oder Neuladen der Seite ist alles wieder weg.</div>
+<label class="drop" id="drop"><input type="file" id="file" accept=".json,application/json" multiple hidden>
+<b>Lernstands-Dateien hier ablegen</b> oder <u>antippen und auswählen</u> (mehrere möglich).<br>
+<span style="font-weight:600">Die Schülerinnen und Schüler speichern sie über Menü ☰ → „Lernstand speichern“ oder „Sichern &amp; abmelden“.</span></label>
+<div class="err" id="err"></div>
+<div id="out" hidden>
+  <div class="tabs" id="tabs"><button data-t="ueb" class="on">Übersicht</button><button data-t="map">Map im Detail</button><button data-t="gr">Gruppe je Map</button><button data-t="ges">Vorsätze und Gesamtauswertung</button></div>
+  <div class="panel" id="panel"></div>
+</div>
+</main>
+<script src="assets/js/srl-daten.js"></script>
+<script>
+(function(){
+const D=SRLD, esc=D.esc, $=id=>document.getElementById(id);
+let S=[], tab='ueb', mapN=4;           /* S: [{id,name,file,LS}] – nur im Arbeitsspeicher */
+const MAPS=D.mapCards();
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f1=v=>v==null?'–':v.toFixed(1).replace('.',',');
+const lab=(arr,v)=>v?arr[v-1]:'–';
+const delta=(a,b,inv)=>a&&b?((inv?b<a:b>a)?`<span class="pos">${a}→${b}</span>`:b<a?`<span class="neg">${a}→${b}</span>`:`${a}→${b}`):(a||b?`${a||'–'}→${b||'–'}`:'–');
+
+function stName(f,o){
+  let n=f.name.replace(/\.json$/i,'').replace(/^ozobot-lernstand-?/i,'').replace(/^\d{4}-\d\d-\d\d\s*/,'').trim();
+  return n||(o.evo?o.evo:'Schüler/in '+(S.length+1));
+}
+async function addFiles(list){
+  const bad=[];
+  for(const f of list){
+    try{const o=JSON.parse(await f.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;
+      S.push({id:Math.random().toString(36).slice(2),name:stName(f,o),file:f.name,LS:o});}
+    catch(e){bad.push(f.name);}
+  }
+  $('err').textContent=bad.length?'Nicht lesbar (kein Lernstand der Ozobot-Lernkarten): '+bad.join(', '):'';
+  render();
+}
+function erg(k){if(!k.ziel&&!k.aw.fertig)return 'leer';if(!k.aw.fertig)return 'offen';return k.aw.erg.ziel||'offen';}
+const CELL={ja:'✓',teils:'~',nein:'✗',offen:'…',leer:'·'};
+
+function ueb(){
+  let h=`<table><tr><th>Name <span class="k">(nur hier änderbar)</span></th><th>Evo</th>${MAPS.map(c=>`<th class="c" title="${esc(c.title)}">${c.n}</th>`).join('')}<th class="c">erreicht</th><th class="c">Gesamt­auswertung</th><th></th></tr>`;
+  for(const s of S){
+    const ks=MAPS.map(c=>D.karte(s.LS,c.n)), g=(s.LS.srl&&s.LS.srl.gesamt)||{};
+    const aus=ks.filter(k=>k.aw.fertig);
+    h+=`<tr><td class="name"><input data-id="${s.id}" value="${esc(s.name)}"><div class="k">${esc(s.file)}</div></td><td>${esc(s.LS.evo||'–')}</td>`+
+      ks.map(k=>{const e=erg(k);return `<td class="c"><span class="cell ${e}" title="${esc(k.title)}: ${esc(k.ziel||'kein Ziel')}${k.aw.fertig?' – '+D.ERG[k.aw.erg.ziel]:''}">${CELL[e]}</span></td>`;}).join('')+
+      `<td class="c">${aus.filter(k=>k.aw.erg.ziel==='ja').length} / ${aus.length}</td><td class="c">${g.fertig?'✓':'–'}</td><td><button class="x" data-del="${s.id}" title="Entfernen">✕</button></td></tr>`;
+  }
+  return h+`</table><div class="leg"><span><span class="cell ja">✓</span> Ziel erreicht</span><span><span class="cell teils">~</span> teilweise</span><span><span class="cell nein">✗</span> nicht erreicht</span><span><span class="cell offen">…</span> Ziel gesetzt, noch nicht ausgewertet</span><span><span class="cell leer">·</span> noch nicht begonnen</span></div>`;
+}
+function mapSel(){return `<div class="noprint" style="margin-bottom:10px">Map: <select id="mapSel">${MAPS.map(c=>`<option value="${c.n}"${c.n===mapN?' selected':''}>${c.n} – ${esc(c.title)}</option>`).join('')}</select></div><h3 style="margin:0 0 8px;color:var(--deep)">Karte ${mapN}: ${esc(D.title(mapN))}</h3>`;}
+function map(){
+  let h=mapSel()+`<table><tr><th>Name</th><th>Ziel und Teilziele</th><th class="c">Ergebnis</th><th class="c">Zeit<br>geplant → gebraucht</th><th class="c">Gefühl<br>vorher → nachher</th><th class="c">Lust</th><th class="c">Schwierigkeit<br>vorher → nachher</th><th class="c">Zufrieden­heit</th><th>Woran es lag</th><th>Vorsatz</th></tr>`;
+  for(const s of S){
+    const k=D.karte(s.LS,mapN), a=k.aw, v=k.vorher;
+    h+=`<tr><td><b>${esc(s.name)}</b></td><td>${k.ziel?esc(k.ziel):'<span class="empty">–</span>'}${k.teilziele.map(t=>`<div class="k">• ${esc(t.t)}${a.erg[t.i]?' – '+D.ERG[a.erg[t.i]]:''}</div>`).join('')}</td>`+
+      `<td class="c"><span class="cell ${erg(k)}">${CELL[erg(k)]}</span></td>`+
+      `<td class="c">${k.plan.minuten||'–'} → ${a.fertig?(a.minuten||k.plan.minuten||'–'):'–'}</td>`+
+      `<td class="c">${delta(v.gefuehl,a.gefuehl)}</td><td class="c" title="${lab(D.LUST,v.lust)}">${v.lust||'–'}</td><td class="c">${delta(v.schwer,a.schwer,true)}</td>`+
+      `<td class="c">${a.sterne?'★'.repeat(a.sterne):'–'}</td><td>${a.ursachen.concat(a.ursacheText?[a.ursacheText]:[]).map(esc).join('<br>')||'<span class="empty">–</span>'}</td><td>${a.vorsatz?esc(a.vorsatz):'<span class="empty">–</span>'}</td></tr>`;
+  }
+  return h+`</table><div class="leg">Gefühl 1 = ganz schlecht … 5 = richtig gut · Lust 1 = gar keine … 5 = große Lust · Schwierigkeit 1 = sehr leicht … 5 = sehr schwer · grün/rot: besser/schlechter als vorher bzw. leichter/schwerer als erwartet</div>`;
+}
+function gr(){
+  let h='<table><tr><th>Map</th><th class="c">Ziel gesetzt</th><th class="c">ausgewertet</th><th style="width:22%">Zielerreichung</th><th class="c">Ø Zeit<br>geplant → gebraucht</th><th class="c">Ø Gefühl<br>vorher → nachher</th><th class="c">Ø Lust</th><th class="c">Ø Schwierigkeit<br>vorher → nachher</th><th class="c">Ø Zufrieden­heit</th><th>Häufigste Ursachen</th></tr>';
+  for(const c of MAPS){
+    const ks=S.map(s=>D.karte(s.LS,c.n)), z=ks.filter(k=>k.ziel), au=ks.filter(k=>k.aw.fertig);
+    const n=v=>au.filter(k=>k.aw.erg.ziel===v).length, tot=au.length||1;
+    const nz=a=>a.filter(x=>x>0);
+    const urs={};au.forEach(k=>k.aw.ursachen.forEach(u=>urs[u]=(urs[u]||0)+1));
+    const top=Object.entries(urs).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([u,m])=>`${esc(u)} (${m})`).join('<br>');
+    h+=`<tr><td><b>${c.n}</b> ${esc(c.title)}</td><td class="c">${z.length} / ${S.length}</td><td class="c">${au.length}</td>`+
+      `<td>${au.length?`<div class="bar"><i style="width:${n('ja')/tot*100}%;background:var(--ja)"></i><i style="width:${n('teils')/tot*100}%;background:var(--teils)"></i><i style="width:${n('nein')/tot*100}%;background:var(--nein)"></i></div><span class="k">${n('ja')} erreicht · ${n('teils')} teilweise · ${n('nein')} nicht</span>`:'<span class="empty">–</span>'}</td>`+
+      `<td class="c">${f1(avg(nz(au.map(k=>k.plan.minuten))))} → ${f1(avg(nz(au.map(k=>k.aw.minuten||k.plan.minuten))))}</td>`+
+      `<td class="c">${f1(avg(nz(z.map(k=>k.vorher.gefuehl))))} → ${f1(avg(nz(au.map(k=>k.aw.gefuehl))))}</td><td class="c">${f1(avg(nz(z.map(k=>k.vorher.lust))))}</td>`+
+      `<td class="c">${f1(avg(nz(z.map(k=>k.vorher.schwer))))} → ${f1(avg(nz(au.map(k=>k.aw.schwer))))}</td><td class="c">${f1(avg(nz(au.map(k=>k.aw.sterne))))}</td><td>${top||'<span class="empty">–</span>'}</td></tr>`;
+  }
+  return h+'</table><div class="leg">Durchschnitte nur über Angaben, die gemacht wurden. Zeiten in Minuten.</div>';
+}
+function ges(){
+  let h='';
+  for(const s of S){
+    const g=(s.LS.srl&&s.LS.srl.gesamt)||{}, vs=MAPS.map(c=>D.karte(s.LS,c.n)).filter(k=>k.aw.vorsatz);
+    h+=`<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;break-inside:avoid"><h3 style="margin:0 0 6px;color:var(--deep)">${esc(s.name)} <span class="k">${esc(s.LS.evo||'')}</span></h3>`+
+      `<div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><span class="k">Vorsätze nach den Maps</span>${vs.length?'<ul style="margin:2px 0 0 18px;padding:0">'+vs.map(k=>`<li><b>${k.n}:</b> ${esc(k.aw.vorsatz)}</li>`).join('')+'</ul>':'<div class="empty">–</div>'}</div>`+
+      `<div><span class="k">Gesamtauswertung${g.fertig?' (abgeschlossen)':''}</span>${g.geklappt||g.verbessert||g.vorsatz?`<div>Hat alles geklappt? <b>${D.GEKLAPPT[g.geklappt]||'–'}</b>${g.geklapptText?' – '+esc(g.geklapptText):''}</div><div>Verbessert? <b>${D.VERBESSERT[g.verbessert]||'–'}</b></div>${(g.wie||[]).length||g.wieText?`<div>Wie: ${(g.wie||[]).map(i=>esc(D.WIE[i])).join(' ')}${g.wieText?' '+esc(g.wieText):''}</div>`:''}<div>Für die Zukunft: <b>${g.vorsatz?esc(g.vorsatz):'–'}</b></div>`:'<div class="empty">noch nicht ausgefüllt</div>'}</div></div></div>`;
+  }
+  return h;
+}
+function render(){
+  $('out').hidden=!S.length;$('print').hidden=$('clear').hidden=!S.length;
+  if(!S.length)return;
+  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+  $('panel').innerHTML={ueb,map,gr,ges}[tab]();
+}
+/* Ereignisse */
+$('file').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
+const dr=$('drop');
+['dragenter','dragover'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.add('over');}));
+['dragleave','drop'].forEach(t=>dr.addEventListener(t,e=>{e.preventDefault();dr.classList.remove('over');}));
+dr.addEventListener('drop',e=>addFiles([...e.dataTransfer.files]));
+window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render();}};
+$('panel').addEventListener('change',e=>{if(e.target.id==='mapSel'){mapN=+e.target.value;render();}});
+$('panel').addEventListener('input',e=>{const s=S.find(x=>x.id===e.target.dataset.id);if(s)s.name=e.target.value;});
+$('panel').addEventListener('click',e=>{const d=e.target.dataset.del;if(d){S=S.filter(x=>x.id!==d);render();}});
+$('print').onclick=()=>window.print();
+$('clear').onclick=()=>{S=[];$('err').textContent='';render();};
+})();
+</script>
+</body>
+</html>

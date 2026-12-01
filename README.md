@@ -43,7 +43,11 @@ Alle Karten nutzen dieselbe Steuerung (`assets/js/karten-player.js`):
 
 ## Datenschutz
 
-Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert, im Browser und auf Wunsch als JSON-Datei (Menü ☰ → „Lernstand speichern“). Es werden keine Daten an einen Server übertragen.
+Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert, im Browser (Schlüssel mit dem Präfix `inf-rg-5-6:`) und auf Wunsch als JSON-Datei (Menü ☰ → „Lernstand speichern“). Es werden keine Daten an einen Server übertragen. Auf geteilten iPads: Menü ☰ → „Sichern & abmelden“. Ausführlich: [datenschutz.html](datenschutz.html).
+
+**Lehrkraft-Ansicht:** [lehrkraft.html](lehrkraft.html) liest mehrere abgegebene Lernstands-Dateien und zeigt die Lerngruppe im Überblick (Zielerreichung, Zeit, Emotion und Motivation vorher/nachher, Vorsätze). Die Dateien werden nur im Browser gelesen, nichts wird gespeichert oder hochgeladen.
+
+**Druckansicht:** `karten/Druck.html?karte=4` … `?karte=12` sowie `?gesamt` (mit `&alle` zusätzlich alle Karten) – erreichbar über die Links „Drucken“ in Plan, Auswertung und Gesamtauswertung.
 
 Hinweis: Die Schriften (Lato, Nunito) werden derzeit noch von Google Fonts geladen. Geplant ist, sie direkt in das Repository aufzunehmen.
 
