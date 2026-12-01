@@ -359,6 +359,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
 <script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
@@ -629,8 +630,8 @@ resetDance();
 
 /* ---------- SRL Phase 1: Ziele setzen und planen (Planungsbogen) ---------- */
 const GOALS=['Evo bleibt auf dem Blatt.','Evo fährt einmal ganz um den Block.','Evo kommt wieder im Startkreis an.'];
-const STUFF=['Map, mit 100 % gedruckt','Lineal','iPad oder Computer','Stift'];
-const RISKS=['Strecken richtig messen','Links und rechts verwechseln','Überspielen klappt nicht','Evo verlässt das Blatt'];
+const STUFF=SRLD.plan(5).stuff;
+const RISKS=SRLD.plan(5).risks;
 const CONF=['','gar nicht','eher nicht','vielleicht','ziemlich','ganz sicher'];
 let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};
 const evoName=()=>LS.evo||'mein Evo';

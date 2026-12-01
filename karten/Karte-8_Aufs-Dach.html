@@ -89,6 +89,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 
 .dev-sticker{position:absolute;left:404px;top:528px;width:214px;z-index:20;transform:rotate(-7deg);background:#ffd60a;color:#1a1a1a;border-radius:10px;padding:12px 14px 13px;text-align:center;font:900 22px/1.15 Nunito,sans-serif;box-shadow:0 8px 18px rgba(0,0,0,.45);border:6px solid transparent;background-clip:padding-box;outline:6px solid transparent;
   background-image:linear-gradient(#ffd60a,#ffd60a),repeating-linear-gradient(-45deg,#1a1a1a 0 10px,#ffd60a 10px 20px);background-origin:border-box;background-clip:padding-box,border-box;pointer-events:none}
+body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .dev-sticker{display:none}
 .dev-sticker small{display:block;font-size:13px;font-weight:800;margin-top:4px;opacity:.8}
 .variants{display:flex;align-items:center;gap:8px;color:#c9d2dd;font:800 15px Nunito,sans-serif}
 .variants button{min-width:38px;height:32px;border:0;border-radius:8px;background:#7fc4ea;color:var(--deep);font:900 16px Nunito,sans-serif;cursor:pointer}
@@ -362,6 +363,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
 </style>
 <script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/karten-player.js"></script>
 </head>
 <body>
@@ -529,8 +531,8 @@ $('extra').onclick=e=>{const b=e.target.closest('button[data-c]');if(!b||!STEPS[
 
 /* ---------- SRL Phase 1: Ziele setzen und planen (Planungsbogen) ---------- */
 const GOALS=['Evo bleibt auf dem Blatt.','Evo fährt einmal ganz um den Block.','Evo kommt wieder im Startkreis an.'];
-const STUFF=['Map, mit 100 % gedruckt','Lineal','iPad oder Computer','Stift'];
-const RISKS=['Strecken richtig messen','Links und rechts verwechseln','Überspielen klappt nicht','Evo verlässt das Blatt'];
+const STUFF=SRLD.plan(8).stuff;
+const RISKS=SRLD.plan(8).risks;
 const CONF=['','gar nicht','eher nicht','vielleicht','ziemlich','ganz sicher'];
 let plan={page:0,aufgabe:'',kriterien:[],material:[],schritte:['','',''],minuten:15,risiken:[],gegenmittel:'',zuversicht:0,fertig:false,fertigAm:null};
 const evoName=()=>LS.evo||'mein Evo';
