@@ -49,4 +49,11 @@ Hinweis: Die Schriften (Lato, Nunito) werden derzeit noch von Google Fonts gelad
 
 ## Lizenz
 
-Noch nicht festgelegt. Bis dahin gilt: alle Rechte vorbehalten.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) – Carsten Reinhardt, Rhein-Gymnasium Köln.
+
+- **Frei nutzen und bearbeiten**, im Unterricht und überall sonst.
+- **Weitergabe nur kostenlos** (nicht kommerziell) und **unter gleichen Bedingungen** – auch Bearbeitungen bleiben frei.
+- **Namensnennung:** »OzoBlockly-Lernkarten« von Carsten Reinhardt, Rhein-Gymnasium Köln, https://github.com/inf-rg/5-6, CC BY-NC-SA 4.0
+- **Bitte:** keine eigenen Logos einbauen. (Das ist eine Bitte, keine Lizenzbedingung.)
+
+Ausnahmen (SRL-Plakatsymbole, Marken von Ozobot) stehen in [docs/rechte.md](docs/rechte.md). Lizenztext: [LICENSE](LICENSE).

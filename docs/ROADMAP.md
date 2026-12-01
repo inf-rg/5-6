@@ -103,7 +103,7 @@ Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-
 
 | Meilenstein | erledigt | Stand |
 |---|---|---|
-| M0 Repository-Grundlage | 3 von 5 | Lizenz und Rechteliste fehlen |
+| M0 Repository-Grundlage | 5 von 5 | erledigt |
 | M1 Datenkern | 2 von 6 | Speichern und JSON-Export laufen, aber ohne eigenes Modul, Schema v2 und Tests |
 | M2 SRL-Bausteine | 3 von 6 | Überprüfen/Reagieren und Sprachregel umgesetzt; Phasenleiste, Vorhersage, Hilfeleiter fehlen |
 | M3 Pilot in Karte 1 | 0 von 3 | Karte 1 hat noch kein SRL – dafür die Map-Karten |
@@ -112,12 +112,12 @@ Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-
 | M6 Lehrkraft-Ansicht | 0 von 3 | offen |
 | M7 Offline und Qualitätssicherung | 0 von 3 | offen |
 | Danach – fortlaufend | 1 von 2 | Karten 4–12 ergänzt |
-| **Gesamt** | **19 von 43** | **etwa 44 %** |
+| **Gesamt** | **21 von 43** | **etwa 49 %** |
 
 ### M0 – Repository-Grundlage
 - [x] Repository anlegen, Pages aktivieren (Branch `main`, Stammordner), `.nojekyll`, README. *(Repo `inf-rg/5-6`)*
-- [ ] Lizenz festlegen (Vorschlag: Code MIT, Inhalte CC BY-SA 4.0). *(noch »alle Rechte vorbehalten«)*
-- [ ] `docs/rechte.md`: Liste aller Medien und Symbole mit Herkunft und Freigabestatus.
+- [x] Lizenz festlegen. *(CC BY-NC-SA 4.0 für alles; Bitte: keine eigenen Logos)*
+- [x] `docs/rechte.md`: Liste aller Medien und Symbole mit Herkunft und Freigabestatus.
 - [x] Vorhandene Karte 1 und `evo-sim.js` in die neue Struktur übernehmen, alle Pfade relativ.
 - [x] **Fertig, wenn:** Karte 1 über die Pages-URL und lokal identisch läuft.
 
@@ -180,7 +180,7 @@ Die Umsetzung ist anders verlaufen als geplant: Statt eines eigenen Moduls `srl-
 ## Offene Entscheidungen
 
 1. [ ] **Rechte Schulmaterial:** Dürfen Plakatsymbole und Reflexionsbogen öffentlich verwendet werden? → beim SRL-Team anfragen *(Plakatsymbole werden bereits genutzt)*
-2. [ ] **Lizenz** des Repositorys
+2. [x] **Lizenz** des Repositorys: CC BY-NC-SA 4.0 – frei, Weitergabe nur kostenlos und unter gleichen Bedingungen; Bitte, keine eigenen Logos einzubauen
 3. [ ] **iPads:** persönlich oder geteilt?
 4. [ ] **Abgabeweg** der JSON-Dateien an die Lehrkraft (z. B. Teams-Aufgabe)
 5. [x] **Repository-Konto:** Schul-Organisation `inf-rg`
