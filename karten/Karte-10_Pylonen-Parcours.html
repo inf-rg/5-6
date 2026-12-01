@@ -139,6 +139,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #plan .pscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px;-webkit-overflow-scrolling:touch}
 #plan .pscroll::-webkit-scrollbar{width:8px}#plan .pscroll::-webkit-scrollbar-thumb{background:#c9d5e2;border-radius:4px}
 #plan .ft{flex:none}
+#plan .pdruck{border:2px solid #12355b;border-radius:10px;padding:6px 12px;font:800 14px Nunito,sans-serif;color:#12355b;text-decoration:none;white-space:nowrap}
+#aw .awdruck{position:absolute;left:16px;bottom:6px;font:800 12.5px Nunito,sans-serif;color:#12355b;text-decoration:underline}
 #plan .zielbox.leer{background:#fdecea;border-color:#943634}
 #plan .zielbox .zielgo{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;height:40px;padding:0 14px 0 4px;border-radius:20px;background:#f58220;color:#fff;text-decoration:none;font:900 15px Nunito,sans-serif}
 #plan .zielbox .zielgo img{width:34px;height:34px}
@@ -472,6 +474,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
         <textarea id="aw_gelungen" rows="3" maxlength="200" placeholder="Gut gelungen ist mir …"></textarea>
       </div>
     </section>
+      <a class="awdruck" href="Druck.html?karte=10" target="_blank" rel="noopener">Plan und Auswertung drucken</a>
       <span class="lpsaved" id="aw_saved">Wird automatisch gespeichert.</span>
     </div>
     <div id="desk">
@@ -545,7 +548,7 @@ function renderPlan(){
      <div class="q"><b>Was könnte schwierig werden?</b>${chips(RISKS,p.risiken,'risiken')}</div>
      <div class="q"><b>Und was machst du dann?</b><textarea id="pGegen" rows="2" maxlength="300" placeholder="Dann …">${esc(p.gegenmittel)}</textarea></div>`;
   h+=(p.fertig?`<div class="done">✓ Plan fertig – du kannst ihn trotzdem noch ändern.</div>`:'')+
-    `</div><div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span>`+
+    `</div><div class="ft"><span class="saved" id="pSaved">Wird automatisch gespeichert.</span><a class="pdruck" href="Druck.html?karte=${THIS}" target="_blank" rel="noopener">Drucken</a>`+
     `<button type="button" class="next" id="pNext">${p.fertig?'Plan speichern ✓':'Plan fertig ✓'}</button></div>`;
   $('plan').innerHTML=h;
 }

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mein Lernprozess – Druckansicht</title>
+<!-- Druckansicht (A4) für Plan und Auswertung einer Map-Karte (?karte=n) oder für die Gesamtauswertung (?gesamt).
+     Liest den Lernstand aus dem Browser-Speicher; nichts wird gesendet. -->
+<style>
+@page{size:A4;margin:14mm 14mm 16mm}
+*{box-sizing:border-box}
+body{margin:0;background:#e9edf2;font:11pt/1.4 Calibri,Carlito,Arial,sans-serif;color:#111}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#12355b;color:#fff;font:700 15px Arial,sans-serif}
+.bar button,.bar a{border:0;border-radius:9px;padding:8px 14px;font:800 15px Arial,sans-serif;cursor:pointer;text-decoration:none}
+.bar .pr{background:#f58220;color:#fff}
+.bar .cl{background:#fff;color:#12355b}
+.bar span{flex:1;font-weight:600;font-size:13px;opacity:.9}
+.page{width:210mm;min-height:297mm;margin:16px auto;background:#fff;padding:14mm;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+h1{margin:0 0 2px;font-size:19pt;color:#12355b}
+.sub{color:#4d5b6b;margin-bottom:8px}
+.name{display:flex;gap:24px;margin:6px 0 10px;font-size:10.5pt}
+.name span{flex:1;border-bottom:1px solid #777;padding-bottom:2px}
+h2{margin:12px 0 5px;font-size:13pt;padding:3px 8px;border-radius:5px;color:#fff;break-after:avoid}
+h2.lp{background:#12355b}h2.emo{background:#943634}h2.mot{background:#215968}h2.aw{background:#2f6f3e}h2.ges{background:#f58220}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.box{border:1px solid #c7d0da;border-radius:6px;padding:6px 9px;break-inside:avoid}
+.box b{color:#12355b}
+.k{color:#4d5b6b;font-size:9.5pt;display:block}
+ul{margin:2px 0 0 18px;padding:0}
+table{border-collapse:collapse;width:100%;font-size:10pt;break-inside:auto}
+th,td{border:1px solid #c7d0da;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#eef3f8;color:#12355b}
+tr{break-inside:avoid}
+.ja{color:#1d6b38;font-weight:700}.teils{color:#8a6a00;font-weight:700}.nein{color:#a0281d;font-weight:700}.leer{color:#8a96a3}
+.stars{color:#c9a200;letter-spacing:1px}
+.empty{color:#8a96a3;font-style:italic}
+.foot{margin-top:12px;font-size:8.5pt;color:#6b7785;border-top:1px solid #d6dde6;padding-top:4px}
+.pb{break-before:page}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="bar"><button class="pr" onclick="window.print()">Drucken / als PDF speichern</button><span id="hint">Auf dem iPad: Teilen → Drucken, dort mit zwei Fingern aufziehen → PDF sichern.</span><a class="cl" href="#" onclick="history.length>1?history.back():window.close();return false;">Zurück</a></div>
+<div class="page" id="doc"></div>
+<script src="../assets/js/srl-daten.js"></script>
+<script>
+(function(){
+const D=SRLD, esc=D.esc, LS=D.load();
+const q=new URLSearchParams(location.search);
+const dat=d=>d?new Date(d).toLocaleDateString('de-DE'):'';
+const stars=n=>n?`<span class="stars">${'★'.repeat(n)}${'☆'.repeat(5-n)}</span> (${D.STARS[n-1]})`:'<span class="empty">–</span>';
+const lab=(arr,v)=>v?arr[v-1]:'<span class="empty">–</span>';
+const list=a=>a&&a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<span class="empty">–</span>';
+const txt=t=>t&&String(t).trim()?esc(t):'<span class="empty">–</span>';
+const erg=v=>v?`<span class="${v}">${D.ERG[v]}</span>`:'<span class="leer">offen</span>';
+const head=(t,sub)=>`<h1>${t}</h1><div class="sub">${sub}</div><div class="name"><span>Name:</span><span>Klasse:</span><span>Datum: ${new Date().toLocaleDateString('de-DE')}</span></div>`;
+const foot=()=>`<div class="foot">OzoBlockly-Lernkarten · Rhein-Gymnasium Köln · erstellt aus dem Lernstand auf diesem Gerät · CC BY-NC-SA 4.0</div>`;
+
+function karte(n){
+  const k=D.karte(LS,n), v=k.vorher, p=k.plan, a=k.aw;
+  const rows=[['Mein Ziel',k.ziel,'ziel']].concat(k.teilziele.map(t=>[`Teilziel ${t.i+1}`,t.t,String(t.i)]));
+  let h=`<h2 class="lp">Vorher: Mein Lernprozess</h2>
+  <div class="box"><b>Mein Ziel:</b> ${txt(k.ziel)}
+    <div style="margin-top:4px"><b>Sehe ich Teilziele?</b> ${k.teilziele.length?'<ol style="margin:2px 0 0 18px;padding:0">'+k.teilziele.map(t=>`<li>${esc(t.t)}</li>`).join('')+'</ol>':'<span class="empty">keine</span>'}</div>
+    <div style="margin-top:4px"><b>Mein Ziel ist:</b> ${k.kriterien.length?esc(k.kriterien.join(' · ')):'<span class="empty">nicht geprüft</span>'}</div></div>
+  <div class="grid" style="margin-top:6px">
+    <div class="box"><h2 class="emo" style="margin:0 0 4px">Meine Emotionen</h2><span class="k">So fühle ich mich</span>${lab(D.FACES,v.gefuehl)}<span class="k" style="margin-top:3px">Was mich beschäftigt</span>${list(v.abl)}${v.fokus?`<span class="k" style="margin-top:3px">Ich lenke meine Aufmerksamkeit auf</span>${esc(v.fokus)}`:''}</div>
+    <div class="box"><h2 class="mot" style="margin:0 0 4px">Meine Motivation</h2><span class="k">Lust auf die Aufgabe</span>${lab(D.LUST,v.lust)}<span class="k" style="margin-top:3px">Wie schwer wird es?</span>${lab(D.SCHWER,v.schwer)}</div>
+  </div>
+  <h2 class="lp">Vorher: Mein Plan</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Das brauche ich</span>${list(p.material)}</div>
+    <div class="box"><span class="k">So lange brauche ich (geschätzt)</span>${p.minuten?p.minuten+' Minuten':'<span class="empty">–</span>'}</div>
+    <div class="box"><span class="k">Das könnte schwierig werden</span>${list(p.risiken)}</div>
+    <div class="box"><span class="k">Was ich dann mache</span>${txt(p.gegen)}</div>
+  </div>
+  <h2 class="aw">Nachher: Auswerten ${a.fertig?`<span style="font-weight:400;font-size:10pt">(abgeschlossen am ${dat(a.am)})</span>`:''}</h2>`;
+  if(!a.fertig&&!a.sterne&&!Object.keys(a.erg).length){h+=`<div class="box empty">Die Auswertung ist noch nicht ausgefüllt.</div>`;return h;}
+  h+=`<table><tr><th style="width:24%">Überprüfen</th><th>Was ich mir vorgenommen habe</th><th style="width:18%">Ergebnis</th></tr>`+
+    rows.filter(r=>r[1]).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${erg(a.erg[r[2]])}</td></tr>`).join('')+`</table>
+  <div class="grid" style="margin-top:6px">
+    <div class="box"><span class="k">Zeit</span>geplant ${p.minuten||'–'} min · gebraucht ${a.minuten||p.minuten||'–'} min<span class="k" style="margin-top:3px">Selbsttest</span>${k.checks.filter(Boolean).length} von ${k.checks.length||'–'} abgehakt</div>
+    <div class="box"><span class="k">Was nicht geklappt hat / woran es lag</span>${list(a.ursachen.concat(a.ursacheText?[a.ursacheText]:[]))}</div>
+    <div class="box"><h2 class="emo" style="margin:0 0 4px">Meine Emotionen</h2><span class="k">Jetzt fühle ich mich</span>${lab(D.FACES,a.gefuehl)} <span class="k">(vorher: ${v.gefuehl?D.FACES[v.gefuehl-1]:'–'})</span><span class="k" style="margin-top:3px">So war es beim Arbeiten</span>${list(a.erlebt)}${a.hilfe?`<span class="k" style="margin-top:3px">Geholfen hat mir</span>${esc(a.hilfe)}`:''}</div>
+    <div class="box"><h2 class="mot" style="margin:0 0 4px">Meine Motivation</h2><span class="k">Zufriedenheit</span>${stars(a.sterne)}<span class="k" style="margin-top:3px">Schwierigkeit</span>vorher ${v.schwer||'–'} · jetzt ${a.schwer||'–'}<span class="k" style="margin-top:3px">Richtig gut gelungen ist mir</span>${txt(a.gelungen)}</div>
+  </div>
+  <div class="box" style="margin-top:6px;border-color:#2f6f3e"><b>Reagieren – beim nächsten Mal mache ich anders:</b><br>${txt(a.vorsatz)}</div>`;
+  return h;
+}
+function gesamt(){
+  const all=D.mapCards().map(c=>D.karte(LS,c.n)), aus=all.filter(k=>k.aw.fertig), g=(LS.srl&&LS.srl.gesamt)||{};
+  const cnt=v=>aus.filter(k=>k.aw.erg.ziel===v).length;
+  let h=head('Meine Gesamtauswertung','OzoBlockly-Lehrgang · alle Maps')+
+  `<h2 class="lp">Meine Ziele im Überblick</h2>
+  <div class="sub">Ausgewertet: <b>${aus.length} von ${all.length}</b> Maps · Ziel erreicht: <b>${cnt('ja')}</b> · teilweise: <b>${cnt('teils')}</b> · nicht: <b>${cnt('nein')}</b></div>
+  <table><tr><th style="width:5%">Nr.</th><th style="width:19%">Map</th><th>Mein Ziel</th><th style="width:12%">Ergebnis</th><th style="width:13%">Zufriedenheit</th><th style="width:24%">Mein Vorsatz</th></tr>`+
+  all.map(k=>`<tr><td>${k.n}</td><td>${esc(k.title)}</td><td>${txt(k.ziel)}${k.teilziele.length?`<br><span class="k">Teilziele erreicht: ${k.teilziele.filter(t=>k.aw.erg[t.i]==='ja').length} von ${k.teilziele.length}</span>`:''}</td><td>${k.aw.fertig?erg(k.aw.erg.ziel):'<span class="leer">nicht ausgewertet</span>'}</td><td>${k.aw.sterne?`<span class="stars">${'★'.repeat(k.aw.sterne)}${'☆'.repeat(5-k.aw.sterne)}</span>`:'–'}</td><td>${txt(k.aw.vorsatz)}</td></tr>`).join('')+`</table>
+  <h2 class="ges">Meine Gesamteinschätzung ${g.fertig?`<span style="font-weight:400;font-size:10pt">(abgeschlossen am ${dat(g.fertigAm)})</span>`:''}</h2>
+  <div class="grid">
+    <div class="box"><span class="k">Hat alles so geklappt?</span>${g.geklappt?D.GEKLAPPT[g.geklappt]:'<span class="empty">–</span>'}${g.geklapptText?`<br>${esc(g.geklapptText)}`:''}</div>
+    <div class="box"><span class="k">Habe ich mich verbessert?</span>${g.verbessert?D.VERBESSERT[g.verbessert]:'<span class="empty">–</span>'}</div>
+    <div class="box" style="grid-column:1/3"><span class="k">Wie habe ich mich verbessert?</span>${list((g.wie||[]).map(i=>D.WIE[i]))}${g.wieText?`<div style="margin-top:3px">${esc(g.wieText)}</div>`:''}</div>
+  </div>
+  <div class="box" style="margin-top:6px;border-color:#f58220"><b>Für die Zukunft nehme ich mir vor:</b><br>${txt(g.vorsatz)}</div>`;
+  if(q.has('alle')) all.filter(k=>k.ziel||k.aw.fertig).forEach(k=>{h+=`<div class="pb"></div>`+head(`Karte ${k.n}: ${esc(k.title)}`,'Mein Lernprozess – Plan und Auswertung')+karte(k.n);});
+  return h+foot();
+}
+const n=+q.get('karte');
+const doc=document.getElementById('doc');
+if(q.has('gesamt')){document.title='Meine Gesamtauswertung – Druckansicht';doc.innerHTML=gesamt();}
+else if(n>=4&&n<=12){document.title=`Karte ${n} – Plan und Auswertung`;doc.innerHTML=head(`Karte ${n}: ${esc(D.title(n))}`,'Mein Lernprozess – Plan und Auswertung')+karte(n)+foot();}
+else doc.innerHTML='<p>Keine Karte gewählt. Aufruf mit <code>?karte=4</code> … <code>?karte=12</code> oder <code>?gesamt</code>.</p>';
+})();
+</script>
+</body>
+</html>
