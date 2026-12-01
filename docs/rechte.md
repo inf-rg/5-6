@@ -23,7 +23,7 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 | SRL-Plakatsymbole (Ziel, Strategie, Überprüfen, Reagieren, Emotionen, Motivation) | `assets/srl/*.png` | SRL-Team, Rhein-Gymnasium Köln | **freigegeben** (Dezember 2026) für die Verwendung in den Lernkarten – Rechte verbleiben beim SRL-Team, nicht von der CC-Lizenz erfasst |
 | Namen und Marken »Ozobot«, »Evo«, »OzoBlockly« | überall im Text | Ozo Edu, Inc. (früher Evollve, Inc.) | Marken; nur beschreibende Nennung, keine Logos |
 | Block-Grafiken aus dem OzoBlockly-Editor (exportierte SVG-Blöcke mit 172 eingebetteten Symbolen) | Karten 1–3 | Ozo Edu, Inc.; Blockform aus Google Blockly (Apache 2.0) | **ungeklärt** – laut Nutzungsbedingungen von Ozobot ist Veröffentlichung ohne schriftliche Zustimmung nicht erlaubt. Nicht von der CC-Lizenz erfasst. Freigabe bei Ozobot anfragen oder durch eigene Grafiken ersetzen (siehe Recherche 01.12.2026). |
-| Schriften Lato, Nunito, Carlito | per Google Fonts geladen | jeweilige Urheber | SIL Open Font License 1.1 |
+| Schriften Lato, Nunito, Carlito | `assets/fonts/` (lokal, auf Latein reduziert), Lizenztexte `assets/fonts/OFL-*.txt` | jeweilige Urheber | SIL Open Font License 1.1 |
 | Link auf den OzoBlockly-Editor | `ozoblockly.com` | Ozobot / Evollve, Inc. | nur Verlinkung |
 
 ## Nicht im Repository

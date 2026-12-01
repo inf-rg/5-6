@@ -86,11 +86,11 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M1 SRL-Vorbereitung in den Map-Karten | 6 von 6 |
 | M2 SRL-Nachbereitung in den Map-Karten | 6 von 6 |
 | M3 Gesamtauswertung | 4 von 4 |
-| M4 Lernstand und Datenschutz | 6 von 7 |
+| M4 Lernstand und Datenschutz | 7 von 7 |
 | M5 Lehrkraft-Ansicht | 3 von 3 |
 | M6 Rechte und Bereitstellung | 4 von 6 |
 | M7 Qualität und Inhalte | 5 von 7 |
-| **Gesamt** | **39 von 44 (89 %)** |
+| **Gesamt** | **40 von 44 (91 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -128,7 +128,7 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 - [x] Präfix für den Speicherschlüssel `inf-rg-5-6:` mit Übernahme der alten Daten (`assets/js/lernstand.js`)
 - [x] »Sichern & abmelden« für geteilte iPads (erst Datei sichern, dann vom Gerät löschen)
 - [x] Datenschutzhinweis im Menü und Seite `datenschutz.html`
-- [ ] Schriften (Lato, Nunito) lokal ausliefern statt über Google Fonts
+- [x] Schriften (Lato, Nunito, Carlito) lokal ausliefern statt über Google Fonts (`assets/fonts`, `assets/css/fonts.css`)
 
 ### M5 – Lehrkraft-Ansicht `lehrkraft.html`
 - [x] Mehrere JSON-Dateien per Dateiauswahl oder Ablegen laden, Verarbeitung nur im Browser

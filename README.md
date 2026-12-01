@@ -49,7 +49,7 @@ Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert, im Browser (Schl�
 
 **Druckansicht:** `karten/Druck.html?karte=4` … `?karte=12` sowie `?gesamt` (mit `&alle` zusätzlich alle Karten) – erreichbar über die Links „Drucken“ in Plan, Auswertung und Gesamtauswertung.
 
-Hinweis: Die Schriften (Lato, Nunito) werden derzeit noch von Google Fonts geladen. Geplant ist, sie direkt in das Repository aufzunehmen.
+Die Schriften (Lato, Nunito, Carlito) liegen im Repository (`assets/fonts`, SIL Open Font License 1.1). Es werden keine fremden Server angesprochen.
 
 ## Lizenz
 
