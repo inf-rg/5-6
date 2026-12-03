@@ -10,6 +10,7 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 |---|---|---|---|
 | Lernkarten 1–12, Willkommen, Mein Lernprozess, Gesamtauswertung | `index.html`, `karten/*.html` | eigene Arbeit | frei |
 | Karten-Steuerung, Lernstand, SRL-Seiten | `assets/js/karten-player.js` | eigene Arbeit | frei |
+| Concept Map (Baustein, Begriffe, Lernpfad) | `assets/js/concept-map.js`, `assets/js/srl-daten.js` | eigene Arbeit | frei |
 | 3D-Modell und Simulation des Evo | `assets/js/evo-sim.js`, `evo-modell/` | eigener Nachbau | frei |
 | Nachbau der Editor-Oberfläche »Ozos Editor« (Arbeitsfläche, Menüs, Flash-Dialog, Simulation) mit eigenem Logo (Roboterkopf + Schriftzug) | in den Karten 1–3 | eigener Nachbau nach Bildschirmvorlagen; Logo eigene Gestaltung | frei; die eingebetteten Block-Grafiken siehe »Dritte« |
 | Maps »Mein Block«, »Mein Block mit Straße« | `karten/maps/Mein-Block*` | eigene Arbeit, z. T. mit KI-Unterstützung erstellt | frei |

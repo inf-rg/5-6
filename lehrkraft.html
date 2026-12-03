@@ -55,11 +55,12 @@ select{font:800 14px Nunito,Arial,sans-serif;padding:6px 8px;border-radius:8px;b
 <span style="font-weight:600">Die Schülerinnen und Schüler speichern sie über Menü ☰ → „Lernstand speichern“ oder „Sichern &amp; abmelden“.</span></label>
 <div class="err" id="err"></div>
 <div id="out" hidden>
-  <div class="tabs" id="tabs"><button data-t="ueb" class="on">Übersicht</button><button data-t="map">Map im Detail</button><button data-t="gr">Gruppe je Map</button><button data-t="ges">Vorsätze und Gesamtauswertung</button></div>
+  <div class="tabs" id="tabs"><button data-t="ueb" class="on">Übersicht</button><button data-t="map">Map im Detail</button><button data-t="gr">Gruppe je Map</button><button data-t="ges">Vorsätze und Gesamtauswertung</button><button data-t="cm">Concept Maps</button></div>
   <div class="panel" id="panel"></div>
 </div>
 </main>
 <script src="assets/js/srl-daten.js"></script>
+<script src="assets/js/concept-map.js"></script>
 <script>
 (function(){
 const D=SRLD, esc=D.esc, $=id=>document.getElementById(id);
@@ -137,11 +138,24 @@ function ges(){
   }
   return h;
 }
+/* Concept Maps: Welche Begriffe hat die Lerngruppe eingebaut und verbunden? Darunter die Karte jedes Kindes. */
+function cm(){
+  if(!window.CM)return '<div class="empty">Concept-Map-Baustein fehlt.</div>';
+  const dat=s=>(s.LS.srl&&s.LS.srl.conceptmap)||{knoten:{},kanten:[]};
+  const verb=(c,id)=>(c.kanten||[]).some(k=>k.von===id||k.nach===id);
+  let h='<table><tr><th>Begriff</th><th>Karte</th><th>eingebaut und verbunden</th><th>nur abgelegt</th><th>fehlt</th></tr>'+
+    D.BEGRIFFE.filter(b=>b.id!=='programm').map(b=>{let v=0,a=0;S.forEach(s=>{const c=dat(s);if((c.knoten||{})[b.id]){if(verb(c,b.id))v++;else a++;}});
+      return `<tr><td><b>${esc(b.wort)}</b>${b.kat?` <span class="k">${esc(b.kat)}</span>`:''}</td><td>${b.karte}</td><td>${v}</td><td>${a}</td><td>${S.length-v-a}</td></tr>`;}).join('')+'</table>';
+  for(const s of S){const c=dat(s),n=Object.keys(c.knoten||{}).length;
+    h+=`<div style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;break-inside:avoid"><h3 style="margin:0 0 6px;color:var(--deep)">${esc(s.name)} <span class="k">${n} Begriffe · ${(c.kanten||[]).length} Verbindungen</span></h3>`+
+      (n>1?`<div style="max-width:720px">${CM.svg(s.LS,{bis:12,fit:true}).replace('<svg ','<svg style="width:100%;height:auto;max-height:420px" ')}</div>`:'<div class="empty">Noch keine Concept Map.</div>')+'</div>';}
+  return h;
+}
 function render(){
   $('out').hidden=!S.length;$('print').hidden=$('clear').hidden=!S.length;
   if(!S.length)return;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  $('panel').innerHTML={ueb,map,gr,ges}[tab]();
+  $('panel').innerHTML={ueb,map,gr,ges,cm}[tab]();
 }
 /* Ereignisse */
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};

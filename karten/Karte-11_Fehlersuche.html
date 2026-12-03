@@ -364,6 +364,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 <script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/karten-player.js"></script>
+<script src="../assets/js/concept-map.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -765,6 +766,10 @@ const LS_KEY=LSX.KEY;
 let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
 try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
 const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
+/* Concept Map (assets/js/concept-map.js): Vorwissen in »Mein Lernprozess«, neue Begriffe in »Auswerten« */
+if(window.SRLD&&SRLD.pfad(THIS)&&STEPS[1]&&STEPS[1].h==='Die Aufgabe')STEPS[1].x+=' Danach kannst du sagen: »'+SRLD.pfad(THIS).kann+'«';
+if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
+  const r1=lpRender;lpRender=function(){r1();cm.lp();};const r2=awRender;awRender=function(){r2();cm.aw();};const r3=awCheck;awCheck=function(){return cm.check(r3());};}
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);
