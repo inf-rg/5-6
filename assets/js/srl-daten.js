@@ -37,9 +37,53 @@
     12: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert', 'Stoppuhr zum Vergleich'],
           risks: ['Evo verliert die Linie in Kurven', 'An einer Kreuzung falsch abgebogen', 'Timer startet zu früh oder gar nicht', 'Zu schnell eingestellt'] }
   };
+  /* Lernpfad (Programmier-Roadmap M8): Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte */
+  const ABSCHNITTE = { A: 'Einführung', B: 'Sequenz', C: 'Schleife', D: 'Sensoren', E: 'Fehler finden', F: 'Abschluss' };
+  const LERNPFAD = {
+    1: { abschnitt: 'A', stufe: '1–5', begriffe: ['block', 'stufe'], kann: 'Ich finde einen Block in der richtigen Stufe.' },
+    2: { abschnitt: 'A', stufe: '2', begriffe: ['programm', 'befehl'], kann: 'Ich baue ein Programm aus mehreren Blöcken.' },
+    3: { abschnitt: 'A', stufe: '2', begriffe: ['ueberspielen', 'kalibrieren'], kann: 'Ich spiele ein Programm auf meinen Evo.' },
+    4: { abschnitt: 'B', stufe: '2', begriffe: ['reihenfolge', 'strecke', 'drehung'], kann: 'Ich plane eine Strecke und messe sie in mm.' },
+    5: { abschnitt: 'B', stufe: '2', begriffe: ['licht', 'klang'], kann: 'Ich kombiniere Fahren, Licht und Klang.' },
+    6: { abschnitt: 'B', stufe: '2', begriffe: ['schritte'], kann: 'Ich rechne eine Strecke in Schritte um.' },
+    7: { abschnitt: 'B', stufe: '2', begriffe: ['warten'], kann: 'Ich lasse Evo an der richtigen Stelle anhalten.' },
+    8: { abschnitt: 'C', stufe: '2', begriffe: ['schleife'], kann: 'Ich fasse gleiche Schritte in einer Schleife zusammen.' },
+    9: { abschnitt: 'D', stufe: '3', begriffe: ['bedingung', 'farbsensor'], kann: 'Ich lasse Evo auf die Untergrundfarbe reagieren.' },
+    10: { abschnitt: 'D', stufe: '4', begriffe: ['abstandssensor'], kann: 'Ich steuere Evo mit meiner Hand.' },
+    11: { abschnitt: 'E', stufe: '2', begriffe: ['fehler'], kann: 'Ich finde und behebe Fehler Block für Block.' },
+    12: { abschnitt: 'F', stufe: '5', begriffe: ['linie', 'kreuzung', 'timer'], kann: 'Ich verbinde alles in einem eigenen Programm.' }
+  };
+  /* Begriffe der Concept Map; kat = Kategorie im Editor (englisch wie in OzoBlockly) */
+  const BEGRIFFE = [
+    { id: 'programm', wort: 'Programm', karte: 2, kat: '' },
+    { id: 'block', wort: 'Block', karte: 1, kat: '' },
+    { id: 'stufe', wort: 'Stufe', karte: 1, kat: '' },
+    { id: 'befehl', wort: 'Befehl', karte: 2, kat: '' },
+    { id: 'ueberspielen', wort: 'Überspielen', karte: 3, kat: '' },
+    { id: 'kalibrieren', wort: 'Kalibrieren', karte: 3, kat: '' },
+    { id: 'reihenfolge', wort: 'Reihenfolge', karte: 4, kat: '' },
+    { id: 'strecke', wort: 'Strecke', karte: 4, kat: 'Movement' },
+    { id: 'drehung', wort: 'Drehung', karte: 4, kat: 'Movement' },
+    { id: 'licht', wort: 'Licht', karte: 5, kat: 'Light Effects' },
+    { id: 'klang', wort: 'Klang', karte: 5, kat: 'Sounds' },
+    { id: 'schritte', wort: 'Schritte', karte: 6, kat: 'Movement' },
+    { id: 'warten', wort: 'Warten', karte: 7, kat: 'Timing' },
+    { id: 'schleife', wort: 'Schleife', karte: 8, kat: 'Loops' },
+    { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic' },
+    { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Sensors' },
+    { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors' },
+    { id: 'fehler', wort: 'Fehler finden', karte: 11, kat: '' },
+    { id: 'linie', wort: 'Linie folgen', karte: 12, kat: 'Line Navigation' },
+    { id: 'kreuzung', wort: 'Kreuzung', karte: 12, kat: 'Line Navigation' },
+    { id: 'timer', wort: 'Timer', karte: 12, kat: 'Timing' }
+  ];
+  /* Beschriftungen für Verbindungen (feste Auswahl, damit keine Tastatur nötig ist) */
+  const VERBINDUNGEN = ['besteht aus', 'braucht', 'steuert', 'wiederholt', 'prüft', 'gehört zu', 'hilft bei'];
   const KEY = (window.LSX && LSX.KEY) || 'inf-rg-5-6:lernstand';
   window.SRLD = {
-    CARDS, KEY,
+    CARDS, KEY, ABSCHNITTE, LERNPFAD, BEGRIFFE, VERBINDUNGEN,
+    pfad: n => LERNPFAD[n] || null,
+    begriff: id => BEGRIFFE.find(b => b.id === id) || null,
     /* Lernstand aus dem Browser-Speicher lesen */
     load() {
       try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.app === 'ozobot-lernkarten') return o; } } catch (e) {}

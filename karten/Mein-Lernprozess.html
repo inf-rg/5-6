@@ -185,6 +185,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 </div></div>
 
 <script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
+<script src="../assets/js/concept-map.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -301,6 +303,8 @@ $('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href'
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
 
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+/* Concept Map (assets/js/concept-map.js): Welche Begriffe brauche ich für die gewählte Map? */
+if(window.CM){CM.css();const cmO={ls:()=>LS,n:()=>task,save:store,rerender:()=>render(),root:''};const r0=render;render=function(){r0();CM.zyklusKnopf(cmO);};}
 addEventListener('resize',fit);fit();render();
 }
 </script>

@@ -22,7 +22,8 @@ h1{margin:0 0 2px;font-size:19pt;color:#12355b}
 .name{display:flex;gap:24px;margin:6px 0 10px;font-size:10.5pt}
 .name span{flex:1;border-bottom:1px solid #777;padding-bottom:2px}
 h2{margin:12px 0 5px;font-size:13pt;padding:3px 8px;border-radius:5px;color:#fff;break-after:avoid}
-h2.lp{background:#12355b}h2.emo{background:#943634}h2.mot{background:#215968}h2.aw{background:#2f6f3e}h2.ges{background:#f58220}
+h2.lp{background:#12355b}h2.emo{background:#943634}h2.mot{background:#215968}h2.aw{background:#2f6f3e}h2.ges{background:#f58220}h2.cm{background:#4b5d73}
+.cmbild{border:1px solid #c7d0da;border-radius:6px;padding:4px;break-inside:avoid}.cmbild svg{width:100%;height:auto;max-height:150mm;display:block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .box{border:1px solid #c7d0da;border-radius:6px;padding:6px 9px;break-inside:avoid}
 .box b{color:#12355b}
@@ -45,6 +46,7 @@ tr{break-inside:avoid}
 <div class="page" id="doc"></div>
 <script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/srl-daten.js"></script>
+<script src="../assets/js/concept-map.js"></script>
 <script>
 (function(){
 const D=SRLD, esc=D.esc, LS=D.load();
@@ -87,7 +89,17 @@ function karte(n){
     <div class="box"><h2 class="mot" style="margin:0 0 4px">Meine Motivation</h2><span class="k">Zufriedenheit</span>${stars(a.sterne)}<span class="k" style="margin-top:3px">Schwierigkeit</span>vorher ${v.schwer||'–'} · jetzt ${a.schwer||'–'}<span class="k" style="margin-top:3px">Richtig gut gelungen ist mir</span>${txt(a.gelungen)}</div>
   </div>
   <div class="box" style="margin-top:6px;border-color:#2f6f3e"><b>Reagieren – beim nächsten Mal mache ich anders:</b><br>${txt(a.vorsatz)}</div>`;
-  return h;
+  return h+cmKarte(n);
+}
+/* Concept Map: neue Begriffe und Kann-Satz der Karte, Vorwissen; im Gesamtdruck das ganze Bild */
+function cmKarte(n){
+  if(!window.CM)return '';const pf=D.pfad(n)||{},s=CM.status(LS,n),cm=((LS.srl&&LS.srl.cards&&LS.srl.cards[n])||{}).conceptmap||{};
+  return `<div class="box" style="margin-top:6px"><b>Concept Map:</b> neu in dieser Karte ${esc(s.neu.map(CM.wort).join(', '))} – ${s.fertig?'<span class="ja">eingebaut</span>':'<span class="leer">noch nicht eingebaut</span>'}`+
+    `${(cm.brauche||[]).length?`<span class="k" style="margin-top:3px">Vorher markiert (brauche ich)</span>${esc(cm.brauche.map(CM.wort).join(', '))}`:''}${pf.kann?`<span class="k" style="margin-top:3px">Kann-Satz</span>${esc(pf.kann)}`:''}</div>`;
+}
+function cmBild(){
+  if(!window.CM||!LS.srl||!LS.srl.conceptmap)return '';const c=LS.srl.conceptmap;
+  return `<h2 class="cm">Meine Concept Map</h2><div class="sub">${Object.keys(c.knoten||{}).length} Begriffe · ${(c.kanten||[]).length} Verbindungen</div><div class="cmbild">${CM.svg(LS,{bis:12,fit:true})}</div>`;
 }
 function gesamt(){
   const all=D.mapCards().map(c=>D.karte(LS,c.n)), aus=all.filter(k=>k.aw.fertig), g=(LS.srl&&LS.srl.gesamt)||{};
@@ -103,7 +115,7 @@ function gesamt(){
     <div class="box"><span class="k">Habe ich mich verbessert?</span>${g.verbessert?D.VERBESSERT[g.verbessert]:'<span class="empty">–</span>'}</div>
     <div class="box" style="grid-column:1/3"><span class="k">Wie habe ich mich verbessert?</span>${list((g.wie||[]).map(i=>D.WIE[i]))}${g.wieText?`<div style="margin-top:3px">${esc(g.wieText)}</div>`:''}</div>
   </div>
-  <div class="box" style="margin-top:6px;border-color:#f58220"><b>Für die Zukunft nehme ich mir vor:</b><br>${txt(g.vorsatz)}</div>`;
+  <div class="box" style="margin-top:6px;border-color:#f58220"><b>Für die Zukunft nehme ich mir vor:</b><br>${txt(g.vorsatz)}</div>`+cmBild();
   if(q.has('alle')) all.filter(k=>k.ziel||k.aw.fertig).forEach(k=>{h+=`<div class="pb"></div>`+head(`Karte ${k.n}: ${esc(k.title)}`,'Mein Lernprozess – Plan und Auswertung')+karte(k.n);});
   return h+foot();
 }

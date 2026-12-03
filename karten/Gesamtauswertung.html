@@ -98,6 +98,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .stage img{width:38px;height:38px}
 .ein .ft{flex:none;padding:6px 12px 10px;border-top:1px solid #e3e8ee}
 .err{display:none;color:#a0281d;font:800 12.5px Nunito,sans-serif;margin-bottom:4px}.err.on{display:block}
+.cmgo{display:flex;align-items:center;gap:6px;height:36px;margin:0 0 0 auto;padding:0 12px 0 4px;border:2px solid #12355b;border-radius:11px;background:#fff;color:#12355b;font:800 14px Nunito,sans-serif;cursor:pointer}.cmgo img{width:30px;height:30px}
 .druck{font:700 12.5px Nunito,sans-serif;color:#5b6f86;margin-bottom:5px}.druck a{color:#12355b;font-weight:800}
 .go{width:100%;height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
 .done{background:#e2f4e8;color:#1d6b38;border-radius:8px;padding:4px 8px;font:800 12.5px Nunito,sans-serif;margin-bottom:4px}
@@ -116,7 +117,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
   <nav id="cards" aria-label="Lernkarten"></nav>
   <div id="ed">
     <section class="pan ueb" aria-label="Meine Ziele im Überblick">
-      <h2><img src="../assets/srl/ziel.svg" alt="">Meine Ziele im Überblick</h2>
+      <h2><img src="../assets/srl/ziel.svg" alt="">Meine Ziele im Überblick<button type="button" class="cmgo" id="cmGo"><img src="../assets/srl/strategie.svg" alt="">Meine Concept Map</button></h2>
       <div class="sum" id="sum"></div>
       <div class="chart"><div class="ct"><span>Wie zufrieden war ich? (Sterne je Map)</span><em id="trend"></em></div><div class="bars" id="bars"></div></div>
       <div class="list" id="list"></div>
@@ -142,6 +143,8 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 </div></div>
 
 <script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
+<script src="../assets/js/concept-map.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -235,6 +238,9 @@ $('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href'
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
 
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+/* Concept Map (assets/js/concept-map.js): ganzes Bild ansehen und weiterbauen */
+if(window.CM){CM.css();$('cmGo').onclick=()=>CM.open({ls:()=>LS,n:12,modus:'ansehen',save:()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}}});}
+else $('cmGo').hidden=true;
 addEventListener('resize',fit);fit();render();
 }
 </script>

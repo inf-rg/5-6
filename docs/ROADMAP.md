@@ -72,7 +72,7 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`
 | **Versionen** | Git-Historie; Sicherungs-Builds auf Aufforderung unter `Lernkarten\Builds\Build-NNN_Datum` |
 | **iPad / Safari** | Browser-Speicher kann nach Tagen ohne Besuch gelöscht werden → JSON-Datei ist die verbindliche Sicherung |
 
-Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
+Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Lernpfad und Begriffe der Concept Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/concept-map.js` (Concept Map: Bearbeiten, Einbindung, Zeichnen für Druck und Lehrkraft), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
 
 ---
 
@@ -90,7 +90,12 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M5 Lehrkraft-Ansicht | 3 von 3 |
 | M6 Rechte und Bereitstellung | 5 von 7 |
 | M7 Qualität und Inhalte | 5 von 7 |
-| **Gesamt** | **41 von 45 (91 %)** |
+| M8 Lernpfad festschreiben | 2 von 3 |
+| M9 Concept Map als Baustein | 3 von 4 |
+| M10 Concept Map in allen Map-Karten | 4 von 4 |
+| M11 Karten 6–12 fertigstellen | 0 von 3 |
+| M12 Erprobung und nächste Einheit | 0 von 3 |
+| **Gesamt** | **50 von 62 (81 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -152,6 +157,39 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 - [x] Material und Schwierigkeiten im Plan je Map (zentral in `assets/js/srl-daten.js`)
 - [ ] Hinweis »Noch im Entwicklungsstadium!« auf den Karten 6–12 entfernen, wenn fertig
 - [x] Automatische Prüfung (absolute Pfade, tote Links, Module): `tools/pruefen.py` als GitHub Action
+
+### Programmier-Roadmap: Lernpfad und Concept Map (ab 03.12.2026)
+
+Lernpfad in sechs Abschnitten: A Einführung (Karten 1–3) · B Sequenz (4–7, Stufe 2) · C Schleife (8) · D Sensoren (9–10, Stufe 3–4) · E Fehler finden (11) · F Abschluss (12, Stufe 5). Jede Karte bringt neue Begriffe für die Concept Map und einen Kann-Satz. Die Lernenden bauen ihre Concept Map selbst: In »Mein Lernprozess« markieren sie die Begriffe, die sie für die Map brauchen (Vorwissen), in »Auswerten« bauen sie die neuen Begriffe der Karte ein und verbinden sie mit bekannten (Pflicht vor »Auswertung fertig«).
+
+Daten: `srl.conceptmap` (Knoten mit Position, Verbindungen mit Beschriftung) und `srl.cards[n].conceptmap.brauche`.
+
+#### M8 – Lernpfad festschreiben
+- [x] Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte in `assets/js/srl-daten.js` (`SRLD.LERNPFAD`, `SRLD.BEGRIFFE`)
+- [ ] Editor-Stufe jeder Karte mit `Befehle\Stufe 1–5` abgleichen
+- [x] Kann-Satz im Schritt »Die Aufgabe«, in der Concept Map beim Auswerten und in der Druckansicht
+
+#### M9 – Concept Map als Baustein
+- [x] `assets/js/concept-map.js`: Begriffe aus der Ablage legen, ziehen, verbinden, beschriften (feste Auswahl, keine Tastatur), löschen; 4:3, keine Scrollbalken
+- [x] Speichern unter `srl.conceptmap` im Lernstand, damit auch in der JSON-Datei
+- [x] Getestet in Karte 4 und 8 (Browser, 1024 × 768)
+- [ ] **Fertig, wenn:** Ein Durchlauf von Karte 4 bis 8 auf dem iPad eine Karte mit fünf verbundenen Begriffen ergibt
+
+#### M10 – Concept Map in allen Map-Karten
+- [x] »Mein Lernprozess«: Knopf »Concept Map: Was brauche ich?« (Karten 4–12 und `karten/Mein-Lernprozess.html`)
+- [x] »Auswerten«: Zeile »Concept Map« mit Stand; die Auswertung ist erst fertig, wenn die neuen Begriffe eingebaut sind
+- [x] Gesamtauswertung: Knopf »Meine Concept Map«; Druck `karten/Druck.html?gesamt` mit dem ganzen Bild, `?karte=n` mit neuen Begriffen, Vorwissen und Kann-Satz
+- [x] Lehrkraft-Ansicht: Reiter »Concept Maps« (welche Begriffe die Gruppe verbunden hat, Karte je Kind)
+
+#### M11 – Karten 6–12 fertigstellen
+- [ ] Inhalte nach dem Lernpfad, Hinweis »Noch im Entwicklungsstadium!« entfernen
+- [ ] Karte 11 als Wiederholung: Fehler aus den Abschnitten B bis D
+- [ ] Erprobung mit echtem Evo und Musterlösungen (nur lokal)
+
+#### M12 – Erprobung und nächste Einheit
+- [ ] Erprobung in einer Lerngruppe, Rückmeldung zu Concept Map und Zeitbedarf
+- [ ] Sicherungs-Build anlegen
+- [ ] Ausblick: zweite Einheit mit eigener Problemfrage in Stufe 4–5 (Variablen, Funktionen)
 
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)
