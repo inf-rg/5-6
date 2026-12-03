@@ -293,7 +293,7 @@ $('task').onchange=e=>{task=+e.target.value;render();};
 const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function renderCards(msg){
   $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
-    '<a href="#" class="cur"><span class="n"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    '<a href="#" class="cur"><span class="n"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a><a href="Concept-Map.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/strategie.svg" width="24" height="24" alt=""></span><span class="tt">Meine Concept Map</span></a>'+
     CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
     '<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.svg" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
     `<div class="lsinfo">${msg||'Deine Eingaben werden mit »Lernstand speichern« in jeder Karte gesichert.'}</div>`;}

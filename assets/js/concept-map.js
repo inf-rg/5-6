@@ -208,7 +208,7 @@ function open(opts) {
   fl.addEventListener('pointerup', ende); fl.addEventListener('pointercancel', ende);
   ov.addEventListener('click', ev => {
     const c = daten(LS()); let b;
-    if (ev.target === ov || ev.target.closest('#cmX')) { close(); return; }
+    if ((ev.target === ov && !opts.fest) || ev.target.closest('#cmX')) { close(); return; }
     if (b = ev.target.closest('[data-tool]')) { tool = b.dataset.tool; sel = null; offen = null; selKante = null; render(); return; }
     if (b = ev.target.closest('[data-add]')) { const id = b.dataset.add; c.knoten[id] = freierPlatz(id); if (tool === 'verbinden' && neu.includes(id)) sel = id; save(); render(); return; }
     if (b = ev.target.closest('[data-wort]')) { if (offen) c.kanten.push({ von: offen.von, nach: offen.nach, wort: b.dataset.wort }); offen = null; save(); render(); return; }
@@ -216,11 +216,20 @@ function open(opts) {
     if (b = ev.target.closest('[data-weg="kante"]')) { c.kanten.splice(selKante, 1); selKante = null; save(); render(); return; }
     if (b = ev.target.closest('[data-weg="knoten"]')) { const id = sel; delete c.knoten[id]; c.kanten = c.kanten.filter(k => k.von !== id && k.nach !== id); sel = null; save(); render(); return; }
   });
+  ov._fest = !!opts.fest;
   ov._close = () => { try { opts.close && opts.close(); } catch (e) {} };
   render();
 }
 function close(still) { const o = $('cmOv'); if (!o) return; const f = o._close; o.remove(); ov = null; if (!still && f) f(); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cmOv')) close(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('cmOv') && !$('cmOv')._fest) close(); });
+/* Menüeintrag »Meine Concept Map«: in einer Map-Karte öffnet sich das Fenster direkt, sonst die Seite karten/Concept-Map.html */
+let ctx = null;
+document.addEventListener('click', ev => {
+  const a = ev.target.closest && ev.target.closest('a[data-cm]'); if (!a || !ctx) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const m = $('cards'), b = $('burger'); if (m) m.classList.remove('open'); if (b) b.classList.remove('open');
+  open({ ls: ctx.ls, n: ctx.n(), modus: 'ansehen', save: ctx.save, assets: ctx.assets, close: ctx.rerender });
+}, true);
 
 /* ---------- Einbindung: »Mein Lernprozess« (Vorwissen) ---------- */
 /* o: { ls, n: () => Kartennummer, save, rerender, assets, root: '#lp' } */
@@ -249,6 +258,7 @@ function auswertZeile(o) {
    und hängt cm.lp() an lpRender, cm.aw() an awRender und cm.check(ok) an awCheck. */
 function karte(o) {
   css(); const n = o.n, oo = Object.assign({ assets: '../assets/srl/' }, o, { n: () => n });
+  ctx = oo;
   return {
     lp() { zyklusKnopf(Object.assign({ root: '#lp' }, oo)); },
     aw() { auswertZeile(oo); },
