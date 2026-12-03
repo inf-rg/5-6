@@ -65,20 +65,20 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`
 | Thema | Festlegung |
 |---|---|
 | **Lizenz** | CC BY-NC-SA 4.0 für alle eigenen Inhalte (`LICENSE`, `docs/rechte.md`) |
-| **Rechte Dritter** | Block-Grafiken aus dem OzoBlockly-Editor (Karten 1–3) ungeklärt → Freigabe bei Ozobot anfragen oder eigene Blöcke zeichnen. Editor-Nachbau heißt »Ozos Editor« mit eigenem Logo. SRL-Plakatsymbole: vom SRL-Team freigegeben. |
+| **Rechte Dritter** | Block-Grafiken aus dem OzoBlockly-Editor (Karten 1–3) ungeklärt → Freigabe bei Ozobot anfragen oder eigene Blöcke zeichnen. Editor-Nachbau heißt »Ozos Editor« mit eigenem Logo. SRL-Symbole: eigener Mondrian-Satz (`assets/srl/*.svg`) statt der Plakatsymbole. |
 | **Schülerdaten** | nur auf dem Gerät, kein Upload; Abgabe der JSON-Datei über schulische Wege |
 | **Lösungen** | Musterlösungen nur lokal (`Lernkarten\Maps`), nicht im Repository |
 | **Technik** | statische HTML-Dateien, nur relative Pfade, klassische `<script>`-Dateien, kein Build-Schritt; läuft über Pages und lokal per `file://` |
 | **Versionen** | Git-Historie; Sicherungs-Builds auf Aufforderung unter `Lernkarten\Builds\Build-NNN_Datum` |
 | **iPad / Safari** | Browser-Speicher kann nach Tagen ohne Besuch gelöscht werden → JSON-Datei ist die verbindliche Sicherung |
 
-Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (Poster-Symbole). Prüfung: `tools/pruefen.py` (GitHub Action).
+Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
 
 ---
 
 ## Teil C – Roadmap
 
-### Stand am 01.12.2026
+### Stand am 03.12.2026
 
 | Meilenstein | erledigt |
 |---|---|
@@ -88,9 +88,9 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M3 Gesamtauswertung | 4 von 4 |
 | M4 Lernstand und Datenschutz | 7 von 7 |
 | M5 Lehrkraft-Ansicht | 3 von 3 |
-| M6 Rechte und Bereitstellung | 4 von 6 |
+| M6 Rechte und Bereitstellung | 5 von 7 |
 | M7 Qualität und Inhalte | 5 von 7 |
-| **Gesamt** | **40 von 44 (91 %)** |
+| **Gesamt** | **41 von 45 (91 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -141,6 +141,7 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 - [x] Rechteliste aktuell (OzoBlockly-Blöcke als ungeklärt markiert)
 - [ ] Freigabe der Block-Grafiken bei Ozobot anfragen – oder eigene Blöcke zeichnen (Karten 1–3)
 - [x] Freigabe der SRL-Plakatsymbole durch das SRL-Team (Dezember 2026)
+- [x] Plakatsymbole durch eigene SRL-Symbole im Mondrian-Stil ersetzt (SVG, 03.12.2026)
 - [ ] Bereitstellungsweg festlegen: öffentliche Pages oder privates Repository + Schulplattform (LMS/Teams)
 
 ### M7 – Qualität und Inhalte
