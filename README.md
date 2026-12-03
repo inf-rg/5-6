@@ -59,4 +59,4 @@ Die Schriften (Lato, Nunito, Carlito) liegen im Repository (`assets/fonts`, SIL 
 - **Weitergabe nur kostenlos** (nicht kommerziell) und **unter gleichen Bedingungen** – auch Bearbeitungen bleiben frei.
 - **Namensnennung:** »OzoBlockly-Lernkarten« von Carsten Reinhardt, Rhein-Gymnasium Köln, https://github.com/inf-rg/5-6, CC BY-NC-SA 4.0
 
-Ausnahmen (SRL-Plakatsymbole, Marken von Ozobot) stehen in [docs/rechte.md](docs/rechte.md). Lizenztext: [LICENSE](LICENSE).
+Ausnahmen (Marken und Block-Grafiken von Ozobot) stehen in [docs/rechte.md](docs/rechte.md). Lizenztext: [LICENSE](LICENSE).

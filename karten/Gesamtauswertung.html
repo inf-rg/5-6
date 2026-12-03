@@ -116,13 +116,13 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
   <nav id="cards" aria-label="Lernkarten"></nav>
   <div id="ed">
     <section class="pan ueb" aria-label="Meine Ziele im Überblick">
-      <h2><img src="../assets/srl/ziel.png" alt="">Meine Ziele im Überblick</h2>
+      <h2><img src="../assets/srl/ziel.svg" alt="">Meine Ziele im Überblick</h2>
       <div class="sum" id="sum"></div>
       <div class="chart"><div class="ct"><span>Wie zufrieden war ich? (Sterne je Map)</span><em id="trend"></em></div><div class="bars" id="bars"></div></div>
       <div class="list" id="list"></div>
     </section>
     <section class="pan ein" aria-label="Meine Gesamteinschätzung">
-      <h2><img src="../assets/srl/ueberpruefen.png" alt="">Meine Gesamteinschätzung</h2>
+      <h2><img src="../assets/srl/ueberpruefen.svg" alt="">Meine Gesamteinschätzung</h2>
       <div class="sc">
         <div class="q">Hat alles so geklappt?</div>
         <div class="seg" id="geklappt"></div>
@@ -132,7 +132,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
         <div class="q">Wie habe ich mich verbessert?<small>Tippe an, was stimmt.</small></div>
         <div class="chips" id="wie"></div>
         <textarea id="wieText" rows="2" maxlength="300" placeholder="Ich merke das daran, dass …"></textarea>
-        <div class="stage"><img src="../assets/srl/reagieren.png" alt="">Für die Zukunft</div>
+        <div class="stage"><img src="../assets/srl/reagieren.svg" alt="">Für die Zukunft</div>
         <div class="q">Was nehme ich mir für die Zukunft vor?<small>Schau dir deine Vorsätze links noch einmal an.</small></div>
         <textarea id="vorsatz" rows="3" maxlength="300" placeholder="In Zukunft will ich …"></textarea>
       </div>
@@ -225,9 +225,9 @@ $('ed').addEventListener('input',ev=>{const g=G(),t=ev.target;if(!['geklapptText
 const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function renderCards(msg){
   $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
-    '<a href="Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    '<a href="Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
     CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
-    '<a href="#" class="cur"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
+    '<a href="#" class="cur"><span class="n" style="background:none"><img src="../assets/srl/reagieren.svg" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
     `<div class="lsinfo">${msg||'Deine Eingaben werden mit »Lernstand speichern« in jeder Karte gesichert.'}</div>`;}
 function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
 $('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};

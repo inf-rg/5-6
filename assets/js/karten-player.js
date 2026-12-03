@@ -298,7 +298,7 @@ function srlOpen(kind) {
       <textarea data-f="nachher" rows="2" maxlength="300" ${done ? '' : 'disabled placeholder="Das beantwortest du, wenn du mit der Karte fertig bist."'}>${escH(m.nachher)}</textarea></div></div>`;
     body = col('uninteressant', P.a) + col('schwer', P.b);
   }
-  el.innerHTML = `<div class="sheet"><img class="ico" src="${srlBase()}${P.icon}.png" alt=""><div class="hdr">${P.titel}${back}</div><div class="cols">${body}</div><div class="ft" id="kpSrlSaved">Deine Antworten werden in deinem Lernstand gespeichert.</div></div>`;
+  el.innerHTML = `<div class="sheet"><img class="ico" src="${srlBase()}${P.icon}.svg" alt=""><div class="hdr">${P.titel}${back}</div><div class="cols">${body}</div><div class="ft" id="kpSrlSaved">Deine Antworten werden in deinem Lernstand gespeichert.</div></div>`;
   ($('stage') || document.body).appendChild(el);
   const saved = () => { cfg.save && cfg.save(); const f = $('kpSrlSaved'); if (f) f.textContent = 'Gespeichert ✓ ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); srlMarks(); };
   el.addEventListener('input', ev => { const t = ev.target, D = srlData(); if (!D) return;
@@ -320,7 +320,7 @@ function srlRefresh() { const b = $('kpLP'); if (!b) return; const on = !!(cfg.s
 function srlButtons() {
   const top = document.querySelector('.top'), dots = $('dots'); if (!top || $('kpLP') || !cfg.srlShow) return;
   const w = document.createElement('div'); w.className = 'kp-srlbtns';
-  w.innerHTML = `<button type="button" id="kpLP" hidden aria-label="Zurück zu Mein Lernprozess und Plan" title="Mein Lernprozess &amp; Plan"><img src="${srlBase()}ziel.png" alt=""><span>Mein Plan</span></button>`;
+  w.innerHTML = `<button type="button" id="kpLP" hidden aria-label="Zurück zu Mein Lernprozess und Plan" title="Mein Lernprozess &amp; Plan"><img src="${srlBase()}ziel.svg" alt=""><span>Mein Plan</span></button>`;
   top.insertBefore(w, dots || top.querySelector('.nav'));
   $('kpLP').onclick = () => cfg.srlGo && cfg.srlGo();
   setTimeout(srlRefresh, 400);

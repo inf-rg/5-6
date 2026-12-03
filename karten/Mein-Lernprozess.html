@@ -136,7 +136,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
     <!-- links: Meine Emotionen steuern -->
     <div class="flywrap" id="fly" hidden></div>
     <section class="side emo" aria-label="Meine Emotionen steuern">
-      <img class="pico" src="../assets/srl/emotionen.png" alt="">
+      <img class="pico" src="../assets/srl/emotionen.svg" alt="">
       <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M8 68 C18 30 40 16 78 18" fill="none" stroke="#943634" stroke-width="14" stroke-linecap="butt"/><path d="M74 2 L106 19 L76 36 Z" fill="#943634"/></svg>
       <h2>Meine Emotionen steuern</h2>
       <div class="body">
@@ -153,7 +153,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       <h2>MEIN LERNPROZESS</h2>
       <label class="for">Für welche Aufgabe? <select id="task"></select></label>
       <div class="stage1">
-        <img src="../assets/srl/ziel.png" alt="Ziel setzen">
+        <img src="../assets/srl/ziel.svg" alt="Ziel setzen">
         <div><b>Ziel setzen</b><small>(gute Ziele sind: individuell, in Teilziele einteilbar, realistisch, nicht zu leicht)</small></div>
       </div>
       <textarea id="ziel" rows="2" maxlength="300" placeholder="Mein Ziel: Ich möchte …"></textarea>
@@ -161,16 +161,16 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       <div class="teil" id="teil"></div>
       <div class="check" id="check"></div>
       <div class="cycle" aria-hidden="true">
-        <span><img src="../assets/srl/strategie.png" alt="">Lernstrategie anwenden</span>
-        <span><img src="../assets/srl/ueberpruefen.png" alt="">Überprüfen</span>
-        <span><img src="../assets/srl/reagieren.png" alt="">Reagieren</span>
+        <span><img src="../assets/srl/strategie.svg" alt="">Lernstrategie anwenden</span>
+        <span><img src="../assets/srl/ueberpruefen.svg" alt="">Überprüfen</span>
+        <span><img src="../assets/srl/reagieren.svg" alt="">Reagieren</span>
       </div>
       <button type="button" class="go" id="goBtn">Ziel gesetzt – los geht's ›</button>
     </section>
 
     <!-- rechts: Meine Motivation steuern -->
     <section class="side mot" aria-label="Meine Motivation steuern">
-      <img class="pico" src="../assets/srl/motivation.png" alt="">
+      <img class="pico" src="../assets/srl/motivation.svg" alt="">
       <svg class="arrow" viewBox="0 0 110 70" aria-hidden="true"><path d="M102 68 C92 30 70 16 32 18" fill="none" stroke="#215968" stroke-width="14"/><path d="M36 2 L4 19 L34 36 Z" fill="#215968"/></svg>
       <h2>Meine Motivation steuern</h2>
       <div class="body">
@@ -291,9 +291,9 @@ $('task').onchange=e=>{task=+e.target.value;render();};
 const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 function renderCards(msg){
   $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
-    '<a href="#" class="cur"><span class="n"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    '<a href="#" class="cur"><span class="n"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
     CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
-    '<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
+    '<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.svg" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
     `<div class="lsinfo">${msg||'Deine Eingaben werden mit »Lernstand speichern« in jeder Karte gesichert.'}</div>`;}
 function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
 $('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};

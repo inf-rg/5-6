@@ -1,6 +1,6 @@
 # Rechte und Herkunft der Inhalte
 
-Stand: 01.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (siehe `LICENSE`)
+Stand: 03.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (siehe `LICENSE`)
 
 Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bearbeitbar, Weitergabe nur kostenlos und unter gleichen Bedingungen. Inhalte Dritter stehen unten mit ihrem eigenen Status.
 
@@ -15,12 +15,12 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 | Maps »Mein Block«, »Mein Block mit Straße« | `karten/maps/Mein-Block*` | eigene Arbeit, z. T. mit KI-Unterstützung erstellt | frei |
 | Arbeitskarten-Maps AK2–AK6 | `karten/maps/AK*` | eigene Arbeit | frei |
 | Konzept und Roadmap | `docs/` | eigene Arbeit | frei |
+| SRL-Symbole im Mondrian-Stil (Ziel setzen, Lernstrategie, Überprüfen, Reagieren, Emotionen, Motivation) | `assets/srl/*.svg` | eigene Gestaltung (Dezember 2026), ersetzen die Plakatsymbole des SRL-Teams | frei |
 
 ## Inhalte Dritter
 
 | Inhalt | Ort | Rechteinhaber | Status |
 |---|---|---|---|
-| SRL-Plakatsymbole (Ziel, Strategie, Überprüfen, Reagieren, Emotionen, Motivation) | `assets/srl/*.png` | SRL-Team, Rhein-Gymnasium Köln | **freigegeben** (Dezember 2026) für die Verwendung in den Lernkarten – Rechte verbleiben beim SRL-Team, nicht von der CC-Lizenz erfasst |
 | Namen und Marken »Ozobot«, »Evo«, »OzoBlockly« | überall im Text | Ozo Edu, Inc. (früher Evollve, Inc.) | Marken; nur beschreibende Nennung, keine Logos |
 | Block-Grafiken aus dem OzoBlockly-Editor (exportierte SVG-Blöcke mit 172 eingebetteten Symbolen) | Karten 1–3 | Ozo Edu, Inc.; Blockform aus Google Blockly (Apache 2.0) | **ungeklärt** – laut Nutzungsbedingungen von Ozobot ist Veröffentlichung ohne schriftliche Zustimmung nicht erlaubt. Nicht von der CC-Lizenz erfasst. Freigabe bei Ozobot anfragen oder durch eigene Grafiken ersetzen (siehe Recherche 01.12.2026). |
 | Schriften Lato, Nunito, Carlito | `assets/fonts/` (lokal, auf Latein reduziert), Lizenztexte `assets/fonts/OFL-*.txt` | jeweilige Urheber | SIL Open Font License 1.1 |
