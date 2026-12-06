@@ -42,6 +42,7 @@ Ziel aus Schritt 3 (änderbar) · Material (Evo-Nummer) · geschätzte Zeit · m
 - **Mitte – Überprüfen:** Ziel und Teilziele ja / teils / nein, Selbsttest-Ergebnis, geplante gegen gebrauchte Zeit, Ursachen (die im Plan vorhergesehenen Schwierigkeiten sind markiert). **Reagieren:** »Was mache ich beim nächsten Mal anders?« – der Vorsatz erscheint in der nächsten Map-Karte.
 - **Links – Emotionen:** Gefühl jetzt gegen vorher; Erleben beim Arbeiten (z. B. »Ich kam nicht weiter«) mit Flyover »Was hat dir geholfen?«.
 - **Rechts – Motivation:** Zufriedenheit (Sterne), Schwierigkeit jetzt gegen vorher, »Was ist mir richtig gut gelungen?«.
+- **Reflexion im Team** (Pflicht, `assets/js/reflexion.js`): erst »Allein« (Beteiligung 1–5 mit Folgefrage, eigenes Verstehen, Strategie, Frage der Karte), dann »Im Team« (Partnername und Einschätzung, Rollen, Ergänzung der Erklärung, Frage der Karte, Vereinbarung). Die Vereinbarung erscheint in der nächsten Karte unter dem Vorsatz.
 
 ### Abschluss: Gesamtauswertung
 `karten/Gesamtauswertung.html`, erreichbar über das Menü und am Ende von Karte 12. Links Überblick über alle Map-Ziele (Erreichung, Teilziele, Sterne mit Verlauf, Schwierigkeit vorher → nachher, Vorsätze). Rechts Gesamteinschätzung: Hat alles so geklappt? Habe ich mich verbessert? Wie? Was nehme ich mir für die Zukunft vor?
@@ -72,7 +73,7 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`
 | **Versionen** | Git-Historie; Sicherungs-Builds auf Aufforderung unter `Lernkarten\Builds\Build-NNN_Datum` |
 | **iPad / Safari** | Browser-Speicher kann nach Tagen ohne Besuch gelöscht werden → JSON-Datei ist die verbindliche Sicherung |
 
-Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Lernpfad und Begriffe der Concept Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/concept-map.js` (Concept Map: Bearbeiten, Einbindung, Zeichnen für Druck und Lehrkraft), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
+Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Lernpfad und Begriffe der Concept Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/concept-map.js` (Concept Map: Bearbeiten, Einbindung, Zeichnen für Druck und Lehrkraft), `assets/js/reflexion.js` (Reflexion im Team: Formular, Pflicht, Vereinbarung, Rollen-Hinweis), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
 
 ---
 
@@ -96,12 +97,12 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M11 Karten 6–12 fertigstellen | 0 von 3 |
 | M12 Erprobung und nächste Einheit | 0 von 3 |
 | M13 Konzeptdaten hinterlegen | 9 von 9 |
-| M14 Reflexion im Team | 0 von 9 |
+| M14 Reflexion im Team | 10 von 10 |
 | M15 Concept Map nach dem Konzept | 0 von 6 |
 | M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 0 von 3 |
 | M17 Kartenspezifische Teile | 0 von 6 |
 | M18 Abgleich und Erprobung | 0 von 4 |
-| **Gesamt** | **59 von 99 (60 %)** |
+| **Gesamt** | **69 von 100 (69 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -199,7 +200,7 @@ Daten: `srl.conceptmap` (Knoten mit Position, Verbindungen mit Beschriftung) und
 
 ### Programmier-Roadmap: Reflexion und Concept Map nach dem Konzept (ab 06.12.2026)
 
-Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen, Vorwissen-Knoten, Äste, Verbindungswörter, Reflexion im Zweierteam). Festlegungen (06.12.2026): **ein Lernstand pro Person**; **Freitext in jeder Bearbeitungsstufe der Concept Map**; **die Concept Map bleibt Pflicht** vor »Auswertung fertig«; **Vorhersage** in der Reflexion von Karte 7 als genehmigte Ausnahme. Den Teil »Individuum« füllt jede Person allein auf dem eigenen Gerät aus, den Teil »Team« nach dem Gespräch mit der Partnerin oder dem Partner.
+Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen, Vorwissen-Knoten, Äste, Verbindungswörter, Reflexion im Zweierteam). Festlegungen (06.12.2026): **ein Lernstand pro Person**; **Freitext in jeder Bearbeitungsstufe der Concept Map**; **die Concept Map und die Reflexion sind Pflicht** vor »Auswertung fertig«; **Vorhersage** in der Reflexion von Karte 7 als genehmigte Ausnahme. Den Teil »Individuum« füllt jede Person allein auf dem eigenen Gerät aus, den Teil »Team« nach dem Gespräch mit der Partnerin oder dem Partner.
 
 #### M13 – Konzeptdaten hinterlegen (`assets/js/srl-daten.js`)
 - [x] `LERNPFAD[n].leitfrage` (planen, auswerten) für die Karten 4–12
@@ -213,15 +214,16 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Karte 10: Stufe 3–4, neuer Pflicht-Begriff »Wiederhole, bis …«
 
 #### M14 – Reflexion im Team als Baustein (`assets/js/reflexion.js`, Schritt »Auswerten«)
-- [ ] Teil »Individuum« allein auf dem eigenen Gerät
-- [ ] Beteiligungsskala 1–5 mit der Folgefrage je Wert
-- [ ] Eigenes Verstehen und Strategie
-- [ ] Teil »Team«: Partnername, dessen Skalenwert, Rollen mit Wechsel, eine Vereinbarung
-- [ ] Zusatzfrage der Karte (`LERNPFAD[n].reflexion`)
-- [ ] Kurzfassung (Skala, eine Folgefrage, Vereinbarung) per Schalter
-- [ ] Vereinbarung in »Mein Lernprozess« der nächsten Karte
-- [ ] Hinweis »Rollen nach jedem Test wechseln« im Testschritt
-- [ ] Daten: `srl.cards[n].reflexion = { individuum, team }`, Partnername im Lernstand
+- [x] Teil »Individuum« allein auf dem eigenen Gerät
+- [x] Beteiligungsskala 1–5 mit der Folgefrage je Wert
+- [x] Eigenes Verstehen und Strategie
+- [x] Teil »Team«: Partnername, dessen Skalenwert, Rollen mit Wechsel, eine Vereinbarung
+- [x] Zusatzfrage der Karte (`LERNPFAD[n].reflexion`)
+- [x] Kurzfassung (Skala, eine Folgefrage, Vereinbarung): Lehrkraft öffnet auf dem Gerät einmal eine Karte mit `?reflexion=kurz` (`?reflexion=voll` schaltet zurück)
+- [x] Vereinbarung in »Mein Lernprozess« der nächsten Karte
+- [x] Hinweis »Rollen nach jedem Test wechseln« im Testschritt
+- [x] Daten: `srl.cards[n].reflexion = { individuum, team, kurz, fertig }`, Partnername im Lernstand (`partner`)
+- [x] Pflicht: »Auswertung fertig« erst nach »Reflexion fertig«
 
 #### M15 – Concept Map nach dem Konzept (`assets/js/concept-map.js`)
 - [ ] Leitfragen in den Dialogen »Vorwissen« und »Auswerten«
