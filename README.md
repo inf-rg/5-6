@@ -46,7 +46,7 @@ Alle Karten nutzen dieselbe Steuerung (`assets/js/karten-player.js`):
 
 Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert, im Browser (Schlüssel mit dem Präfix `inf-rg-5-6:`) und auf Wunsch als JSON-Datei (Menü ☰ → „Lernstand speichern“). Es werden keine Daten an einen Server übertragen. Auf geteilten iPads: Menü ☰ → „Sichern & abmelden“. Ausführlich: [datenschutz.html](datenschutz.html).
 
-**Lehrkraft-Ansicht:** [lehrkraft.html](lehrkraft.html) liest mehrere abgegebene Lernstands-Dateien und zeigt die Lerngruppe im Überblick (Zielerreichung, Zeit, Emotion und Motivation vorher/nachher, Vorsätze). Die Dateien werden nur im Browser gelesen, nichts wird gespeichert oder hochgeladen.
+**Lehrkraft-Ansicht:** [lehrkraft.html](lehrkraft.html) liest mehrere abgegebene Lernstands-Dateien und zeigt die Lerngruppe im Überblick (Zielerreichung, Zeit, Emotion und Motivation vorher/nachher, Vorsätze, Concept Maps und Zusammenarbeit: Beteiligung je Map, abgeglichen mit der Datei der Partnerin oder des Partners). Die Dateien werden nur im Browser gelesen, nichts wird gespeichert oder hochgeladen.
 
 **Druckansicht:** `karten/Druck.html?karte=4` … `?karte=12` sowie `?gesamt` (mit `&alle` zusätzlich alle Karten) – erreichbar über die Links „Drucken“ in Plan, Auswertung und Gesamtauswertung.
 
