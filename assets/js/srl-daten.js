@@ -225,6 +225,28 @@
     VERBESSERT: { deutlich: 'Ja, deutlich', etwas: 'Ja, etwas', kaum: 'Kaum', nein: 'Nein' },
     WIE: ['Ich setze mir genauere Ziele.', 'Ich zerlege Aufgaben in Teilziele.', 'Ich plane besser.', 'Ich schätze die Zeit besser ein.', 'Ich teste genauer.', 'Ich finde Fehler schneller.', 'Ich programmiere sicherer.', 'Ich gebe nicht so schnell auf.', 'Ich lasse mich weniger ablenken.'],
     esc: t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'),
+    /* Auszug der Reflexion im Team einer Map-Karte (für Druck, Lehrkraft-Ansicht, Gesamtauswertung) */
+    reflexion(LS, n) {
+      const r = (LS.srl && LS.srl.cards && LS.srl.cards[n] && LS.srl.cards[n].reflexion) || null;
+      if (!r) return { vorhanden: false, fertig: false };
+      const i = r.individuum || {}, t = r.team || {}, Q = REFLEXION, kf = (LERNPFAD[n] || {}).reflexion || {};
+      const fr = i.beteiligung ? Q.individuum.beteiligung.folge[i.beteiligung] : [];
+      const tx = v => (v || '').trim();
+      return {
+        vorhanden: true, fertig: !!r.fertig, am: r.fertigAm || null, kurz: !!r.kurz,
+        bet: i.beteiligung || 0, betText: i.beteiligung ? Q.individuum.beteiligung.skala[i.beteiligung - 1] : '',
+        folge: fr.map((q, k) => ({ q, a: tx((i.folge || [])[k]) })).filter(x => x.a),
+        verstehen: tx(i.verstehen), unklar: tx(i.unklar),
+        strategie: (i.strategie || []).map(k => Q.individuum.strategie.optionen[k]).filter(Boolean), wieder: i.wieder || '',
+        karteI: { q: kf.individuum || '', a: tx(i.karte) },
+        partner: tx(t.partner), partnerWert: t.partnerWert || 0,
+        passt: i.beteiligung && t.partnerWert ? i.beteiligung + t.partnerWert === 6 : null, abweichung: tx(t.abweichung),
+        rollen: Q.team.rollen.optionen.map((ro, k) => ({ rolle: ro, wer: (t.rollen || {})[k] || '' })).filter(x => x.wer),
+        gewechselt: t.gewechselt || '', naechste: tx(t.naechste), ergaenzung: tx(t.ergaenzung),
+        karteT: { q: kf.team || '', a: tx(t.karte) }, vereinbarung: tx(t.vereinbarung)
+      };
+    },
+    WER: { ich: 'ich', partner: 'Partner/in', beide: 'beide' },
     /* Auszug aller SRL-Angaben einer Map-Karte aus einem Lernstand */
     karte(LS, n) {
       const s = (LS.srl && LS.srl.cards && LS.srl.cards[n]) || {};

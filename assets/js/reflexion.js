@@ -187,6 +187,14 @@ function open(opts) {
     } else rr = `<div class="rf-hinweis">Kurzfassung: Heute genügen die Skala, eine Folgefrage und eure Vereinbarung im Teil »Im Team«.</div>`;
     return `<div class="rf-col">${l}</div><div class="rf-col">${rr}</div>`;
   }
+  /* Karte 12 fragt nach der Entwicklung seit Karte 4: bisherige Beteiligung und Vereinbarungen zeigen */
+  function verlauf() {
+    if (n !== 12 || !SRLD.reflexion) return '';
+    const rs = SRLD.mapCards().filter(c => c.n < n).map(c => [c.n, SRLD.reflexion(LS(), c.n)]).filter(([, x]) => x.vorhanden);
+    if (!rs.length) return '';
+    return '<div class="rf-hinweis"><b>Bisher:</b> Beteiligung ' + rs.map(([k, x]) => `K${k}: ${x.bet || '–'}`).join(' · ')
+      + rs.filter(([, x]) => x.vereinbarung).map(([k, x]) => `<br>K${k}: ${esc(x.vereinbarung)}`).join('') + '</div>';
+  }
   function seiteTeam(r) {
     const i = r.individuum, t = r.team, T = Q.team;
     let l = `<h3>Mit wem habt ihr gearbeitet?</h3><input type="text" id="rf_partner" maxlength="40" placeholder="Name meiner Partnerin oder meines Partners" value="${esc(t.partner || '')}">`;
@@ -208,7 +216,7 @@ function open(opts) {
       rr += `<h3>Erklärung ergänzen</h3><div class="rf-hinweis">${esc(T.partner)}</div>`
         + (voll(i.verstehen) ? `<div class="rf-q"><small>Meine Erklärung:</small>${esc(i.verstehen)}</div>` : '')
         + feld('rf_ergaenzung', t.ergaenzung, 'Ergänzung oder Korrektur: …', 2)
-        + (kf.team ? `<h3>Frage zu dieser Karte</h3><div class="rf-q">${esc(kf.team)}</div>` + feld('rf_karteT', t.karte, '', 2) : '');
+        + (kf.team ? `<h3>Frage zu dieser Karte</h3><div class="rf-q">${esc(kf.team)}</div>` + verlauf() + feld('rf_karteT', t.karte, '', 2) : '');
     }
     rr += `<h3>Unsere Vereinbarung</h3><div class="rf-q">${esc(T.vereinbarung)}<small>Sie erscheint in der nächsten Karte wieder.</small></div>` + feld('rf_vereinb', t.vereinbarung, 'Wir achten darauf, dass …', 2)
       + `<div class="rf-hinweis">${esc(Q.regel)}</div>`;

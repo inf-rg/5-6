@@ -78,6 +78,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .it .meta{grid-column:2/4;display:flex;gap:10px;flex-wrap:wrap;font:700 12.5px Nunito,sans-serif;color:#5b6f86}
 .it .meta .st{color:#b38f0c;letter-spacing:1px}
 .it .vs{grid-column:2/4;font:700 12.5px/1.25 Nunito,sans-serif;color:#1d4d3a;background:#e8f3ee;border-radius:6px;padding:2px 7px}
+.it .vs.vb{color:#3d2a66;background:#efeafa}
 .badge{grid-row:1;grid-column:3;border-radius:8px;padding:2px 9px;font:900 12.5px Nunito,sans-serif;white-space:nowrap}
 .badge.ja{background:#2f9e55;color:#fff}.badge.teils{background:#e3b81f;color:#3b2c00}.badge.nein{background:#c0392b;color:#fff}.badge.offen{background:#dfe5ec;color:#5b6f86}
 .ein .sc{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 12px;display:flex;flex-direction:column;gap:6px}
@@ -181,7 +182,7 @@ function store(){G().am=new Date().toISOString();try{localStorage.setItem(LS_KEY
 function info(c){const d=(LS.srl&&LS.srl.cards&&LS.srl.cards[c.n])||{},z=d.ziel||{},a=d.auswertung||{},e=a.ergebnis||{};
   const tz=(z.teilziele||[]).map((t,i)=>[t,i]).filter(([t])=>t&&t.trim());
   return {z:(z.text||'').trim(),tz,tzJa:tz.filter(([,i])=>e[i]==='ja').length,erg:e.ziel||'',sterne:a.sterne||0,
-    sv:(d.einschaetzung||{}).schwierigkeit||0,sn:a.schwierigkeit||0,vors:(a.vorsatz||'').trim(),fertig:!!a.fertig,done:!!(LS.cards[c.n]&&LS.cards[c.n].done)};}
+    sv:(d.einschaetzung||{}).schwierigkeit||0,sn:a.schwierigkeit||0,vors:(a.vorsatz||'').trim(),rf:window.SRLD&&SRLD.reflexion?SRLD.reflexion(LS,c.n):{},fertig:!!a.fertig,done:!!(LS.cards[c.n]&&LS.cards[c.n].done)};}
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
 const f1=x=>x.toFixed(1).replace('.',',');
 
@@ -198,11 +199,12 @@ function render(){
     if(i.tz.length)meta.push(`Teilziele erreicht: ${i.tzJa} von ${i.tz.length}`);
     if(i.sterne)meta.push(`<span class="st">${'★'.repeat(i.sterne)}${'☆'.repeat(5-i.sterne)}</span>`);
     if(i.sv&&i.sn)meta.push(`Schwierigkeit: vorher ${i.sv} → danach ${i.sn}`);
+    if(i.rf.bet)meta.push(`<span title="${esc(i.rf.betText)}">Beteiligung: ${i.rf.bet}</span>`);
     return `<div class="it${i.fertig?'':' offen'}"><a class="nr" href="${c.url}" target="_top" title="Karte ${c.n} öffnen">${c.n}</a>
       <div class="tt"><a href="${c.url}" target="_top">${c.title}</a></div><span class="badge ${b}">${i.fertig?(ERG[i.erg]||'ausgewertet'):i.z?'noch nicht ausgewertet':'noch offen'}</span>
       <div class="zl">${i.z?esc(i.z):'<i>Noch kein Ziel gesetzt.</i>'}</div>
       ${meta.length?`<div class="meta">${meta.join('<span>·</span>')}</div>`:''}
-      ${i.vors?`<div class="vs">Mein Vorsatz: ${esc(i.vors)}</div>`:''}</div>`;}).join('');
+      ${i.vors?`<div class="vs">Mein Vorsatz: ${esc(i.vors)}</div>`:''}${i.rf.vereinbarung?`<div class="vs vb">Unsere Vereinbarung${i.rf.partner?' (mit '+esc(i.rf.partner)+')':''}: ${esc(i.rf.vereinbarung)}</div>`:''}</div>`;}).join('');
   const g=G();
   $('geklappt').innerHTML=GEKLAPPT.map(([k,l])=>`<button type="button" data-k="${k}" class="${g.geklappt===k?'on':''}">${l}</button>`).join('');
   $('geklapptText').hidden=!(g.geklappt==='teils'||g.geklappt==='nein');

@@ -98,11 +98,11 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M12 Erprobung und nächste Einheit | 0 von 3 |
 | M13 Konzeptdaten hinterlegen | 9 von 9 |
 | M14 Reflexion im Team | 10 von 10 |
-| M15 Concept Map nach dem Konzept | 0 von 6 |
-| M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 0 von 3 |
+| M15 Concept Map nach dem Konzept | 5 von 6 |
+| M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 3 von 3 |
 | M17 Kartenspezifische Teile | 0 von 6 |
 | M18 Abgleich und Erprobung | 0 von 4 |
-| **Gesamt** | **69 von 100 (69 %)** |
+| **Gesamt** | **77 von 100 (77 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -226,17 +226,17 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Pflicht: »Auswertung fertig« erst nach »Reflexion fertig«
 
 #### M15 – Concept Map nach dem Konzept (`assets/js/concept-map.js`)
-- [ ] Leitfragen in den Dialogen »Vorwissen« und »Auswerten«
-- [ ] Vorgeschlagene Vorwissen-Knoten hervorheben
-- [ ] Farbe je Ast, Startposition neuer Begriffe nach Ast
-- [ ] Neue Begriffe gelb hervorheben
+- [x] Leitfragen in den Dialogen »Vorwissen« und »Auswerten«
+- [x] Vorgeschlagene Vorwissen-Knoten hervorheben
+- [x] Farbe je Ast, Startposition neuer Begriffe nach Ast
+- [x] Neue Begriffe gelb hervorheben
 - [ ] Blocknamen nach dem Abgleich mit dem Editor anzeigen
-- [ ] Freitext in jeder Bearbeitungsstufe (Vorwissen, Auswerten, Ansehen): eigenes Verbindungswort neben der festen Auswahl
+- [x] Freitext in jeder Bearbeitungsstufe (Vorwissen, Auswerten, Ansehen): eigenes Verbindungswort neben der festen Auswahl
 
 #### M16 – Reflexion in Druck, Lehrkraft-Ansicht und Gesamtauswertung
-- [ ] `Druck.html?karte=n`: Reflexion Individuum und Team
-- [ ] `lehrkraft.html`: Reiter »Zusammenarbeit« (Teams über den Partnernamen, Beteiligung nebeneinander, Rollenwechsel, Vereinbarungen)
-- [ ] Gesamtauswertung: Verlauf der Beteiligung und alle Vereinbarungen seit Karte 4
+- [x] `Druck.html?karte=n`: Reflexion Individuum und Team
+- [x] `lehrkraft.html`: Reiter »Zusammenarbeit« (Teams über den Partnernamen, Beteiligung nebeneinander, Rollenwechsel, Vereinbarungen)
+- [x] Gesamtauswertung: Beteiligung und Vereinbarung je Map; Druck `?gesamt` mit Tabelle »Unsere Zusammenarbeit«; Karte 12 zeigt in der Reflexion den Verlauf seit Karte 4
 
 #### M17 – Kartenspezifische Teile (ergänzt M11)
 - [ ] Karte 7: Vorhersage der Gesamtwartezeit, Vergleich in der Reflexion

@@ -30,6 +30,7 @@ th{background:#eef3f8;color:var(--deep);position:sticky;top:0}
 td.c{text-align:center}
 .cell{display:inline-block;min-width:26px;height:22px;border-radius:6px;font-weight:900;color:#fff;line-height:22px;text-align:center;padding:0 4px;font-size:12px}
 .cell.ja{background:var(--ja)}.cell.teils{background:var(--teils)}.cell.nein{background:var(--nein)}.cell.offen{background:var(--offen);color:#4d5b6b}.cell.leer{background:none;color:#b3bdc8}
+.cell.b3{background:#2f9e55}.cell.b24{background:#c99a00}.cell.b15{background:#d9792b}
 .leg{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0;font-size:13px;color:var(--mut);font-weight:700}
 .name input{width:150px;border:1px solid var(--line);border-radius:6px;padding:3px 6px;font:700 13.5px Nunito,Arial,sans-serif}
 .k{color:var(--mut);font-size:12px}
@@ -55,7 +56,7 @@ select{font:800 14px Nunito,Arial,sans-serif;padding:6px 8px;border-radius:8px;b
 <span style="font-weight:600">Die Schülerinnen und Schüler speichern sie über Menü ☰ → „Lernstand speichern“ oder „Sichern &amp; abmelden“.</span></label>
 <div class="err" id="err"></div>
 <div id="out" hidden>
-  <div class="tabs" id="tabs"><button data-t="ueb" class="on">Übersicht</button><button data-t="map">Map im Detail</button><button data-t="gr">Gruppe je Map</button><button data-t="ges">Vorsätze und Gesamtauswertung</button><button data-t="cm">Concept Maps</button></div>
+  <div class="tabs" id="tabs"><button data-t="ueb" class="on">Übersicht</button><button data-t="map">Map im Detail</button><button data-t="gr">Gruppe je Map</button><button data-t="ges">Vorsätze und Gesamtauswertung</button><button data-t="cm">Concept Maps</button><button data-t="zus">Zusammenarbeit</button></div>
   <div class="panel" id="panel"></div>
 </div>
 </main>
@@ -151,11 +152,39 @@ function cm(){
       (n>1?`<div style="max-width:720px">${CM.svg(s.LS,{bis:12,fit:true}).replace('<svg ','<svg style="width:100%;height:auto;max-height:420px" ')}</div>`:'<div class="empty">Noch keine Concept Map.</div>')+'</div>';}
   return h;
 }
+/* Zusammenarbeit (Reflexion im Team): Beteiligung je Map, Abgleich mit der Datei der Partnerin oder des Partners */
+function partnerVon(s,n){
+  const p=(D.reflexion(s.LS,n).partner||'').toLowerCase().trim(); if(!p)return null;
+  const v=p.split(/\s+/)[0];
+  return S.find(x=>x!==s&&(x.name.toLowerCase().trim()===p||x.name.toLowerCase().trim().split(/\s+/)[0]===v))||null;
+}
+const BET_CL=b=>b===3?'b3':b===2||b===4?'b24':'b15';
+function zus(){
+  let h=`<h3 style="margin:0 0 6px;color:var(--deep)">Beteiligung je Map</h3><table><tr><th>Name</th>${MAPS.map(c=>`<th class="c" title="${esc(c.title)}">${c.n}</th>`).join('')}<th class="c">Ø</th></tr>`;
+  for(const s of S){
+    const bs=[];
+    h+=`<tr><td class="name"><b>${esc(s.name)}</b></td>`+MAPS.map(c=>{const r=D.reflexion(s.LS,c.n);if(!r.bet)return '<td class="c"><span class="cell leer">·</span></td>';bs.push(r.bet);
+      const pf=partnerVon(s,c.n),pr=pf?D.reflexion(pf.LS,c.n):null,anders=pr&&pr.bet&&r.bet+pr.bet!==6;
+      return `<td class="c"><span class="cell ${BET_CL(r.bet)}" title="${esc(c.title)}: ${esc(r.betText)}${r.partner?' · mit '+esc(r.partner):''}${pr&&pr.bet?' · Partner/in sagt '+pr.bet:''}">${r.bet}${anders?'≠':''}</span></td>`;}).join('')+
+      `<td class="c">${f1(avg(bs))}</td></tr>`;
+  }
+  h+=`</table><div class="leg">1 = ich viel weniger … 3 = gleichberechtigt … 5 = ich viel mehr · ≠ = passt nicht zur Datei der Partnerin oder des Partners (zusammen gehören 1↔5, 2↔4, 3↔3). Partner werden über den eingetragenen Namen zugeordnet; Namen sind oben in »Übersicht« änderbar.</div>`;
+  h+=`<div style="margin-top:14px">`+mapSel()+`</div><table><tr><th>Name</th><th>Partner/in</th><th class="c">ich</th><th class="c">Partner/in<br>laut mir</th><th class="c">Partner/in<br>laut Datei</th><th>Folgefrage</th><th>Rollen</th><th class="c">gewechselt</th><th>Vereinbarung</th><th class="c">fertig</th></tr>`;
+  for(const s of S){
+    const r=D.reflexion(s.LS,mapN), pf=partnerVon(s,mapN), pr=pf?D.reflexion(pf.LS,mapN):null;
+    if(!r.vorhanden){h+=`<tr><td><b>${esc(s.name)}</b></td><td colspan="9" class="empty">noch keine Reflexion</td></tr>`;continue;}
+    h+=`<tr><td><b>${esc(s.name)}</b></td><td>${r.partner?esc(r.partner)+(pf?' <span class="k">✓ Datei</span>':''):'<span class="empty">–</span>'}</td>`+
+      `<td class="c">${r.bet||'–'}</td><td class="c">${r.partnerWert||'–'}${r.passt===false?' ≠':''}</td><td class="c">${pr&&pr.bet?pr.bet+(r.bet&&r.bet+pr.bet!==6?' ≠':''):'–'}</td>`+
+      `<td>${r.folge.map(f=>esc(f.a)).join('<br>')||'<span class="empty">–</span>'}</td><td>${r.rollen.map(x=>esc(x.rolle)+': '+D.WER[x.wer]).join('<br>')||'<span class="empty">–</span>'}</td>`+
+      `<td class="c">${esc(r.gewechselt||'–')}</td><td>${r.vereinbarung?esc(r.vereinbarung):'<span class="empty">–</span>'}</td><td class="c">${r.fertig?'✓'+(r.kurz?' <span class="k">kurz</span>':''):'–'}</td></tr>`;
+  }
+  return h+'</table><div class="leg">»laut mir«: Wert, den die Person für ihre Partnerin oder ihren Partner eingetragen hat. »laut Datei«: Selbsteinschätzung aus der Datei der Partnerin oder des Partners, wenn sie geladen ist. Eine Abweichung ist ein Anlass zum Gespräch, kein Vorwurf.</div>';
+}
 function render(){
   $('out').hidden=!S.length;$('print').hidden=$('clear').hidden=!S.length;
   if(!S.length)return;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
-  $('panel').innerHTML={ueb,map,gr,ges,cm}[tab]();
+  $('panel').innerHTML={ueb,map,gr,ges,cm,zus}[tab]();
 }
 /* Ereignisse */
 $('file').onchange=e=>{addFiles([...e.target.files]);e.target.value='';};
