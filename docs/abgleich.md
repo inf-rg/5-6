@@ -40,7 +40,7 @@ wenn ein Begriff angetippt ist.
 | Sprache | say color … (2) | auch »say number«, »say direction«. Das Konzept nennt »say«. |
 | Warten | wait … second(s) (2) | Kategorie »Timing« (in Stufe 1 »Wait«). |
 | Schleife | repeat … times (2), repeat forever (2) | Das Konzept nennt »repeat«. |
-| Wiederhole, bis … | repeat forever + break out of loop (3), repeat while / until (4) | Das Konzept nennt »repeat until«. Im Editor zeigt der Block »repeat while«; »until« ist vermutlich das Auswahlfeld (wie in Blockly). Bitte am Editor prüfen. |
+| Wiederhole, bis … | repeat forever + break out of loop (3), repeat while / until (4) | Bestätigt (06.12.2026): Der Block »repeat« hat die Auswahl »while« / »until«. »repeat until« ist also diese Auswahl. Das Konzept nennt »repeat until«. |
 | Bedingung | if surface color is … (3), if … do (4) | In Stufe 3 steckt die Bedingung im Block (Kategorie »Logic«). |
 | Farbsensor | if surface color is … (3), get surface color (4) | Kategorie »Logic« (nicht »Sensors«). |
 | Abstandssensor | object in front … if (3), read proximity sensor (4) | Kategorie »Sensors«. |
