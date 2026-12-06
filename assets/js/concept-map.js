@@ -44,12 +44,23 @@ function status(LS, n) {
 
 /* ---------- Zeichnen ---------- */
 const kat = id => (SRLD.begriff(id) || {}).kat || '';
+/* Blockname unter dem Begriff (M15/M18): erster Block des Begriffs, gekürzt; sonst die Kategorie im Editor */
+const blockKurz = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : []; if (!bl.length) return '';
+  return bl[0].text.split(/ …| \+ | to next/)[0].replace(/:$/, '').trim(); };
+const unter = id => blockKurz(id) || kat(id);
+/* ausführlich für die Infozeile: alle Blöcke mit Stufe */
+const blockInfo = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : [], k = kat(id);
+  return bl.length ? 'Im Editor' + (k ? ' (' + k + ')' : '') + ': ' + bl.map(x => '»' + x.text + '«' + (x.stufe ? ' ab Stufe ' + x.stufe : '')).join(', ') : ''; };
+/* Kasten in der Ablage, wenn ein Begriff ausgewählt ist */
+const blockKasten = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : [], k = kat(id); if (!bl.length) return '';
+  return `<div class="blockinfo"><b>${esc(wort(id))} im Editor</b>${k ? `<small>Kategorie ${esc(k)}</small>` : ''}`
+    + bl.map(x => `<code>${esc(x.text)}</code>${x.stufe ? `<small>ab Stufe ${x.stufe}</small>` : ''}`).join('') + '</div>'; };
 /* Farbe des Asts (SRLD.ASTE); ohne Ast dunkelblau */
 const astFarbe = id => ((SRLD.ast && SRLD.ast(id)) || {}).farbe || '#12355b';
 const NEU_FILL = '#fff3b0', NEU_STROKE = '#c99a00';      /* neue Begriffe gelb hervorgehoben (Konzept) */
 const TIPP = '#e0a800';                                   /* vorgeschlagene Vorwissen-Knoten */
-const bw = id => Math.max(84, Math.round(wort(id).length * 9.6) + 28);
-const bh = id => kat(id) ? 48 : 36;
+const bw = id => Math.max(84, Math.round(wort(id).length * 9.6) + 28, Math.round(unter(id).length * 6.6) + 22);
+const bh = id => unter(id) ? 48 : 36;
 function randpunkt(a, b) {           /* Punkt auf dem Rand von Knoten b auf der Linie a → b */
   const dx = b.x - a.x, dy = b.y - a.y, hw = b.w / 2 + 3, hh = b.h / 2 + 3;
   if (!dx && !dy) return { x: b.x, y: b.y };
@@ -86,8 +97,8 @@ function svg(LS, o) {
     const stroke = sel ? '#f58220' : neu ? NEU_STROKE : tipp ? TIPP : astFarbe(id);
     s += `<g class="cm-knoten" data-id="${id}" transform="translate(${k.x.toFixed(1)} ${k.y.toFixed(1)})">`
       + `<rect x="${-k.w / 2}" y="${-k.h / 2}" width="${k.w}" height="${k.h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 4 : neu || tipp ? 3 : 2.5}"${(neu || tipp) && !sel ? ' stroke-dasharray="6 4"' : ''}/>`
-      + `<text y="${kat(id) ? -2 : 6}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="17" font-weight="900" fill="${mitte ? '#fff' : '#12355b'}">${mark ? '★ ' : ''}${esc(wort(id))}</text>`
-      + (kat(id) ? `<text y="15" text-anchor="middle" font-family="Nunito,sans-serif" font-size="11.5" font-weight="700" fill="#5b6f86">${esc(kat(id))}</text>` : '')
+      + `<text y="${unter(id) ? -2 : 6}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="17" font-weight="900" fill="${mitte ? '#fff' : '#12355b'}">${mark ? '★ ' : ''}${esc(wort(id))}</text>`
+      + (unter(id) ? `<text y="15" text-anchor="middle" font-family="${blockKurz(id) ? 'Menlo,Consolas,monospace' : 'Nunito,sans-serif'}" font-size="11.5" font-weight="700" fill="#5b6f86">${esc(unter(id))}</text>` : '')
       + '</g>';
   });
   return s + '</svg>';
@@ -128,6 +139,10 @@ const CSS = `
 .cm-flaeche{position:relative;background:#fbfcfe;touch-action:none;overflow:hidden}
 .cm-flaeche .cm-svg{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .cm-knoten,.cm-kante{cursor:pointer}
+.cm-ablage .blockinfo{border:2px solid #12355b;border-radius:10px;background:#eef3f8;padding:6px 8px;margin-bottom:8px;font:700 12.5px/1.3 Nunito,sans-serif;color:#33465c}
+.cm-ablage .blockinfo b{display:block;color:#12355b;font-size:13.5px}
+.cm-ablage .blockinfo small{display:block;font-size:11.5px;color:#5b6f86}
+.cm-ablage .blockinfo code{display:block;margin-top:4px;font:700 12px/1.25 Menlo,Consolas,monospace;color:#12355b;background:#fff;border-radius:6px;padding:2px 5px;word-break:break-word}
 .cm-ft{grid-column:1/3;display:flex;align-items:center;gap:8px;padding:0 12px;border-top:2px solid #12355b;background:#fff}
 .cm-ft .tool{height:38px;border:2px solid #12355b;border-radius:10px;background:#fff;color:#12355b;font:800 14px Nunito,sans-serif;padding:0 12px;cursor:pointer}
 .cm-ft .tool.on{background:#12355b;color:#fff}
@@ -203,8 +218,8 @@ function open(opts) {
     const aeste = SRLD.ASTE ? '<div class="aeste">' + Object.keys(SRLD.ASTE).filter(a => a !== 'zentrum').map(a => `<span><i style="background:${SRLD.ASTE[a].farbe}"></i>${esc(SRLD.ASTE[a].name)}</span>`).join('') + '</div>' : '';
     if (offen) $('cmAblage').innerHTML = `<h4>Verbindung</h4><p><b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}</b><br>Welches Wort passt an die Linie?</p>` + woerter('data-wort');
     else if (kante) $('cmAblage').innerHTML = `<h4>Verbindung ändern</h4><p><b>${esc(wort(kante.von))} → ${esc(wort(kante.nach))}</b><br>jetzt: ${esc(kante.wort)}</p>` + woerter('data-neuwort', true);
-    else $('cmAblage').innerHTML = leit + '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
-      + (frei.length ? '<div class="cm-chips">' + frei.map(b => `<button type="button" data-add="${b.id}" class="${neu.includes(b.id) ? 'neu' : tipps.includes(b.id) ? 'tipp' : ''}" style="border-color:${astFarbe(b.id)}">${esc(b.wort)}</button>`).join('') + '</div>' : '<div class="leer">Alle Begriffe liegen auf deiner Karte. ✓</div>')
+    else $('cmAblage').innerHTML = (sel ? blockKasten(sel) : '') + leit + '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
+      + (frei.length ? '<div class="cm-chips">' + frei.map(b => `<button type="button" data-add="${b.id}" title="${esc(blockInfo(b.id))}" class="${neu.includes(b.id) ? 'neu' : tipps.includes(b.id) ? 'tipp' : ''}" style="border-color:${astFarbe(b.id)}">${esc(b.wort)}</button>`).join('') + '</div>' : '<div class="leer">Alle Begriffe liegen auf deiner Karte. ✓</div>')
       + aeste;
     $('cmFlaeche').innerHTML = svg(LS(), { bis, markiert: markiert(), neu, tipp: tipps, sel, selKante });
     ov.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));

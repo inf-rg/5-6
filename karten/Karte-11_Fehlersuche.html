@@ -366,6 +366,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 <script src="../assets/js/karten-player.js"></script>
 <script src="../assets/js/concept-map.js"></script>
 <script src="../assets/js/reflexion.js"></script>
+<script src="../assets/js/zusatz-fehler.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -774,6 +775,8 @@ if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()
 /* Reflexion im Team (assets/js/reflexion.js): Pflicht in »Auswerten«, Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
 if(window.RF){const rf=RF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const f1=lpRender;lpRender=function(){f1();rf.lp();};const f2=awRender;awRender=function(){f2();rf.aw();};const f3=awCheck;awCheck=function(){return rf.check(f3());};const f4=renderChecks;renderChecks=function(){f4();rf.test();};}
+/* Zusatz »Mehr Fehler« mit Schleife und Bedingung (assets/js/zusatz-fehler.js, Programmier-Roadmap M17) */
+if(window.ZF){const zf=ZF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch()});const f5=renderChecks;renderChecks=function(){f5();zf.test();};}
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);

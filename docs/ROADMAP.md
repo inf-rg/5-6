@@ -91,18 +91,18 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M5 Lehrkraft-Ansicht | 3 von 3 |
 | M6 Rechte und Bereitstellung | 5 von 7 |
 | M7 Qualität und Inhalte | 5 von 7 |
-| M8 Lernpfad festschreiben | 2 von 3 |
+| M8 Lernpfad festschreiben | 3 von 3 |
 | M9 Concept Map als Baustein | 3 von 4 |
 | M10 Concept Map in allen Map-Karten | 4 von 4 |
-| M11 Karten 6–12 fertigstellen | 0 von 3 |
+| M11 Karten 6–12 fertigstellen | 1 von 3 |
 | M12 Erprobung und nächste Einheit | 0 von 3 |
 | M13 Konzeptdaten hinterlegen | 9 von 9 |
 | M14 Reflexion im Team | 10 von 10 |
-| M15 Concept Map nach dem Konzept | 5 von 6 |
+| M15 Concept Map nach dem Konzept | 6 von 6 |
 | M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 3 von 3 |
-| M17 Kartenspezifische Teile | 0 von 6 |
-| M18 Abgleich und Erprobung | 0 von 4 |
-| **Gesamt** | **77 von 100 (77 %)** |
+| M17 Kartenspezifische Teile | 6 von 6 |
+| M18 Abgleich und Erprobung | 4 von 5 |
+| **Gesamt** | **90 von 101 (89 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -173,7 +173,7 @@ Daten: `srl.conceptmap` (Knoten mit Position, Verbindungen mit Beschriftung) und
 
 #### M8 – Lernpfad festschreiben
 - [x] Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte in `assets/js/srl-daten.js` (`SRLD.LERNPFAD`, `SRLD.BEGRIFFE`)
-- [ ] Editor-Stufe jeder Karte mit `Befehle\Stufe 1–5` abgleichen
+- [x] Editor-Stufe jeder Karte mit `Befehle\Stufe 1–5` abgleichen (M18, `docs/abgleich.md`)
 - [x] Kann-Satz im Schritt »Die Aufgabe«, in der Concept Map beim Auswerten und in der Druckansicht
 
 #### M9 – Concept Map als Baustein
@@ -190,7 +190,7 @@ Daten: `srl.conceptmap` (Knoten mit Position, Verbindungen mit Beschriftung) und
 
 #### M11 – Karten 6–12 fertigstellen
 - [ ] Inhalte nach dem Lernpfad, Hinweis »Noch im Entwicklungsstadium!« entfernen
-- [ ] Karte 11 als Wiederholung: Fehler aus den Abschnitten B bis D
+- [x] Karte 11 als Wiederholung: Fehler aus den Abschnitten B bis D (Map: B, Zusatz »Mehr Fehler«: C und D, M17)
 - [ ] Erprobung mit echtem Evo und Musterlösungen (nur lokal)
 
 #### M12 – Erprobung und nächste Einheit
@@ -208,7 +208,7 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] `LERNPFAD[n].reflexion` (individuum, team): Zusatzfrage je Karte
 - [x] `SRLD.REFLEXION`: feste Rahmenfragen (Beteiligung 1–5 mit Folgefragen, Verstehen, Strategie, Rollen, Vereinbarung, Kurzfassung)
 - [x] `SRLD.ASTE` (Programm, Bewegung, Ausgabe, Steuerung, Fehler finden) und `ast` je Begriff
-- [x] Begriffe ergänzt: Editor, mm, Sekunden, Wiederholung, Sensor, rückwärts, »Wiederhole, bis …«, Sprache, testen, beobachten, verbessern; Blocknamen (`bloecke`) laut Konzept, noch mit dem Editor abzugleichen
+- [x] Begriffe ergänzt: Editor, mm, Sekunden, Wiederholung, Sensor, rückwärts, »Wiederhole, bis …«, Sprache, testen, beobachten, verbessern; Blocknamen (`bloecke`) laut Konzept, in M18 mit dem Editor abgeglichen
 - [x] Verbindungswörter nach dem Konzept (11, »endet, wenn« als ein Eintrag); ältere Wörter in gespeicherten Karten bleiben sichtbar
 - [x] Wortauswahl für Verbindungen in der Ablage (die Fußzeile ist für 11 Wörter zu schmal); Ablage scrollt bei vielen Begriffen
 - [x] Karte 10: Stufe 3–4, neuer Pflicht-Begriff »Wiederhole, bis …«
@@ -230,7 +230,7 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Vorgeschlagene Vorwissen-Knoten hervorheben
 - [x] Farbe je Ast, Startposition neuer Begriffe nach Ast
 - [x] Neue Begriffe gelb hervorheben
-- [ ] Blocknamen nach dem Abgleich mit dem Editor anzeigen
+- [x] Blocknamen nach dem Abgleich mit dem Editor anzeigen: unter dem Begriff und im Kasten »… im Editor«
 - [x] Freitext in jeder Bearbeitungsstufe (Vorwissen, Auswerten, Ansehen): eigenes Verbindungswort neben der festen Auswahl
 
 #### M16 – Reflexion in Druck, Lehrkraft-Ansicht und Gesamtauswertung
@@ -239,18 +239,19 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Gesamtauswertung: Beteiligung und Vereinbarung je Map; Druck `?gesamt` mit Tabelle »Unsere Zusammenarbeit«; Karte 12 zeigt in der Reflexion den Verlauf seit Karte 4
 
 #### M17 – Kartenspezifische Teile (ergänzt M11)
-- [ ] Karte 7: Vorhersage der Gesamtwartezeit, Vergleich in der Reflexion
-- [ ] Karte 8: beide Lösungen festhalten und vergleichen
-- [ ] Karte 10 entlasten: Sprachausgabe als Zusatz
-- [ ] Karte 11: Fehler mit Schleife und Bedingung
-- [ ] Differenzierung: Karte 4 Stufe 1, Karte 6 Stufe 4, Karte 12 Varianten a/b/c
-- [ ] Stolpersteine des Konzepts in `PLAN` übernehmen
+- [x] Karte 7: Vorhersage der Gesamtwartezeit im Testschritt (vor dem Test, ohne Tastatur), Vergleich mit der Beobachtung in der Reflexion (Pflicht in der vollen Fassung)
+- [x] Karte 8: beide Lösungen in der Reflexion festhalten (vor der Schleife, Schleife × n, danach) und vergleichen
+- [x] Karte 10 entlasten: Sprachausgabe »black« als Zusatz, zählt nicht für »geschafft«
+- [x] Karte 11: Fehler mit Schleife und Bedingung als Zusatz »Mehr Fehler« (`assets/js/zusatz-fehler.js`), Fehlerarten in der Reflexion benennen
+- [x] Differenzierung: Karte 4 »Leichter: Stufe 1«, Karte 6 »Zusatz: Stufe 4« (Links zum Editor), Karte 12 Strecken a/b/c zu zweit vergleichen
+- [x] Stolpersteine des Konzepts in `PLAN` übernommen (hinten angehängt, damit gespeicherte Auswahlen gültig bleiben)
 
-#### M18 – Abgleich und Erprobung (ergänzt M8 und M12)
-- [ ] Karten 1–3 und 5 mit dem Material abgleichen
-- [ ] Editor-Stufen mit `Befehle\Stufe 1–5` abgleichen
-- [ ] Zeitbedarf der Reflexion (5–10 Minuten je Karte) messen
-- [ ] Blocknamen der Begriffe mit dem Editor abgleichen
+#### M18 – Abgleich und Erprobung (ergänzt M8 und M12) – Ergebnis in `docs/abgleich.md`
+- [x] Karten 1–3 und 5 mit dem Lernpfad abgeglichen (gedruckte Arbeitskarten dazu lagen nicht vor)
+- [x] Editor-Stufen mit den Befehls-Dateien der Stufen 1–5 abgeglichen: alle Karten passen
+- [x] Zeitbedarf der Reflexion wird gespeichert und in der Lehrkraft-Ansicht angezeigt (Reiter »Zusammenarbeit«)
+- [ ] Zeitbedarf (5–10 Minuten je Karte) in der Erprobung messen
+- [x] Blocknamen der Begriffe mit dem Editor abgeglichen (offen: »repeat until« am Editor bestätigen)
 
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)

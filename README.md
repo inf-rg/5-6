@@ -22,7 +22,9 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `assets/js/karten-player.js` | Gemeinsame Steuerung aller Karten (Player mit Pause, Tempo, Startfenster) |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |
 | `assets/js/reflexion.js` | Reflexion im Team nach jeder Map-Karte (Pflicht vor »Auswertung fertig«). Kurzfassung für ein Gerät: eine Karte einmal mit `?reflexion=kurz` öffnen, `?reflexion=voll` schaltet zurück |
+| `assets/js/zusatz-fehler.js` | Karte 11: Zusatz »Mehr Fehler« mit Schleife und Bedingung, Block für Block am Bildschirm prüfen |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |
+| `docs/abgleich.md` | Abgleich der Karten mit den Editor-Stufen und Blocknamen (M18) |
 
 ## Bedienung der Karten
 

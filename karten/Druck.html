@@ -106,11 +106,20 @@ function rfKarte(n){
   <div class="grid">
     <div class="box"><b>Allein</b><span class="k">So haben wir uns eingebracht</span>${r.bet?`${r.bet} – ${esc(r.betText)}`:'<span class="empty">–</span>'}`+
       r.folge.map(f=>`<span class="k" style="margin-top:3px">${esc(f.q)}</span>${esc(f.a)}`).join('')+
-      (r.kurz?'':`<span class="k" style="margin-top:3px">Neuer Begriff in eigenen Worten</span>${txt(r.verstehen)}${r.unklar?`<span class="k" style="margin-top:3px">Noch unklar</span>${esc(r.unklar)}`:''}<span class="k" style="margin-top:3px">Strategie</span>${r.strategie.length?esc(r.strategie.join(', ')):'<span class="empty">–</span>'}${r.wieder?` · wieder nutzen: ${esc(r.wieder)}`:''}${qa(r.karteI)}`)+`</div>
+      (r.kurz?'':`<span class="k" style="margin-top:3px">Neuer Begriff in eigenen Worten</span>${txt(r.verstehen)}${r.unklar?`<span class="k" style="margin-top:3px">Noch unklar</span>${esc(r.unklar)}`:''}<span class="k" style="margin-top:3px">Strategie</span>${r.strategie.length?esc(r.strategie.join(', ')):'<span class="empty">–</span>'}${r.wieder?` · wieder nutzen: ${esc(r.wieder)}`:''}${qa(r.karteI)}`+rfExtra(r))+`</div>
     <div class="box"><b>Im Team</b><span class="k">Partner/in</span>${txt(r.partner)}`+
       (r.kurz?'':`<span class="k" style="margin-top:3px">Einschätzungen</span>ich ${r.bet||'–'} · Partner/in ${r.partnerWert||'–'}${r.passt===null?'':r.passt?' – <span class="ja">passen zusammen</span>':' – <span class="teils">passen nicht ganz</span>'}${r.abweichung?`<br>${esc(r.abweichung)}`:''}<span class="k" style="margin-top:3px">Rollen</span>${r.rollen.length?esc(r.rollen.map(x=>x.rolle+': '+D.WER[x.wer]).join(' · ')):'<span class="empty">–</span>'}${r.gewechselt?` · gewechselt: ${esc(r.gewechselt)}`:''}${r.naechste?`<span class="k" style="margin-top:3px">Nächstes Mal</span>${esc(r.naechste)}`:''}${r.ergaenzung?`<span class="k" style="margin-top:3px">Ergänzung von Partner/in</span>${esc(r.ergaenzung)}`:''}${qa(r.karteT)}`)+`</div>
   </div>
   <div class="box" style="margin-top:6px;border-color:#6b4fa0"><b>Unsere Vereinbarung für die nächste Karte:</b><br>${txt(r.vereinbarung)}</div>`;
+}
+/* Kartenspezifische Teile der Reflexion (M17) */
+function rfExtra(r){
+  let h='';
+  if(r.vorhersage||r.beobachtet!=null)h+=`<span class="k" style="margin-top:3px">Vorhersage der Wartezeit</span>${r.vorhersage?r.vorhersage.sek+' s'+(r.vorhersage.vorTest?' (vor dem Test)':' (nachträglich)'):'–'} · beobachtet ${r.beobachtet!=null?r.beobachtet+' s':'–'}`;
+  if(r.loesungen.length)h+=r.loesungen.map((l,k)=>`<span class="k" style="margin-top:3px">Lösung ${k+1}</span><span style="font-family:Menlo,Consolas,monospace;font-size:9pt">${esc(l)}</span>`).join('');
+  if(r.fehlerarten.length)h+=`<span class="k" style="margin-top:3px">Gefundene Fehlerarten</span>${esc(r.fehlerarten.join(', '))}`;
+  if(r.zusatz)h+=`<span class="k" style="margin-top:3px">Zusatz »Mehr Fehler«</span>${r.zusatz.geloest} von 3 gelöst`;
+  return h;
 }
 /* Gesamtdruck: Beteiligung und Vereinbarungen über alle Karten */
 function rfGesamt(){

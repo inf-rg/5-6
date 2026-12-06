@@ -15,27 +15,36 @@
     { n: 11, title: 'Fehlersuche', url: 'Karte-11_Fehlersuche.html' },
     { n: 12, title: 'Rennstrecke', url: 'Karte-12_Rennstrecke.html' }
   ];
-  /* Planungsbogen: Material und mögliche Schwierigkeiten je Map */
   const STUFF_STD = ['Map, mit 100 % gedruckt', 'Lineal', 'iPad oder Computer', 'Stift'];
   const RISKS_STD = ['Strecken richtig messen', 'Links und rechts verwechseln', 'Überspielen klappt nicht', 'Evo verlässt das Blatt'];
+  /* Planungsbogen: Material und mögliche Schwierigkeiten je Map.
+     Neue Schwierigkeiten nur hinten anhängen: Der Lernstand speichert die Auswahl als Index.
+     Ab M17 ergänzt um die Stolpersteine aus dem Konzept »Voraussetzungen und Concept-Map-Stichworte«. */
   const PLAN = {
-    4: { stuff: STUFF_STD, risks: RISKS_STD },
+    4: { stuff: STUFF_STD, risks: RISKS_STD.concat(['Den Winkel der Drehung falsch geschätzt', 'Nicht kalibriert – Evo weicht ab']) },
     5: { stuff: ['Map, mit 100 % gedruckt', 'Lineal', 'iPad oder Computer', 'Ideen für Tanzfiguren'],
          risks: ['Tanzfiguren verschieben den Weg', 'Links und rechts verwechseln', 'Zu viele Blöcke – ich verliere den Überblick', 'Evo verlässt das Blatt'] },
     6: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Stift zum Zählen der Punkte'],
-         risks: ['Punkte falsch gezählt', 'Links und rechts verwechseln', 'Mehr als 10 Schritte in einem Block', 'Evo kommt nicht genau an'] },
+         risks: ['Punkte falsch gezählt', 'Links und rechts verwechseln', 'Mehr als 10 Schritte in einem Block', 'Evo kommt nicht genau an',
+                 'Map nicht mit 100 % gedruckt – die Schritte passen nicht'] },
     7: { stuff: ['Map, mit 100 % gedruckt', 'Lineal', 'iPad oder Computer', 'Stift'],
-         risks: ['Strecken richtig messen', 'Halt an Bücherei oder Ampel vergessen', 'Farbe oder Wartezeit falsch', 'Evo verlässt die Straße'] },
+         risks: ['Strecken richtig messen', 'Halt an Bücherei oder Ampel vergessen', 'Farbe oder Wartezeit falsch', 'Evo verlässt die Straße',
+                 'Warten, Licht und Klang in der falschen Reihenfolge', 'Ich denke, Evo sieht die Ampel selbst (er wartet nur)'] },
     8: { stuff: ['Map, mit 100 % gedruckt', 'Lineal', 'iPad oder Computer'],
-         risks: ['Schleife falsch aufgebaut', 'Drehrichtung auf der Treppe vertauscht', 'Stufen zu lang oder zu kurz', 'Licht- und Klangblöcke an der falschen Stelle'] },
+         risks: ['Schleife falsch aufgebaut', 'Drehrichtung auf der Treppe vertauscht', 'Stufen zu lang oder zu kurz', 'Licht- und Klangblöcke an der falschen Stelle',
+                 'Das Muster der Treppe falsch erkannt', 'Licht und Klang in der Schleife statt danach'] },
     9: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert'],
-         risks: ['Evo erkennt den roten Zaun nicht', 'Evo fährt über den Zaun', 'Evo bleibt in einer Ecke hängen', 'Bedingung »Untergrundfarbe« falsch eingestellt'] },
+         risks: ['Evo erkennt den roten Zaun nicht', 'Evo fährt über den Zaun', 'Evo bleibt in einer Ecke hängen', 'Bedingung »Untergrundfarbe« falsch eingestellt',
+                 'Die Bedingung steht außerhalb der Schleife', 'Nicht kalibriert – Evo erkennt die Farbe unsicher'] },
     10: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert', 'meine Hand als Steuerung'],
-          risks: ['Sensor reagiert nicht auf die Hand', 'Evo berührt eine Pylone', 'Evo erkennt die Garage nicht', 'Schleife endet nicht'] },
+          risks: ['Sensor reagiert nicht auf die Hand', 'Evo berührt eine Pylone', 'Evo erkennt die Garage nicht', 'Schleife endet nicht',
+                  'Zwei Sensoren gleichzeitig – ich verliere den Überblick'] },
     11: { stuff: ['Map, mit 100 % gedruckt', 'Lineal', 'iPad oder Computer', 'Stift'],
-          risks: ['Fehler nicht gefunden', 'Strecke falsch nachgemessen', 'Drehrichtung falsch gelesen', 'Neuen Fehler eingebaut'] },
+          risks: ['Fehler nicht gefunden', 'Strecke falsch nachgemessen', 'Drehrichtung falsch gelesen', 'Neuen Fehler eingebaut',
+                  'Mehrere Dinge auf einmal geändert'] },
     12: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert', 'Stoppuhr zum Vergleich'],
-          risks: ['Evo verliert die Linie in Kurven', 'An einer Kreuzung falsch abgebogen', 'Timer startet zu früh oder gar nicht', 'Zu schnell eingestellt'] }
+          risks: ['Evo verliert die Linie in Kurven', 'An einer Kreuzung falsch abgebogen', 'Timer startet zu früh oder gar nicht', 'Zu schnell eingestellt',
+                  'Startsignal (rot, grün) und Zeitmessung vermischt', 'Fehler aus Karte 11 treten wieder auf'] }
   };
   /* Lernpfad (Programmier-Roadmap M8): Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte.
      Ab M13 für die Map-Karten 4–12 zusätzlich nach dem Konzept »Voraussetzungen und Concept-Map-Stichworte«:
@@ -65,13 +74,14 @@
                       auswerten: 'Wie verbindest du »Schritte« mit »Strecke«? Welches Wort schreibst du an die Linie?' },
          reflexion: { individuum: 'Erkläre den Rechenweg von Strecke zu Schritten so, dass dein Partner oder deine Partnerin ihn nachmachen kann.',
                       team: 'Wer hat gerechnet und wer kontrolliert? Haben wir die Rollen getauscht? Was hat die Kontrolle gebracht?' } },
-    7: { abschnitt: 'B', stufe: '2', begriffe: ['warten'], kann: 'Ich lasse Evo an der richtigen Stelle anhalten.',
+    7: { abschnitt: 'B', stufe: '2', begriffe: ['warten'], kann: 'Ich lasse Evo an der richtigen Stelle anhalten.', extra: 'vorhersage',
          vorwissen: ['schritte', 'strecke', 'licht', 'klang', 'reihenfolge'],
          leitfrage: { planen: 'Was musst du tun, damit Evo an der richtigen Stelle anhält? Was weißt du schon über Sekunden?',
                       auswerten: 'Was passiert mit der Bewegung, wenn Evo wartet? Mit welchem Begriff verbindest du »Warten«?' },
-         reflexion: { individuum: 'Sage vorher, wie lange Evo insgesamt wartet, bevor ihr testet. Stimmte deine Vorhersage?',
+         /* Die Vorhersage selbst steht vor dem Test im Testschritt (EXTRA.vorhersage) */
+         reflexion: { individuum: 'Stimmte deine Vorhersage? Woran lag es, wenn nicht?',
                       team: 'Haben wir die Vorhersagen vor dem Test getrennt notiert und danach verglichen? Was haben wir daraus gelernt?' } },
-    8: { abschnitt: 'C', stufe: '2', begriffe: ['schleife'], kann: 'Ich fasse gleiche Schritte in einer Schleife zusammen.',
+    8: { abschnitt: 'C', stufe: '2', begriffe: ['schleife'], kann: 'Ich fasse gleiche Schritte in einer Schleife zusammen.', extra: 'loesungen',
          vorwissen: ['reihenfolge', 'strecke', 'drehung', 'schritte'],
          leitfrage: { planen: 'Welche Schritte wiederholen sich auf der Treppe? Welche Begriffe brauchst du dafür?',
                       auswerten: 'Was wiederholt die Schleife? Mit welchem Begriff verbindest du sie?' },
@@ -89,7 +99,7 @@
                        auswerten: 'Wann endet die Wiederholung? Wie hängen Abstandssensor und Farbsensor mit der Schleife zusammen?' },
           reflexion: { individuum: 'Welche Aufgabe (Hand führen, Evo beobachten, Programm ändern) habe ich übernommen? Habe ich auch eine andere ausprobiert?',
                        team: 'Wie sind wir damit umgegangen, wenn eine Pylone berührt wurde und wir von vorn beginnen mussten? Was hat uns geholfen?' } },
-    11: { abschnitt: 'E', stufe: '2', begriffe: ['fehler'], kann: 'Ich finde und behebe Fehler Block für Block.',
+    11: { abschnitt: 'E', stufe: '2', begriffe: ['fehler'], kann: 'Ich finde und behebe Fehler Block für Block.', extra: 'fehlerarten',
           vorwissen: ['reihenfolge', 'strecke', 'schritte', 'drehung', 'licht'],
           leitfrage: { planen: 'Wie gehst du vor, um einen Fehler zu finden? Welche Begriffe aus den Karten davor helfen dir?',
                        auswerten: 'Wo lag dein Fehler? Wie hast du ihn gefunden? Wo hängt »Fehler« in deiner Map?' },
@@ -115,8 +125,9 @@
      karte – ab dieser Karte liegt der Begriff in der Ablage
      kat   – Kategorie im Editor (englisch wie in OzoBlockly)
      ast   – Ast der Concept Map (ASTE)
-     bloecke – Blöcke im Editor laut Konzept; nur move forward, rotate left/right und set top light color
-               stehen bisher auf den Karten, die übrigen sind noch mit dem Editor abzugleichen.
+     bloecke – Blöcke im Editor (Programmier-Roadmap M18): abgeglichen mit den Befehls-Dateien der Stufen 1–5,
+               die als Daten in Karte 1 (#ozodata) liegen. Kurzform des Blocktexts, »…« steht für ein Auswahlfeld
+               oder eine Zahl; in Klammern die Stufe, ab der es den Block gibt.
      Pflicht-Begriffe einer Karte stehen in LERNPFAD[n].begriffe; die übrigen sind ergänzende Begriffe. */
   const BEGRIFFE = [
     { id: 'programm', wort: 'Programm', karte: 2, kat: '', ast: 'zentrum' },
@@ -125,36 +136,46 @@
     { id: 'editor', wort: 'Editor', karte: 1, kat: '', ast: 'zentrum' },
     { id: 'befehl', wort: 'Befehl', karte: 2, kat: '', ast: 'zentrum' },
     { id: 'ueberspielen', wort: 'Überspielen', karte: 3, kat: '', ast: 'zentrum' },
-    { id: 'kalibrieren', wort: 'Kalibrieren', karte: 3, kat: '', ast: 'zentrum', bloecke: ['calibrate'] },
+    { id: 'kalibrieren', wort: 'Kalibrieren', karte: 3, kat: '', ast: 'zentrum', bloecke: [] },
     { id: 'reihenfolge', wort: 'Reihenfolge', karte: 4, kat: '', ast: 'steuerung' },
-    { id: 'strecke', wort: 'Strecke', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['move forward'] },
+    { id: 'strecke', wort: 'Strecke', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['move forward … steps (2)', 'move distance: mm (4)'] },
     { id: 'mm', wort: 'mm', karte: 4, kat: '', ast: 'bewegung' },
-    { id: 'drehung', wort: 'Drehung', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['rotate left', 'rotate right'] },
-    { id: 'licht', wort: 'Licht', karte: 5, kat: 'Light Effects', ast: 'ausgabe', bloecke: ['set top light color'] },
-    { id: 'klang', wort: 'Klang', karte: 5, kat: 'Sounds', ast: 'ausgabe', bloecke: ['play sound'] },
-    { id: 'schritte', wort: 'Schritte', karte: 6, kat: 'Movement', ast: 'bewegung' },
-    { id: 'warten', wort: 'Warten', karte: 7, kat: 'Timing', ast: 'ausgabe', bloecke: ['wait'] },
+    { id: 'drehung', wort: 'Drehung', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['rotate left / right (2)', 'rotate angle: deg (4)'] },
+    { id: 'licht', wort: 'Licht', karte: 5, kat: 'Light Effects', ast: 'ausgabe', bloecke: ['set top light color (2)'] },
+    { id: 'klang', wort: 'Klang', karte: 5, kat: 'Sounds', ast: 'ausgabe', bloecke: ['play happy … (2)'] },
+    { id: 'schritte', wort: 'Schritte', karte: 6, kat: 'Movement', ast: 'bewegung', bloecke: ['move forward … steps (2)'] },
+    { id: 'warten', wort: 'Warten', karte: 7, kat: 'Timing', ast: 'ausgabe', bloecke: ['wait … second(s) (2)'] },
     { id: 'sekunden', wort: 'Sekunden', karte: 7, kat: '', ast: 'ausgabe' },
-    { id: 'schleife', wort: 'Schleife', karte: 8, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat'] },
+    { id: 'schleife', wort: 'Schleife', karte: 8, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat … times (2)', 'repeat forever (2)'] },
     { id: 'wiederholung', wort: 'Wiederholung', karte: 8, kat: '', ast: 'steuerung' },
-    { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if'] },
+    { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if surface color is … (3)', 'if … do (4)'] },
     { id: 'sensor', wort: 'Sensor', karte: 9, kat: '', ast: 'steuerung' },
-    { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Sensors', ast: 'steuerung' },
-    { id: 'rueckwaerts', wort: 'rückwärts', karte: 9, kat: 'Movement', ast: 'bewegung', bloecke: ['move backward'] },
-    { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors', ast: 'steuerung' },
-    { id: 'wiederholebis', wort: 'Wiederhole, bis …', karte: 10, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat until'] },
-    { id: 'sprache', wort: 'Sprache', karte: 10, kat: '', ast: 'ausgabe', bloecke: ['say'] },
+    { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if surface color is … (3)', 'get surface color (4)'] },
+    { id: 'rueckwaerts', wort: 'rückwärts', karte: 9, kat: 'Movement', ast: 'bewegung', bloecke: ['move backward … steps (2)'] },
+    { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors', ast: 'steuerung', bloecke: ['object in front … if (3)', 'read proximity sensor (4)'] },
+    { id: 'wiederholebis', wort: 'Wiederhole, bis …', karte: 10, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat forever + break out of loop (3)', 'repeat while / until (4)'] },
+    { id: 'sprache', wort: 'Sprache', karte: 10, kat: 'Sounds', ast: 'ausgabe', bloecke: ['say color … (2)'] },
     { id: 'fehler', wort: 'Fehler finden', karte: 11, kat: '', ast: 'fehler' },
     { id: 'testen', wort: 'testen', karte: 11, kat: '', ast: 'fehler' },
     { id: 'beobachten', wort: 'beobachten', karte: 11, kat: '', ast: 'fehler' },
     { id: 'verbessern', wort: 'verbessern', karte: 11, kat: '', ast: 'fehler' },
-    { id: 'linie', wort: 'Linie folgen', karte: 12, kat: 'Line Navigation', ast: 'bewegung', bloecke: ['follow line'] },
-    { id: 'kreuzung', wort: 'Kreuzung', karte: 12, kat: 'Line Navigation', ast: 'bewegung' },
-    { id: 'timer', wort: 'Timer', karte: 12, kat: 'Timing', ast: 'steuerung', bloecke: ['timer'] }
+    { id: 'linie', wort: 'Linie folgen', karte: 12, kat: 'Line Navigation', ast: 'bewegung', bloecke: ['follow line to next intersection (3)'] },
+    { id: 'kreuzung', wort: 'Kreuzung', karte: 12, kat: 'Line Navigation', ast: 'bewegung', bloecke: ['pick direction: … (3)'] },
+    { id: 'timer', wort: 'Timer', karte: 12, kat: 'Timing', ast: 'steuerung', bloecke: ['set timer value (5)', 'get timer value (s) (5)'] }
   ];
   /* Beschriftungen für Verbindungen (feste Auswahl, damit keine Tastatur nötig ist), nach dem Konzept.
      Verbindungen, die noch ein älteres Wort tragen (»gehört zu«, »hilft bei«), bleiben im Lernstand
      und werden weiter angezeigt; zur Auswahl stehen nur noch diese Wörter. */
+  /* Kartenspezifische Teile der Reflexion (Programmier-Roadmap M17), Schlüssel LERNPFAD[n].extra:
+       vorhersage  – Karte 7: Gesamtwartezeit vor dem Test vorhersagen, danach mit der Beobachtung vergleichen
+       loesungen   – Karte 8: beide richtigen Lösungen festhalten (vor der Schleife, Schleife × n, danach)
+       fehlerarten – Karte 11: gefundene Fehlerarten benennen */
+  const EXTRA = {
+    vorhersage: { frage: 'Wie lange wartet Evo insgesamt? Sage es vorher, bevor ihr testet.', beobachtet: 'Wie lange hat Evo beim Test wirklich gewartet?', max: 30 },
+    loesungen: { bloecke: ['move forward', 'rotate left', 'rotate right', 'set top light color blue', 'set top light color green', 'play happy'],
+                 teile: { vor: 'vor der Schleife', schleife: 'in der Schleife', nach: 'nach der Schleife' } },
+    fehlerarten: ['falsche Zahl (Strecke)', 'falsche Drehrichtung', 'falsche Reihenfolge', 'Block an der falschen Stelle', 'Block fehlt', 'Block zu viel']
+  };
   const VERBINDUNGEN = ['braucht', 'besteht aus', 'wiederholt', 'prüft', 'misst', 'steuert', 'ersetzt', 'ergänzt', 'liegt in', 'führt zu', 'endet, wenn'];
   /* Reflexion im Team: feste Rahmenfragen, auf jedem Formular gleich (Konzept Abschnitt 3).
      Jede Person füllt ihren Lernstand auf dem eigenen Gerät aus: erst »Individuum« allein,
@@ -199,10 +220,12 @@
   };
   const KEY = (window.LSX && LSX.KEY) || 'inf-rg-5-6:lernstand';
   window.SRLD = {
-    CARDS, KEY, ABSCHNITTE, LERNPFAD, BEGRIFFE, VERBINDUNGEN, ASTE, REFLEXION,
+    CARDS, KEY, ABSCHNITTE, LERNPFAD, BEGRIFFE, VERBINDUNGEN, ASTE, REFLEXION, EXTRA,
     pfad: n => LERNPFAD[n] || null,
     begriff: id => BEGRIFFE.find(b => b.id === id) || null,
     ast: id => ASTE[(BEGRIFFE.find(b => b.id === id) || {}).ast] || null,
+    /* Blöcke eines Begriffs als [{ text, stufe }] (Stufe aus der Klammer am Ende) */
+    bloecke: id => ((BEGRIFFE.find(b => b.id === id) || {}).bloecke || []).map(t => { const m = /^(.*) \((\d)\)$/.exec(t); return m ? { text: m[1], stufe: +m[2] } : { text: t, stufe: 0 }; }),
     /* Lernstand aus dem Browser-Speicher lesen */
     load() {
       try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.app === 'ozobot-lernkarten') return o; } } catch (e) {}
@@ -243,10 +266,25 @@
         passt: i.beteiligung && t.partnerWert ? i.beteiligung + t.partnerWert === 6 : null, abweichung: tx(t.abweichung),
         rollen: Q.team.rollen.optionen.map((ro, k) => ({ rolle: ro, wer: (t.rollen || {})[k] || '' })).filter(x => x.wer),
         gewechselt: t.gewechselt || '', naechste: tx(t.naechste), ergaenzung: tx(t.ergaenzung),
-        karteT: { q: kf.team || '', a: tx(t.karte) }, vereinbarung: tx(t.vereinbarung)
+        karteT: { q: kf.team || '', a: tx(t.karte) }, vereinbarung: tx(t.vereinbarung),
+        /* M17: kartenspezifische Teile, M18: Zeitbedarf in Sekunden */
+        vorhersage: i.vorhersage && i.vorhersage.sek != null ? { sek: i.vorhersage.sek, vorTest: !!i.vorhersage.vorTest } : null,
+        beobachtet: i.beobachtet != null ? i.beobachtet : null,
+        loesungen: (i.loesungen || []).map(l => this.loesungText(l)).filter(Boolean),
+        fehlerarten: (i.fehlerarten || []).map(k => EXTRA.fehlerarten[k]).filter(Boolean),
+        dauer: r.dauer || 0,
+        zusatz: (() => { const z = (LS.srl.cards[n] || {}).zusatz; return z ? { geloest: Object.values(z).filter(x => x && x.ok).length, versucht: Object.keys(z).length } : null; })()
       };
     },
     WER: { ich: 'ich', partner: 'Partner/in', beide: 'beide' },
+    /* Lösung aus Karte 8 als Text: »move forward, repeat 3 × [ … ], play happy« */
+    loesungText(l) {
+      if (!l) return '';
+      const B = EXTRA.loesungen.bloecke, w = a => (a || []).map(k => B[k]).filter(Boolean);
+      const vor = w(l.vor), sch = w(l.schleife), nach = w(l.nach);
+      if (!vor.length && !sch.length && !nach.length) return '';
+      return vor.concat(sch.length ? ['repeat ' + (l.mal || 2) + ' × [ ' + sch.join(', ') + ' ]'] : [], nach).join(', ');
+    },
     /* Auszug aller SRL-Angaben einer Map-Karte aus einem Lernstand */
     karte(LS, n) {
       const s = (LS.srl && LS.srl.cards && LS.srl.cards[n]) || {};

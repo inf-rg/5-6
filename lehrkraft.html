@@ -159,6 +159,15 @@ function partnerVon(s,n){
   return S.find(x=>x!==s&&(x.name.toLowerCase().trim()===p||x.name.toLowerCase().trim().split(/\s+/)[0]===v))||null;
 }
 const BET_CL=b=>b===3?'b3':b===2||b===4?'b24':'b15';
+/* Kartenspezifische Teile der Reflexion (M17), kurz */
+function rfExtra(r){
+  const t=[];
+  if(r.vorhersage||r.beobachtet!=null)t.push(`Vorhersage ${r.vorhersage?r.vorhersage.sek+' s'+(r.vorhersage.vorTest?'':' (nachträglich)'):'–'}, beobachtet ${r.beobachtet!=null?r.beobachtet+' s':'–'}`);
+  r.loesungen.forEach((l,k)=>t.push(`Lösung ${k+1}: <code style="font-size:11.5px">${esc(l)}</code>`));
+  if(r.fehlerarten.length)t.push('Fehlerarten: '+esc(r.fehlerarten.join(', ')));
+  if(r.zusatz)t.push(`Zusatz: ${r.zusatz.geloest}/3 gelöst`);
+  return t.join('<br>');
+}
 function zus(){
   let h=`<h3 style="margin:0 0 6px;color:var(--deep)">Beteiligung je Map</h3><table><tr><th>Name</th>${MAPS.map(c=>`<th class="c" title="${esc(c.title)}">${c.n}</th>`).join('')}<th class="c">Ø</th></tr>`;
   for(const s of S){
@@ -168,15 +177,18 @@ function zus(){
       return `<td class="c"><span class="cell ${BET_CL(r.bet)}" title="${esc(c.title)}: ${esc(r.betText)}${r.partner?' · mit '+esc(r.partner):''}${pr&&pr.bet?' · Partner/in sagt '+pr.bet:''}">${r.bet}${anders?'≠':''}</span></td>`;}).join('')+
       `<td class="c">${f1(avg(bs))}</td></tr>`;
   }
+  /* Zeitbedarf der Reflexion (Programmier-Roadmap M18): Mittelwert der offenen Zeit in Minuten */
+  h+=`<tr><td class="name" title="Wie lange die Reflexion im Mittel offen war (Minuten). Ziel laut Konzept: 5–10 Minuten.">⏱ Zeit (min)</td>`+MAPS.map(c=>{const ds=S.map(s=>D.reflexion(s.LS,c.n).dauer||0).filter(x=>x>0);
+    return `<td class="c">${ds.length?`<span title="${ds.length} Datei(en)">${Math.round(avg(ds)/60)}</span>`:'<span class="empty">·</span>'}</td>`;}).join('')+'<td></td></tr>';
   h+=`</table><div class="leg">1 = ich viel weniger … 3 = gleichberechtigt … 5 = ich viel mehr · ≠ = passt nicht zur Datei der Partnerin oder des Partners (zusammen gehören 1↔5, 2↔4, 3↔3). Partner werden über den eingetragenen Namen zugeordnet; Namen sind oben in »Übersicht« änderbar.</div>`;
-  h+=`<div style="margin-top:14px">`+mapSel()+`</div><table><tr><th>Name</th><th>Partner/in</th><th class="c">ich</th><th class="c">Partner/in<br>laut mir</th><th class="c">Partner/in<br>laut Datei</th><th>Folgefrage</th><th>Rollen</th><th class="c">gewechselt</th><th>Vereinbarung</th><th class="c">fertig</th></tr>`;
+  h+=`<div style="margin-top:14px">`+mapSel()+`</div><table><tr><th>Name</th><th>Partner/in</th><th class="c">ich</th><th class="c">Partner/in<br>laut mir</th><th class="c">Partner/in<br>laut Datei</th><th>Folgefrage</th><th>Rollen</th><th class="c">gewechselt</th><th>Vereinbarung</th><th>Zur Karte</th><th class="c">Zeit</th><th class="c">fertig</th></tr>`;
   for(const s of S){
     const r=D.reflexion(s.LS,mapN), pf=partnerVon(s,mapN), pr=pf?D.reflexion(pf.LS,mapN):null;
-    if(!r.vorhanden){h+=`<tr><td><b>${esc(s.name)}</b></td><td colspan="9" class="empty">noch keine Reflexion</td></tr>`;continue;}
+    if(!r.vorhanden){h+=`<tr><td><b>${esc(s.name)}</b></td><td colspan="11" class="empty">noch keine Reflexion</td></tr>`;continue;}
     h+=`<tr><td><b>${esc(s.name)}</b></td><td>${r.partner?esc(r.partner)+(pf?' <span class="k">✓ Datei</span>':''):'<span class="empty">–</span>'}</td>`+
       `<td class="c">${r.bet||'–'}</td><td class="c">${r.partnerWert||'–'}${r.passt===false?' ≠':''}</td><td class="c">${pr&&pr.bet?pr.bet+(r.bet&&r.bet+pr.bet!==6?' ≠':''):'–'}</td>`+
       `<td>${r.folge.map(f=>esc(f.a)).join('<br>')||'<span class="empty">–</span>'}</td><td>${r.rollen.map(x=>esc(x.rolle)+': '+D.WER[x.wer]).join('<br>')||'<span class="empty">–</span>'}</td>`+
-      `<td class="c">${esc(r.gewechselt||'–')}</td><td>${r.vereinbarung?esc(r.vereinbarung):'<span class="empty">–</span>'}</td><td class="c">${r.fertig?'✓'+(r.kurz?' <span class="k">kurz</span>':''):'–'}</td></tr>`;
+      `<td class="c">${esc(r.gewechselt||'–')}</td><td>${r.vereinbarung?esc(r.vereinbarung):'<span class="empty">–</span>'}</td><td>${rfExtra(r)||'<span class="empty">–</span>'}</td><td class="c">${r.dauer?Math.round(r.dauer/60)+' min':'–'}</td><td class="c">${r.fertig?'✓'+(r.kurz?' <span class="k">kurz</span>':''):'–'}</td></tr>`;
   }
   return h+'</table><div class="leg">»laut mir«: Wert, den die Person für ihre Partnerin oder ihren Partner eingetragen hat. »laut Datei«: Selbsteinschätzung aus der Datei der Partnerin oder des Partners, wenn sie geladen ist. Eine Abweichung ist ein Anlass zum Gespräch, kein Vorwurf.</div>';
 }
