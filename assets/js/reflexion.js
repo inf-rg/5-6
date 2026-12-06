@@ -22,6 +22,11 @@
                naechste, ergaenzung, karte, vereinbarung },
        kurz, fertig, fertigAm, am }
      partner = zuletzt eingetragener Name der Partnerin oder des Partners (Vorschlag für die nächste Karte)
+   Kartenspezifisch (M17, SRLD.LERNPFAD[n].extra, Texte in SRLD.EXTRA), alles in individuum:
+     Karte 7:  vorhersage: { sek, vorTest, am }, beobachtet   – Pflicht in der vollen Fassung
+     Karte 8:  loesungen: [{ vor: [k], schleife: [k], mal, nach: [k] }, …]   – Blöcke als Index in EXTRA.loesungen.bloecke
+     Karte 11: fehlerarten: [k]
+   Zeitbedarf (M18): reflexion.dauer = Sekunden, in denen die Reflexion offen war (je Öffnen höchstens 30 Minuten)
    Klassisches Skript (kein Modul), braucht srl-daten.js.
    ===================================================================== */
 (function (root) {
@@ -55,13 +60,18 @@ function daten(LS, n) {
 }
 const voll = s => (s || '').trim().length >= MIN;
 /* Was fehlt noch? Liste kurzer Satzteile für die Fehlermeldung */
-function fehlt(r) {
+const extra = n => (SRLD.pfad(n) || {}).extra || '';
+function fehlt(r, n) {
   const i = r.individuum, t = r.team, kurz = r.kurz, m = [];
   if (!i.beteiligung) m.push('wie du dich eingebracht hast');
   else if (!(i.folge || []).some(voll)) m.push('eine Antwort auf die Frage zu deiner Beteiligung');
   if (!kurz) {
     if (!voll(i.verstehen)) m.push('deine Erklärung des neuen Begriffs');
     if (!(i.strategie || []).length) m.push('welche Strategie dir geholfen hat');
+    if (extra(n) === 'vorhersage') {
+      if (!i.vorhersage || i.vorhersage.sek == null) m.push('deine Vorhersage der Wartezeit');
+      if (i.beobachtet == null) m.push('wie lange Evo wirklich gewartet hat');
+    }
     if (!voll(t.partner)) m.push('den Namen deiner Partnerin oder deines Partners');
     if (!t.partnerWert) m.push('die Einschätzung deiner Partnerin oder deines Partners');
     if (!Object.keys(t.rollen || {}).length) m.push('wer welche Rolle hatte');
@@ -70,7 +80,7 @@ function fehlt(r) {
   return m;
 }
 function status(LS, n) {
-  const r = daten(LS, n), f = fehlt(r);
+  const r = daten(LS, n), f = fehlt(r, n);
   return { r, fehlend: f, fertig: !!r.fertig && !f.length };
 }
 /* Vereinbarung aus der letzten Karte vor n */
@@ -132,6 +142,30 @@ const CSS = `
 .rf-ft .info{flex:1;min-width:0;font:700 13px/1.25 Nunito,sans-serif;color:#5b6f86}
 .rf-ft .go{flex:none;height:42px;border:0;border-radius:12px;padding:0 18px;background:#f58220;color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
 .rf-ft .go.zurueck{background:#fff;color:#12355b;border:2px solid #12355b;box-shadow:none}
+/* »Super! …« steht schon im Hinweis zur Auswertung: doppelte Meldung ausblenden, damit das Schild nicht überläuft */
+#extra:has(.awhint) #fb{display:none}
+/* Kartenspezifisch (M17) */
+.rf-step{display:inline-flex;align-items:center;gap:6px}
+.rf-step button{width:38px;height:34px;border:2px solid #12355b;border-radius:10px;background:#fff;color:#12355b;font:900 18px Nunito,sans-serif;cursor:pointer}
+.rf-step output{min-width:64px;text-align:center;font:900 17px Nunito,sans-serif;color:#12355b}
+.rf-lsg{border:2px solid #c9d5e2;border-radius:10px;padding:6px 8px;display:flex;flex-direction:column;gap:5px}
+.rf-teil{display:flex;align-items:flex-start;gap:6px;border:2px dashed transparent;border-radius:8px;padding:3px 4px;cursor:pointer}
+.rf-teil.on{border-color:#f58220;background:#fff8f0}
+.rf-teil>span{flex:none;width:104px;font:800 12.5px/1.2 Nunito,sans-serif;color:#5b6f86;padding-top:4px}
+.rf-teil .seq{flex:1;display:flex;flex-wrap:wrap;gap:4px;min-height:28px}
+.rf-teil .seq em{font-style:normal;font:700 12px Nunito,sans-serif;color:#9aabbd;padding-top:5px}
+.rf-blk{border:0;border-radius:7px;padding:3px 7px;font:700 12px/1.2 Menlo,Consolas,monospace;color:#3d2b00;background:#ffc76e;cursor:pointer}
+.rf-blk.lp{background:#a8d672}.rf-blk.li{background:#f6a5c0}.rf-blk.so{background:#b9a3e3}
+.rf-pal{display:flex;flex-wrap:wrap;gap:4px}
+.rf-pal .rf-blk::before{content:"+ "}
+.rf-teil .seq .rf-blk::after{content:" ×";opacity:.6}
+#extra .rfvh{display:flex;gap:6px;align-items:center;margin-top:6px;white-space:nowrap;font:800 13px/1.2 Nunito,sans-serif;color:#12355b;background:#e7f1fb;border-radius:9px;padding:3px 4px 3px 8px}
+#extra .rfvh span{flex:1}
+#extra .rfvh button{flex:none;height:26px;border:2px solid #12355b;border-radius:10px;background:#fff;color:#12355b;font:800 13px Nunito,sans-serif;padding:0 9px;cursor:pointer}
+.rf-mini{position:relative;width:520px;background:#fff;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden}
+.rf-mini .rf-hdr{height:56px}
+.rf-mini .in{padding:14px 18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rf-mini .rf-ft{height:56px}
 /* Zeile im Schritt »Auswerten« */
 .rf-row{display:flex;align-items:center;gap:8px;border:2px solid #f58220;border-radius:12px;padding:4px 8px;background:#fff8f0;flex:none}
 .rf-row.ok{border-color:#2f9e55;background:#eef8f1}
@@ -140,7 +174,7 @@ const CSS = `
 .rf-row .tx b{color:#12355b}
 .rf-row .rf-open{flex:none;height:34px;border:2px solid #12355b;border-radius:12px;background:#fff;cursor:pointer;font:800 13.5px Nunito,sans-serif;color:#12355b;padding:0 10px}
 /* Hinweis im Testschritt */
-#extra .rfhint{display:flex;gap:6px;align-items:center;margin-top:5px;font:800 13px/1.2 Nunito,sans-serif;color:#5b3a00;background:#fff3cd;border-radius:9px;padding:3px 8px}
+#extra .rfhint{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px;font:800 12.5px/1.2 Nunito,sans-serif;color:#5b3a00;background:#fff3cd;border-radius:9px;padding:3px 8px}
 `;
 function css() { if ($('rfCss')) return; const s = document.createElement('style'); s.id = 'rfCss'; s.textContent = CSS; document.head.appendChild(s); }
 
@@ -168,6 +202,41 @@ function open(opts) {
     `<button type="button" ${attr}="${k + 1}" class="${wert === k + 1 ? 'on' : ''}" title="${esc(l)}"><i>${k + 1}</i>${klein ? '' : esc(l)}</button>`).join('') + '</div>';
   const seg = (opts2, wert, attr) => '<span class="rf-seg">' + opts2.map(([v, l]) => `<button type="button" ${attr}="${v}" class="${wert === v ? 'on' : ''}">${esc(l)}</button>`).join('') + '</span>';
   const feld = (id, wert, ph, rows) => `<textarea id="${id}" rows="${rows || 2}" maxlength="300" placeholder="${esc(ph || '')}">${esc(wert || '')}</textarea>`;
+  const stepper = (wert, attr) => `<span class="rf-step"><button type="button" ${attr}="-1" aria-label="weniger">−</button><output>${wert == null ? '–' : wert + ' s'}</output><button type="button" ${attr}="1" aria-label="mehr">+</button></span>`;
+  const EX = SRLD.EXTRA || {}, ext = extra(n);
+  let lsgTab = 0, teil = 'schleife';
+  const blkKlasse = k => k <= 2 ? '' : k <= 4 ? 'li' : 'so';
+  /* Kartenspezifischer Teil auf der Seite »Allein« (M17) */
+  function extraAllein(r) {
+    const i = r.individuum;
+    if (ext === 'vorhersage') {
+      const v = i.vorhersage || {}, E = EX.vorhersage;
+      let h = `<h3>Vorhersage und Test</h3><div class="rf-q">${esc(E.frage)}<small>${v.sek == null ? 'Noch keine Vorhersage. Trag sie jetzt ein (dann gilt sie als nachträglich).' : v.vorTest ? 'Vor dem Test festgehalten ✓' : 'Nach dem Test eingetragen.'}</small></div>`
+        + stepper(v.sek, 'data-vh') + `<div class="rf-q">${esc(E.beobachtet)}</div>` + stepper(i.beobachtet, 'data-bo');
+      if (v.sek != null && i.beobachtet != null) {
+        const d = i.beobachtet - v.sek;
+        h += `<div class="rf-vgl${d ? ' anders' : ''}">Vorhersage ${v.sek} s · beobachtet ${i.beobachtet} s – ${d ? 'um ' + Math.abs(d) + ' s ' + (d > 0 ? 'zu wenig' : 'zu viel') + ' vorhergesagt.' : 'genau getroffen!'}</div>`;
+      }
+      return h;
+    }
+    if (ext === 'loesungen') {
+      const E = EX.loesungen, L = i.loesungen || (i.loesungen = [{}, {}]), l = L[lsgTab] || (L[lsgTab] = {});
+      const seq = t => (l[t] || []).length ? (l[t] || []).map((k, j) => `<button type="button" class="rf-blk ${blkKlasse(k)}" data-rm="${t}:${j}" title="entfernen">${esc(E.bloecke[k])}</button>`).join('') : '<em>leer – tippe hier, dann unten einen Block</em>';
+      return `<h3>Unsere zwei Lösungen</h3><div class="rf-q">Haltet beide richtigen Lösungen fest. Tippe einen Teil an und dann die Blöcke.<small>Antippen eines Blocks im Programm entfernt ihn.</small></div>`
+        + `<span class="rf-seg">${[0, 1].map(k => `<button type="button" data-lsg="${k}" class="${lsgTab === k ? 'on' : ''}">Lösung ${k + 1}${SRLD.loesungText((L[k] || {})) ? ' ✓' : ''}</button>`).join('')}</span>`
+        + `<div class="rf-lsg">`
+        + ['vor', 'schleife', 'nach'].map(t => `<div class="rf-teil${teil === t ? ' on' : ''}" data-teil="${t}"><span>${esc(E.teile[t])}${t === 'schleife' ? '<br>repeat ' + (l.mal || 2) + ' ×' : ''}</span><div class="seq">${seq(t)}</div></div>`).join('')
+        + `<div class="rf-q">Wie oft wiederholt die Schleife? <span class="rf-step"><button type="button" data-mal="-1">−</button><output>${l.mal || 2} ×</output><button type="button" data-mal="1">+</button></span></div>`
+        + `<div class="rf-pal">${E.bloecke.map((b, k) => `<button type="button" class="rf-blk ${blkKlasse(k)}" data-blk="${k}">${esc(b)}</button>`).join('')}</div></div>`;
+    }
+    if (ext === 'fehlerarten') {
+      const fa = i.fehlerarten || [];
+      return `<h3>Welche Fehler waren es?</h3><div class="rf-q">Benenne die Fehlerarten, die ihr gefunden habt.</div><div class="rf-chips">`
+        + (EX.fehlerarten || []).map((f, k) => `<button type="button" data-fa="${k}" class="${fa.includes(k) ? 'on' : ''}">${esc(f)}</button>`).join('') + '</div>'
+        + (root.ZF ? `<div class="rf-hinweis">Zusatz »Mehr Fehler«: ${ZF.geloest(LS(), n)} von ${ZF.AUFGABEN.length} gelöst.</div>` : '');
+    }
+    return '';
+  }
 
   function seiteAllein(r) {
     const i = r.individuum, B = Q.individuum.beteiligung, fr = i.beteiligung ? B.folge[i.beteiligung] : [];
@@ -183,6 +252,7 @@ function open(opts) {
         + `<h3>Meine Strategie</h3><div class="rf-q">${esc(Q.individuum.strategie.frage)}</div><div class="rf-chips">`
         + Q.individuum.strategie.optionen.map((s, k) => `<button type="button" data-str="${k}" class="${i.strategie.includes(k) ? 'on' : ''}">${esc(s)}</button>`).join('') + '</div>'
         + `<div class="rf-q">${esc(Q.individuum.strategie.wieder)} ${seg(WIEDER, i.wieder, 'data-wieder')}</div>`
+        + extraAllein(r)
         + (kf.individuum ? `<h3>Frage zu dieser Karte</h3><div class="rf-q">${esc(kf.individuum)}</div>` + feld('rf_karteI', i.karte, '', 2) : '');
     } else rr = `<div class="rf-hinweis">Kurzfassung: Heute genügen die Skala, eine Folgefrage und eure Vereinbarung im Teil »Im Team«.</div>`;
     return `<div class="rf-col">${l}</div><div class="rf-col">${rr}</div>`;
@@ -226,7 +296,7 @@ function open(opts) {
     const s = status(LS(), n), r = s.r, body = $('rfBody'), st = body.querySelector('.rf-col') ? [...body.querySelectorAll('.rf-col')].map(c => c.scrollTop) : null;
     body.innerHTML = seite ? seiteTeam(r) : seiteAllein(r);
     if (st && fokus !== 'neu') body.querySelectorAll('.rf-col').forEach((c, k) => { c.scrollTop = st[k] || 0; });
-    const allein = fehlt(Object.assign({}, r, { team: Object.assign({}, r.team, { vereinbarung: 'xxx', partner: 'xxx', partnerWert: 1, rollen: { 0: 'ich' } }) })).length === 0;
+    const allein = fehlt(Object.assign({}, r, { team: Object.assign({}, r.team, { vereinbarung: 'xxx', partner: 'xxx', partnerWert: 1, rollen: { 0: 'ich' } }) }), n).length === 0;
     $('rfTabs').querySelectorAll('button').forEach(b => { b.classList.toggle('on', +b.dataset.s === seite); b.classList.toggle('ok', +b.dataset.s ? s.fertig : allein); });
     $('rfFt').innerHTML = seite
       ? `<button type="button" class="go zurueck" data-s="0">‹ Allein</button><div class="err" id="rfErr"></div><button type="button" class="go" id="rfGo">Reflexion fertig ✓</button>`
@@ -240,10 +310,18 @@ function open(opts) {
     if (b = ev.target.closest('[data-pw]')) { t.partnerWert = +b.dataset.pw; save(); render(); return; }
     if (b = ev.target.closest('[data-str]')) { const k = +b.dataset.str, j = i.strategie.indexOf(k); if (j < 0) i.strategie.push(k); else i.strategie.splice(j, 1); save(); render(); return; }
     if (b = ev.target.closest('[data-wieder]')) { i.wieder = i.wieder === b.dataset.wieder ? '' : b.dataset.wieder; save(); render(); return; }
+    if (b = ev.target.closest('[data-vh]')) { const v = i.vorhersage || (i.vorhersage = { sek: null, vorTest: false }); v.sek = Math.max(0, Math.min(EX.vorhersage.max, (v.sek == null ? 0 : v.sek) + +b.dataset.vh)); v.am = v.am || new Date().toISOString(); save(); render(); return; }
+    if (b = ev.target.closest('[data-bo]')) { i.beobachtet = Math.max(0, Math.min(EX.vorhersage.max, (i.beobachtet == null ? 0 : i.beobachtet) + +b.dataset.bo)); save(); render(); return; }
+    if (b = ev.target.closest('[data-lsg]')) { lsgTab = +b.dataset.lsg; teil = 'schleife'; render(); return; }
+    if (b = ev.target.closest('[data-rm]')) { const [t, j] = b.dataset.rm.split(':'), l = i.loesungen[lsgTab]; l[t].splice(+j, 1); save(); render(); return; }
+    if (b = ev.target.closest('[data-teil]')) { teil = b.dataset.teil; render(); return; }
+    if (b = ev.target.closest('[data-blk]')) { const L = i.loesungen || (i.loesungen = [{}, {}]), l = L[lsgTab] || (L[lsgTab] = {}); (l[teil] = l[teil] || []).push(+b.dataset.blk); if (l[teil].length > 12) l[teil].shift(); save(); render(); return; }
+    if (b = ev.target.closest('[data-mal]')) { const l = (i.loesungen || (i.loesungen = [{}, {}]))[lsgTab]; l.mal = Math.max(2, Math.min(20, (l.mal || 2) + +b.dataset.mal)); save(); render(); return; }
+    if (b = ev.target.closest('[data-fa]')) { const fa = i.fehlerarten || (i.fehlerarten = []), k = +b.dataset.fa, j = fa.indexOf(k); if (j < 0) fa.push(k); else fa.splice(j, 1); save(); render(); return; }
     if (b = ev.target.closest('[data-gew]')) { t.gewechselt = t.gewechselt === b.dataset.gew ? '' : b.dataset.gew; save(); render(); return; }
     for (let k = 0; k < 4; k++) if (b = ev.target.closest('[data-rolle' + k + ']')) { const v = b.getAttribute('data-rolle' + k); if (t.rollen[k] === v) delete t.rollen[k]; else t.rollen[k] = v; save(); render(); return; }
     if (ev.target.closest('#rfGo')) {
-      const f = fehlt(r), e = $('rfErr');
+      const f = fehlt(r, n), e = $('rfErr');
       if (f.length) { e.textContent = 'Trag noch ein: ' + f.join(', ') + '.'; return; }
       r.fertig = true; r.fertigAm = r.fertigAm || new Date().toISOString(); save(); close(); return;
     }
@@ -260,9 +338,12 @@ function open(opts) {
     save(); const e = $('rfErr'); if (e) e.textContent = '';
   });
   ov._close = () => { try { opts.close && opts.close(); } catch (e) {} };
+  /* Zeitbedarf (M18): offene Zeit aufsummieren, je Öffnen höchstens 30 Minuten */
+  const t0 = Date.now();
+  ov._zeit = () => { const r = daten(LS(), n); r.dauer = (r.dauer || 0) + Math.min(1800, Math.round((Date.now() - t0) / 1000)); save(); };
   render('neu');
 }
-function close(still) { const o = $('rfOv'); if (!o) return; const f = o._close; o.remove(); ov = null; if (!still && f) f(); }
+function close(still) { const o = $('rfOv'); if (!o) return; const f = o._close; try { o._zeit && o._zeit(); } catch (e) {} o.remove(); ov = null; if (!still && f) f(); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('rfOv')) close(); });
 
 /* ---------- Einbindung in den Map-Karten 4–12 ----------
@@ -272,7 +353,32 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('rfOv'))
 function karte(o) {
   css(); const n = o.n, oo = Object.assign({ assets: '../assets/srl/' }, o);
   const oeffnen = seite => open({ ls: o.ls, n, save: o.save, assets: oo.assets, close: o.rerender, seite });
-  return {
+  /* Kurzfassung: dann ohne Vorhersage (nach »fertig« gilt der gespeicherte Umfang) */
+  const r0kurz = () => { const r = daten(o.ls(), n); return r.fertig ? !!r.kurz : kurzModus(); };
+  /* Karte 7: kleine Abfrage der Vorhersage im Testschritt */
+  function vorhersageDialog() {
+    const E = SRLD.EXTRA.vorhersage, i = daten(o.ls(), n).individuum, LSo = o.ls();
+    const tests = ((LSo.cards && LSo.cards[n] && LSo.cards[n].data && LSo.cards[n].data.checks) || []).some(Boolean);
+    let sek = i.vorhersage && i.vorhersage.sek != null ? i.vorhersage.sek : 0;
+    const d = document.createElement('div'); d.className = 'rf-ov'; d.id = 'rfVh';
+    const zeichne = () => { d.innerHTML = `<div class="rf-mini" role="dialog" aria-label="Vorhersage">
+      <div class="rf-hdr"><img src="${oo.assets}reagieren.svg" alt=""><div class="t"><b>Vorhersage</b><small>Karte ${n} – jede Person für sich</small></div><button type="button" class="rf-x" data-vx>Abbrechen</button></div>
+      <div class="in"><div class="rf-q">${esc(E.frage)}<small>Rechne mit den Haltepunkten auf der Map. Schreibt eure Vorhersagen getrennt auf, bevor ihr testet.</small></div>
+      <span class="rf-step"><button type="button" data-d="-1" aria-label="weniger">−</button><output>${sek} s</output><button type="button" data-d="1" aria-label="mehr">+</button></span>
+      ${tests ? '<div class="rf-hinweis">Ihr habt schon getestet. Die Vorhersage gilt dann als nachträglich.</div>' : ''}</div>
+      <div class="rf-ft"><div class="info">Nach dem Test vergleichst du sie in der Reflexion.</div><button type="button" class="go" data-ok>Festhalten ✓</button></div></div>`; };
+    zeichne(); ($('stage') || document.body).appendChild(d);
+    d.addEventListener('click', ev => { let b;
+      if (ev.target.closest('[data-vx]')) { d.remove(); return; }
+      if (b = ev.target.closest('[data-d]')) { sek = Math.max(0, Math.min(E.max, sek + +b.dataset.d)); zeichne(); return; }
+      if (ev.target.closest('[data-ok]')) {
+        const alt = i.vorhersage || {};
+        i.vorhersage = { sek, vorTest: !tests || (!!alt.vorTest && alt.sek === sek), am: new Date().toISOString() };
+        try { o.save && o.save(); } catch (e) {} d.remove(); const x = $('extra'); if (x) { const v = x.querySelector('.rfvh'); if (v) v.remove(); } this_test(); }
+    });
+  }
+  let this_test = () => {};
+  const api = {
     /* Zeile »Reflexion« im Schritt »Auswerten«, über der Fehlermeldung */
     aw() {
       const vor = $('aw_err'); if (!vor) return;
@@ -304,14 +410,27 @@ function karte(o) {
       else { el.innerHTML = `<img src="${oo.assets}reagieren.svg" alt=""><span>${t}</span>`; el.title = v.t; }
       el.hidden = false;
     },
-    /* Hinweis »Rollen wechseln« im Testschritt */
+    /* Hinweis »Rollen wechseln« im Testschritt; Karte 7 zusätzlich die Vorhersage vor dem Test (M17) */
     test() {
-      const x = $('extra'); if (!x || x.querySelector('.rfhint')) return;
-      const go = x.querySelector('.awgo'), h = document.createElement('div');
-      h.className = 'rfhint'; h.textContent = '↻ Nach jedem Test die Rollen wechseln!'; h.title = R().regel;
+      const x = $('extra'); if (!x) return;
+      const go = x.querySelector('.awgo');
+      if (extra(n) === 'vorhersage' && !r0kurz()) {
+        let v = x.querySelector('.rfvh');
+        if (!v) { v = document.createElement('div'); v.className = 'rfvh'; x.insertBefore(v, x.firstChild);   /* erst vorhersagen, dann abhaken */
+          v.addEventListener('click', ev => { if (ev.target.closest('button')) vorhersageDialog(); }); }
+        const vh = daten(o.ls(), n).individuum.vorhersage;
+        v.innerHTML = vh && vh.sek != null ? `<span>⏱ Vorhersage: ${vh.sek} s ✓</span><button type="button">ändern</button>`
+          : `<span>⏱ Wartezeit?</span><button type="button">Erst vorhersagen ›</button>`;
+        v.title = SRLD.EXTRA.vorhersage.frage;
+      }
+      if (x.querySelector('.rfhint')) return;
+      const h = document.createElement('div');
+      h.className = 'rfhint'; h.textContent = '↻ Nach jedem Test Rollen tauschen!'; h.title = R().regel;
       if (go) x.insertBefore(h, go); else x.appendChild(h);
     }
   };
+  this_test = () => api.test();
+  return api;
 }
 
 root.RF = { karte, open, status, fehlt, daten, vereinbarungAlt, kurzModus };

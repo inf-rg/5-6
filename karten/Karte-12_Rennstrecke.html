@@ -93,6 +93,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 .variants{display:flex;align-items:center;gap:8px;color:#c9d2dd;font:800 15px Nunito,sans-serif}
 .variants button{min-width:38px;height:32px;border:0;border-radius:8px;background:#7fc4ea;color:var(--deep);font:900 16px Nunito,sans-serif;cursor:pointer}
 .variants button.on{background:#ffc928}
+.variants .vtip{font:800 13.5px Nunito,sans-serif;color:#ffc928;margin-left:4px}
 .lpbtn{position:absolute;left:24px;top:12px;z-index:6;display:flex;align-items:center;gap:8px;height:38px;padding:0 14px 0 4px;border-radius:19px;background:#fffdf6;color:#12355b;text-decoration:none;font:900 14.5px Nunito,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.35)}
 .lpbtn img{width:32px;height:32px}
 /* ---------- SRL Phase 1: Planungsbogen ---------- */
@@ -493,7 +494,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
       <a id="ozoBtn" class="ozo" href="https://ozoblockly.com/editor?lang=en&amp;robot=evo&amp;mode=5" target="_blank" rel="noopener">
         OzoBlockly-Editor öffnen
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-      <div class="variants"><span>Strecke:</span><button type="button" data-v="a" class="on">a</button><button type="button" data-v="b" class="">b</button><button type="button" data-v="c" class="">c</button></div>
+      <div class="variants"><span>Strecke:</span><button type="button" data-v="a" class="on">a</button><button type="button" data-v="b" class="">b</button><button type="button" data-v="c" class="">c</button><span class="vtip" title="Differenzierung: gleiche Aufgabe, unterschiedliche Strecken. Nehmt im Team verschiedene Strecken und vergleicht eure Zeiten.">zu zweit vergleichen</span></div>
       <div class="print"><span>Map drucken (100 %):</span><a id="pr0" href="maps/AK6a_Rennstrecke-a.pdf" target="_blank" rel="noopener">A4</a></div>
     </div>
     <div class="dev-sticker" role="note">Noch im Entwicklungs&shy;stadium!<small>Diese Karte wird noch überarbeitet.</small></div>
@@ -739,7 +740,7 @@ const STEPS=[
   x:'Dein Ziel steht oben. Überlege jetzt, was du brauchst, wie lange es dauert und was schwierig werden könnte.',
   run:async t=>{clearHl();showPlan(true);}},
  {h:'Start',
-  x:"Wähle unten eine Strecke (a, b oder c). Kalibriere Evo auf dem schwarzen Punkt und stelle ihn dann an den START der Linie.",
+  x:"Wähle unten eine Strecke (a, b oder c). Zu zweit nehmt ihr verschiedene und vergleicht eure Zeiten. Kalibriere Evo auf dem schwarzen Punkt und stelle ihn dann an den START der Linie.",
   run:async t=>{clearHl();hl('hlStart');await sleep(2200,t);$('chipStep').classList.add('on');await sleep(3000,t);}},
  {h:'Programmieren',
   x:"Öffne mit dem Knopf unten den echten OzoBlockly-Editor. Siehst du dort schon Blöcke? Lösche sie zuerst mit dem Papierkorb. Stelle dann Stufe 5 ein und baue dein Programm.",
