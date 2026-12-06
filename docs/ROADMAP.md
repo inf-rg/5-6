@@ -1,6 +1,6 @@
 # Ozobot-Lernkarten × Selbstreguliertes Lernen (SRL) – Konzept und Roadmap
 
-Stand: 01.12.2026 · Grundlage: „SRL am Rhein-Gymnasium – Konzept kompakt“, „Methodenblatt Phasierung“, SRL-Poster des Rhein-Gymnasiums (alle vorrangig), DigitUS „SRL mit digitalen Medien“ (ergänzend)
+Stand: 06.12.2026 · Grundlage: „SRL am Rhein-Gymnasium – Konzept kompakt“, „Methodenblatt Phasierung“, SRL-Poster des Rhein-Gymnasiums (alle vorrangig), DigitUS „SRL mit digitalen Medien“ (ergänzend)
 
 ---
 
@@ -78,7 +78,7 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 
 ## Teil C – Roadmap
 
-### Stand am 03.12.2026
+### Stand am 06.12.2026
 
 | Meilenstein | erledigt |
 |---|---|
@@ -95,7 +95,13 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M10 Concept Map in allen Map-Karten | 4 von 4 |
 | M11 Karten 6–12 fertigstellen | 0 von 3 |
 | M12 Erprobung und nächste Einheit | 0 von 3 |
-| **Gesamt** | **50 von 62 (81 %)** |
+| M13 Konzeptdaten hinterlegen | 9 von 9 |
+| M14 Reflexion im Team | 0 von 9 |
+| M15 Concept Map nach dem Konzept | 0 von 6 |
+| M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 0 von 3 |
+| M17 Kartenspezifische Teile | 0 von 6 |
+| M18 Abgleich und Erprobung | 0 von 4 |
+| **Gesamt** | **59 von 99 (60 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -191,10 +197,63 @@ Daten: `srl.conceptmap` (Knoten mit Position, Verbindungen mit Beschriftung) und
 - [ ] Sicherungs-Build anlegen
 - [ ] Ausblick: zweite Einheit mit eigener Problemfrage in Stufe 4–5 (Variablen, Funktionen)
 
+### Programmier-Roadmap: Reflexion und Concept Map nach dem Konzept (ab 06.12.2026)
+
+Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen, Vorwissen-Knoten, Äste, Verbindungswörter, Reflexion im Zweierteam). Festlegungen (06.12.2026): **ein Lernstand pro Person**; **Freitext in jeder Bearbeitungsstufe der Concept Map**; **die Concept Map bleibt Pflicht** vor »Auswertung fertig«; **Vorhersage** in der Reflexion von Karte 7 als genehmigte Ausnahme. Den Teil »Individuum« füllt jede Person allein auf dem eigenen Gerät aus, den Teil »Team« nach dem Gespräch mit der Partnerin oder dem Partner.
+
+#### M13 – Konzeptdaten hinterlegen (`assets/js/srl-daten.js`)
+- [x] `LERNPFAD[n].leitfrage` (planen, auswerten) für die Karten 4–12
+- [x] `LERNPFAD[n].vorwissen`: vorgeschlagene Vorwissen-Knoten je Karte
+- [x] `LERNPFAD[n].reflexion` (individuum, team): Zusatzfrage je Karte
+- [x] `SRLD.REFLEXION`: feste Rahmenfragen (Beteiligung 1–5 mit Folgefragen, Verstehen, Strategie, Rollen, Vereinbarung, Kurzfassung)
+- [x] `SRLD.ASTE` (Programm, Bewegung, Ausgabe, Steuerung, Fehler finden) und `ast` je Begriff
+- [x] Begriffe ergänzt: Editor, mm, Sekunden, Wiederholung, Sensor, rückwärts, »Wiederhole, bis …«, Sprache, testen, beobachten, verbessern; Blocknamen (`bloecke`) laut Konzept, noch mit dem Editor abzugleichen
+- [x] Verbindungswörter nach dem Konzept (11, »endet, wenn« als ein Eintrag); ältere Wörter in gespeicherten Karten bleiben sichtbar
+- [x] Wortauswahl für Verbindungen in der Ablage (die Fußzeile ist für 11 Wörter zu schmal); Ablage scrollt bei vielen Begriffen
+- [x] Karte 10: Stufe 3–4, neuer Pflicht-Begriff »Wiederhole, bis …«
+
+#### M14 – Reflexion im Team als Baustein (`assets/js/reflexion.js`, Schritt »Auswerten«)
+- [ ] Teil »Individuum« allein auf dem eigenen Gerät
+- [ ] Beteiligungsskala 1–5 mit der Folgefrage je Wert
+- [ ] Eigenes Verstehen und Strategie
+- [ ] Teil »Team«: Partnername, dessen Skalenwert, Rollen mit Wechsel, eine Vereinbarung
+- [ ] Zusatzfrage der Karte (`LERNPFAD[n].reflexion`)
+- [ ] Kurzfassung (Skala, eine Folgefrage, Vereinbarung) per Schalter
+- [ ] Vereinbarung in »Mein Lernprozess« der nächsten Karte
+- [ ] Hinweis »Rollen nach jedem Test wechseln« im Testschritt
+- [ ] Daten: `srl.cards[n].reflexion = { individuum, team }`, Partnername im Lernstand
+
+#### M15 – Concept Map nach dem Konzept (`assets/js/concept-map.js`)
+- [ ] Leitfragen in den Dialogen »Vorwissen« und »Auswerten«
+- [ ] Vorgeschlagene Vorwissen-Knoten hervorheben
+- [ ] Farbe je Ast, Startposition neuer Begriffe nach Ast
+- [ ] Neue Begriffe gelb hervorheben
+- [ ] Blocknamen nach dem Abgleich mit dem Editor anzeigen
+- [ ] Freitext in jeder Bearbeitungsstufe (Vorwissen, Auswerten, Ansehen): eigenes Verbindungswort neben der festen Auswahl
+
+#### M16 – Reflexion in Druck, Lehrkraft-Ansicht und Gesamtauswertung
+- [ ] `Druck.html?karte=n`: Reflexion Individuum und Team
+- [ ] `lehrkraft.html`: Reiter »Zusammenarbeit« (Teams über den Partnernamen, Beteiligung nebeneinander, Rollenwechsel, Vereinbarungen)
+- [ ] Gesamtauswertung: Verlauf der Beteiligung und alle Vereinbarungen seit Karte 4
+
+#### M17 – Kartenspezifische Teile (ergänzt M11)
+- [ ] Karte 7: Vorhersage der Gesamtwartezeit, Vergleich in der Reflexion
+- [ ] Karte 8: beide Lösungen festhalten und vergleichen
+- [ ] Karte 10 entlasten: Sprachausgabe als Zusatz
+- [ ] Karte 11: Fehler mit Schleife und Bedingung
+- [ ] Differenzierung: Karte 4 Stufe 1, Karte 6 Stufe 4, Karte 12 Varianten a/b/c
+- [ ] Stolpersteine des Konzepts in `PLAN` übernehmen
+
+#### M18 – Abgleich und Erprobung (ergänzt M8 und M12)
+- [ ] Karten 1–3 und 5 mit dem Material abgleichen
+- [ ] Editor-Stufen mit `Befehle\Stufe 1–5` abgleichen
+- [ ] Zeitbedarf der Reflexion (5–10 Minuten je Karte) messen
+- [ ] Blocknamen der Begriffe mit dem Editor abgleichen
+
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)
 - Phasenleiste und Poster-Knöpfe in jeder Karte (Emotion/Motivation sind jetzt Teil von »Mein Lernprozess« und »Auswerten«)
-- Dialoge »Vorhersage« und »Hilfeleiter« in allen Aufgabenschritten
+- Dialoge »Vorhersage« und »Hilfeleiter« in allen Aufgabenschritten (Ausnahme nach dem Konzept: Vorhersage als Frage in der Reflexion von Karte 7)
 - Neues Datenformat (Schema v2): das bestehende Format wird um `srl` erweitert
 
 ---

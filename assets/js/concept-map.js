@@ -98,13 +98,15 @@ const CSS = `
 .cm-hdr b{font:900 21px Nunito,sans-serif}
 .cm-hdr small{font:700 13.5px Nunito,sans-serif;color:#cfe3f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-hdr .x{margin-left:auto;flex:none;height:40px;border:0;border-radius:11px;padding:0 18px;background:#f58220;color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
-.cm-ablage{background:#eef3f8;border-right:2px solid #12355b;padding:10px 10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.cm-ablage{background:#eef3f8;border-right:2px solid #12355b;padding:10px 10px;display:flex;flex-direction:column;gap:6px;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .cm-ablage h4{margin:0;font:900 15px Nunito,sans-serif;color:#12355b}
 .cm-ablage p{margin:0;font:700 12.5px/1.3 Nunito,sans-serif;color:#5b6f86}
 .cm-ablage .cm-chips{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:5px}
 .cm-ablage .cm-chips button{width:auto!important;margin:0;border:2px solid #12355b;background:#fff;border-radius:10px;padding:5px 9px;font:800 14px Nunito,sans-serif;color:#12355b;cursor:pointer}
 .cm-ablage .cm-chips button.neu{border-color:#f58220;background:#fff1e3}
 .cm-ablage .cm-chips button.neu::after{content:" neu";font-size:11px;color:#c45f0c}
+.cm-ablage .cm-chips.woerter button{border-color:#f58220;color:#a4500b}
+.cm-ablage .cm-chips.woerter button.weg{border-color:#a33;color:#a33}
 .cm-ablage .leer{font:700 13px Nunito,sans-serif;color:#2f7a4b}
 .cm-flaeche{position:relative;background:#fbfcfe;touch-action:none;overflow:hidden}
 .cm-flaeche .cm-svg{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -165,14 +167,19 @@ function open(opts) {
   }
   function render() {
     const c = daten(LS()), alle = begriffe(bis), frei = alle.filter(b => !c.knoten[b.id]);
-    $('cmAblage').innerHTML = '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
+    /* Wortauswahl für eine Verbindung: in der Ablage, weil die Fußzeile für alle Wörter zu schmal ist */
+    const V = SRLD.VERBINDUNGEN, kante = selKante !== null && c.kanten[selKante];
+    const woerter = (attr, k) => '<div class="cm-chips woerter">' + V.map(w => `<button type="button" ${attr}="${esc(w)}">${esc(w)}</button>`).join('')
+      + (k ? '<button type="button" class="weg" data-weg="kante">Löschen</button>' : '') + '</div>';
+    if (offen) $('cmAblage').innerHTML = `<h4>Verbindung</h4><p><b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}</b><br>Welches Wort passt an die Linie?</p>` + woerter('data-wort');
+    else if (kante) $('cmAblage').innerHTML = `<h4>Verbindung ändern</h4><p><b>${esc(wort(kante.von))} → ${esc(wort(kante.nach))}</b><br>jetzt: ${esc(kante.wort)}</p>` + woerter('data-neuwort', true);
+    else $('cmAblage').innerHTML = '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
       + (frei.length ? '<div class="cm-chips">' + frei.map(b => `<button type="button" data-add="${b.id}" class="${neu.includes(b.id) ? 'neu' : ''}">${esc(b.wort)}</button>`).join('') + '</div>' : '<div class="leer">Alle Begriffe liegen auf deiner Karte. ✓</div>');
     $('cmFlaeche').innerHTML = svg(LS(), { bis, markiert: markiert(), neu, sel, selKante });
     ov.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
-    const V = SRLD.VERBINDUNGEN;
     let info = esc(hilfe);
-    if (offen) info = `<b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}:</b> ` + V.map(w => `<button type="button" data-wort="${esc(w)}">${esc(w)}</button>`).join('');
-    else if (selKante !== null && c.kanten[selKante]) info = V.map(w => `<button type="button" data-neuwort="${esc(w)}">${esc(w)}</button>`).join('') + '<button type="button" class="weg" data-weg="kante">Löschen</button>';
+    if (offen) info = `<b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}:</b> Wähle links ein Wort für die Verbindung.`;
+    else if (kante) info = 'Wähle links ein neues Wort oder lösche die Verbindung.';
     else if (sel) info = `<b>${esc(wort(sel))}</b>: Tippe jetzt den zweiten Begriff an.` + (sel !== MITTE ? ' <button type="button" class="weg" data-weg="knoten">In die Ablage</button>' : '');
     $('cmInfo').innerHTML = info;
     const st = $('cmStand');

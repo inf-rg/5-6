@@ -37,53 +37,172 @@
     12: { stuff: ['Map, mit 100 % gedruckt', 'iPad oder Computer', 'Evo kalibriert', 'Stoppuhr zum Vergleich'],
           risks: ['Evo verliert die Linie in Kurven', 'An einer Kreuzung falsch abgebogen', 'Timer startet zu früh oder gar nicht', 'Zu schnell eingestellt'] }
   };
-  /* Lernpfad (Programmier-Roadmap M8): Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte */
+  /* Lernpfad (Programmier-Roadmap M8): Abschnitt, Editor-Stufe, neue Begriffe und Kann-Satz je Karte.
+     Ab M13 für die Map-Karten 4–12 zusätzlich nach dem Konzept »Voraussetzungen und Concept-Map-Stichworte«:
+       vorwissen  – vorgeschlagene Vorwissen-Knoten (Begriffs-ids) für den Planungsschritt
+       leitfrage  – { planen, auswerten }: Leitfrage im Vorwissen- bzw. Auswerte-Dialog der Concept Map
+       reflexion  – { individuum, team }: Zusatzfrage dieser Karte zu den festen Rahmenfragen (REFLEXION) */
   const ABSCHNITTE = { A: 'Einführung', B: 'Sequenz', C: 'Schleife', D: 'Sensoren', E: 'Fehler finden', F: 'Abschluss' };
   const LERNPFAD = {
     1: { abschnitt: 'A', stufe: '1–5', begriffe: ['block', 'stufe'], kann: 'Ich finde einen Block in der richtigen Stufe.' },
     2: { abschnitt: 'A', stufe: '2', begriffe: ['programm', 'befehl'], kann: 'Ich baue ein Programm aus mehreren Blöcken.' },
     3: { abschnitt: 'A', stufe: '2', begriffe: ['ueberspielen', 'kalibrieren'], kann: 'Ich spiele ein Programm auf meinen Evo.' },
-    4: { abschnitt: 'B', stufe: '2', begriffe: ['reihenfolge', 'strecke', 'drehung'], kann: 'Ich plane eine Strecke und messe sie in mm.' },
-    5: { abschnitt: 'B', stufe: '2', begriffe: ['licht', 'klang'], kann: 'Ich kombiniere Fahren, Licht und Klang.' },
-    6: { abschnitt: 'B', stufe: '2', begriffe: ['schritte'], kann: 'Ich rechne eine Strecke in Schritte um.' },
-    7: { abschnitt: 'B', stufe: '2', begriffe: ['warten'], kann: 'Ich lasse Evo an der richtigen Stelle anhalten.' },
-    8: { abschnitt: 'C', stufe: '2', begriffe: ['schleife'], kann: 'Ich fasse gleiche Schritte in einer Schleife zusammen.' },
-    9: { abschnitt: 'D', stufe: '3', begriffe: ['bedingung', 'farbsensor'], kann: 'Ich lasse Evo auf die Untergrundfarbe reagieren.' },
-    10: { abschnitt: 'D', stufe: '4', begriffe: ['abstandssensor'], kann: 'Ich steuere Evo mit meiner Hand.' },
-    11: { abschnitt: 'E', stufe: '2', begriffe: ['fehler'], kann: 'Ich finde und behebe Fehler Block für Block.' },
-    12: { abschnitt: 'F', stufe: '5', begriffe: ['linie', 'kreuzung', 'timer'], kann: 'Ich verbinde alles in einem eigenen Programm.' }
+    4: { abschnitt: 'B', stufe: '2', begriffe: ['reihenfolge', 'strecke', 'drehung'], kann: 'Ich plane eine Strecke und messe sie in mm.',
+         vorwissen: ['programm', 'befehl', 'block', 'ueberspielen', 'kalibrieren'],
+         leitfrage: { planen: 'Welche Begriffe aus den Einführungskarten helfen dir, einen Weg um den Block zu planen?',
+                      auswerten: 'Wo hängt »Reihenfolge« in deiner Map? Mit welchem Begriff verbindest du es?' },
+         reflexion: { individuum: 'Welchen Vorschlag von mir hat das Team übernommen, welchen nicht? Wie wurde das entschieden?',
+                      team: 'Wie haben wir die Strecken geschätzt und gemessen? Wer hat was gemacht, und wie haben wir die Werte verglichen?' } },
+    5: { abschnitt: 'B', stufe: '2', begriffe: ['licht', 'klang'], kann: 'Ich kombiniere Fahren, Licht und Klang.',
+         vorwissen: ['reihenfolge', 'block', 'strecke'],
+         leitfrage: { planen: 'Was weißt du schon über Reihenfolge, Strecke und Drehung? Welche Blöcke brauchst du für Licht und Klang?',
+                      auswerten: 'Wie hängen Licht und Klang mit dem Fahren zusammen?' },
+         reflexion: { individuum: 'Welche Idee für Licht oder Klang war meine? Erkläre, warum sie zur Fahrt passt.',
+                      team: 'Wie haben wir uns auf eine Idee geeinigt, wenn wir verschiedene hatten?' } },
+    6: { abschnitt: 'B', stufe: '2', begriffe: ['schritte'], kann: 'Ich rechne eine Strecke in Schritte um.',
+         vorwissen: ['strecke', 'mm', 'reihenfolge', 'drehung'],
+         leitfrage: { planen: 'Wie viele Zentimeter ist ein Schritt? Was weißt du schon über Strecken?',
+                      auswerten: 'Wie verbindest du »Schritte« mit »Strecke«? Welches Wort schreibst du an die Linie?' },
+         reflexion: { individuum: 'Erkläre den Rechenweg von Strecke zu Schritten so, dass dein Partner oder deine Partnerin ihn nachmachen kann.',
+                      team: 'Wer hat gerechnet und wer kontrolliert? Haben wir die Rollen getauscht? Was hat die Kontrolle gebracht?' } },
+    7: { abschnitt: 'B', stufe: '2', begriffe: ['warten'], kann: 'Ich lasse Evo an der richtigen Stelle anhalten.',
+         vorwissen: ['schritte', 'strecke', 'licht', 'klang', 'reihenfolge'],
+         leitfrage: { planen: 'Was musst du tun, damit Evo an der richtigen Stelle anhält? Was weißt du schon über Sekunden?',
+                      auswerten: 'Was passiert mit der Bewegung, wenn Evo wartet? Mit welchem Begriff verbindest du »Warten«?' },
+         reflexion: { individuum: 'Sage vorher, wie lange Evo insgesamt wartet, bevor ihr testet. Stimmte deine Vorhersage?',
+                      team: 'Haben wir die Vorhersagen vor dem Test getrennt notiert und danach verglichen? Was haben wir daraus gelernt?' } },
+    8: { abschnitt: 'C', stufe: '2', begriffe: ['schleife'], kann: 'Ich fasse gleiche Schritte in einer Schleife zusammen.',
+         vorwissen: ['reihenfolge', 'strecke', 'drehung', 'schritte'],
+         leitfrage: { planen: 'Welche Schritte wiederholen sich auf der Treppe? Welche Begriffe brauchst du dafür?',
+                      auswerten: 'Was wiederholt die Schleife? Mit welchem Begriff verbindest du sie?' },
+         reflexion: { individuum: 'Welche der beiden richtigen Lösungen finde ich tragfähiger, wenn die Treppe doppelt so hoch wäre? Begründe.',
+                      team: 'Haben wir bewusst nach der zweiten Lösung gesucht? Wie haben wir beide Lösungen gemeinsam bewertet?' } },
+    9: { abschnitt: 'D', stufe: '3', begriffe: ['bedingung', 'farbsensor'], kann: 'Ich lasse Evo auf die Untergrundfarbe reagieren.',
+         vorwissen: ['schleife', 'reihenfolge', 'drehung'],
+         leitfrage: { planen: 'Was soll Evo tun, wenn er den roten Zaun sieht? Welche Begriffe gehören zu »wenn … dann«?',
+                      auswerten: 'Was prüft die Bedingung? Wie hängt sie mit dem Farbsensor zusammen?' },
+         reflexion: { individuum: 'Formuliere die Regel in »Wenn … dann …« in eigenen Worten. Habe ich sie meinem Partner oder meiner Partnerin erklärt oder nur vorgemacht?',
+                      team: 'Wer hat getestet, wer beobachtet? Haben wir Beobachtungen aufgeschrieben, bevor wir etwas geändert haben?' } },
+    10: { abschnitt: 'D', stufe: '3–4', begriffe: ['abstandssensor', 'wiederholebis'], kann: 'Ich steuere Evo mit meiner Hand.',
+          vorwissen: ['schleife', 'bedingung', 'farbsensor'],
+          leitfrage: { planen: 'Woran erkennt Evo deine Hand und woran die Garage? Welche Begriffe helfen dir?',
+                       auswerten: 'Wann endet die Wiederholung? Wie hängen Abstandssensor und Farbsensor mit der Schleife zusammen?' },
+          reflexion: { individuum: 'Welche Aufgabe (Hand führen, Evo beobachten, Programm ändern) habe ich übernommen? Habe ich auch eine andere ausprobiert?',
+                       team: 'Wie sind wir damit umgegangen, wenn eine Pylone berührt wurde und wir von vorn beginnen mussten? Was hat uns geholfen?' } },
+    11: { abschnitt: 'E', stufe: '2', begriffe: ['fehler'], kann: 'Ich finde und behebe Fehler Block für Block.',
+          vorwissen: ['reihenfolge', 'strecke', 'schritte', 'drehung', 'licht'],
+          leitfrage: { planen: 'Wie gehst du vor, um einen Fehler zu finden? Welche Begriffe aus den Karten davor helfen dir?',
+                       auswerten: 'Wo lag dein Fehler? Wie hast du ihn gefunden? Wo hängt »Fehler« in deiner Map?' },
+          reflexion: { individuum: 'Welchen Fehler habe ich selbst gefunden, und woran habe ich ihn erkannt?',
+                       team: 'Haben wir erst einzeln gesucht und dann verglichen? Hat das gegenüber gemeinsamem Suchen etwas verbessert?' } },
+    12: { abschnitt: 'F', stufe: '5', begriffe: ['linie', 'kreuzung', 'timer'], kann: 'Ich verbinde alles in einem eigenen Programm.',
+          vorwissen: ['schleife', 'bedingung', 'farbsensor', 'warten', 'licht', 'fehler'],
+          leitfrage: { planen: 'Welche Begriffe aus allen Karten brauchst du für die Rennstrecke? Markiere sie in deiner Map.',
+                       auswerten: 'Welche Verbindung war für dich neu? Welche ist noch offen und wird dein nächstes Ziel?' },
+          reflexion: { individuum: 'Welche Verbindung in meiner Map war neu? Wie hat mir mein Partner oder meine Partnerin geholfen, sie zu verstehen?',
+                       team: 'Wie hat sich unsere Zusammenarbeit seit Karte 4 verändert? Was behalten wir bei, was machen wir nächstes Mal anders?' } }
   };
-  /* Begriffe der Concept Map; kat = Kategorie im Editor (englisch wie in OzoBlockly) */
+  /* Äste der Concept Map (Konzept Abschnitt 2): Programm in der Mitte, vier Äste.
+     farbe ist ein Vorschlag für die Darstellung (Programmier-Roadmap M15). */
+  const ASTE = {
+    zentrum: { name: 'Programm', farbe: '#12355b' },
+    bewegung: { name: 'Bewegung', farbe: '#2f7fc1' },
+    ausgabe: { name: 'Ausgabe', farbe: '#c2410c' },
+    steuerung: { name: 'Steuerung', farbe: '#2f9e55' },
+    fehler: { name: 'Fehler finden', farbe: '#8e44ad' }
+  };
+  /* Begriffe der Concept Map
+     karte – ab dieser Karte liegt der Begriff in der Ablage
+     kat   – Kategorie im Editor (englisch wie in OzoBlockly)
+     ast   – Ast der Concept Map (ASTE)
+     bloecke – Blöcke im Editor laut Konzept; nur move forward, rotate left/right und set top light color
+               stehen bisher auf den Karten, die übrigen sind noch mit dem Editor abzugleichen.
+     Pflicht-Begriffe einer Karte stehen in LERNPFAD[n].begriffe; die übrigen sind ergänzende Begriffe. */
   const BEGRIFFE = [
-    { id: 'programm', wort: 'Programm', karte: 2, kat: '' },
-    { id: 'block', wort: 'Block', karte: 1, kat: '' },
-    { id: 'stufe', wort: 'Stufe', karte: 1, kat: '' },
-    { id: 'befehl', wort: 'Befehl', karte: 2, kat: '' },
-    { id: 'ueberspielen', wort: 'Überspielen', karte: 3, kat: '' },
-    { id: 'kalibrieren', wort: 'Kalibrieren', karte: 3, kat: '' },
-    { id: 'reihenfolge', wort: 'Reihenfolge', karte: 4, kat: '' },
-    { id: 'strecke', wort: 'Strecke', karte: 4, kat: 'Movement' },
-    { id: 'drehung', wort: 'Drehung', karte: 4, kat: 'Movement' },
-    { id: 'licht', wort: 'Licht', karte: 5, kat: 'Light Effects' },
-    { id: 'klang', wort: 'Klang', karte: 5, kat: 'Sounds' },
-    { id: 'schritte', wort: 'Schritte', karte: 6, kat: 'Movement' },
-    { id: 'warten', wort: 'Warten', karte: 7, kat: 'Timing' },
-    { id: 'schleife', wort: 'Schleife', karte: 8, kat: 'Loops' },
-    { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic' },
-    { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Sensors' },
-    { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors' },
-    { id: 'fehler', wort: 'Fehler finden', karte: 11, kat: '' },
-    { id: 'linie', wort: 'Linie folgen', karte: 12, kat: 'Line Navigation' },
-    { id: 'kreuzung', wort: 'Kreuzung', karte: 12, kat: 'Line Navigation' },
-    { id: 'timer', wort: 'Timer', karte: 12, kat: 'Timing' }
+    { id: 'programm', wort: 'Programm', karte: 2, kat: '', ast: 'zentrum' },
+    { id: 'block', wort: 'Block', karte: 1, kat: '', ast: 'zentrum' },
+    { id: 'stufe', wort: 'Stufe', karte: 1, kat: '', ast: 'zentrum' },
+    { id: 'editor', wort: 'Editor', karte: 1, kat: '', ast: 'zentrum' },
+    { id: 'befehl', wort: 'Befehl', karte: 2, kat: '', ast: 'zentrum' },
+    { id: 'ueberspielen', wort: 'Überspielen', karte: 3, kat: '', ast: 'zentrum' },
+    { id: 'kalibrieren', wort: 'Kalibrieren', karte: 3, kat: '', ast: 'zentrum', bloecke: ['calibrate'] },
+    { id: 'reihenfolge', wort: 'Reihenfolge', karte: 4, kat: '', ast: 'steuerung' },
+    { id: 'strecke', wort: 'Strecke', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['move forward'] },
+    { id: 'mm', wort: 'mm', karte: 4, kat: '', ast: 'bewegung' },
+    { id: 'drehung', wort: 'Drehung', karte: 4, kat: 'Movement', ast: 'bewegung', bloecke: ['rotate left', 'rotate right'] },
+    { id: 'licht', wort: 'Licht', karte: 5, kat: 'Light Effects', ast: 'ausgabe', bloecke: ['set top light color'] },
+    { id: 'klang', wort: 'Klang', karte: 5, kat: 'Sounds', ast: 'ausgabe', bloecke: ['play sound'] },
+    { id: 'schritte', wort: 'Schritte', karte: 6, kat: 'Movement', ast: 'bewegung' },
+    { id: 'warten', wort: 'Warten', karte: 7, kat: 'Timing', ast: 'ausgabe', bloecke: ['wait'] },
+    { id: 'sekunden', wort: 'Sekunden', karte: 7, kat: '', ast: 'ausgabe' },
+    { id: 'schleife', wort: 'Schleife', karte: 8, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat'] },
+    { id: 'wiederholung', wort: 'Wiederholung', karte: 8, kat: '', ast: 'steuerung' },
+    { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if'] },
+    { id: 'sensor', wort: 'Sensor', karte: 9, kat: '', ast: 'steuerung' },
+    { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Sensors', ast: 'steuerung' },
+    { id: 'rueckwaerts', wort: 'rückwärts', karte: 9, kat: 'Movement', ast: 'bewegung', bloecke: ['move backward'] },
+    { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors', ast: 'steuerung' },
+    { id: 'wiederholebis', wort: 'Wiederhole, bis …', karte: 10, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat until'] },
+    { id: 'sprache', wort: 'Sprache', karte: 10, kat: '', ast: 'ausgabe', bloecke: ['say'] },
+    { id: 'fehler', wort: 'Fehler finden', karte: 11, kat: '', ast: 'fehler' },
+    { id: 'testen', wort: 'testen', karte: 11, kat: '', ast: 'fehler' },
+    { id: 'beobachten', wort: 'beobachten', karte: 11, kat: '', ast: 'fehler' },
+    { id: 'verbessern', wort: 'verbessern', karte: 11, kat: '', ast: 'fehler' },
+    { id: 'linie', wort: 'Linie folgen', karte: 12, kat: 'Line Navigation', ast: 'bewegung', bloecke: ['follow line'] },
+    { id: 'kreuzung', wort: 'Kreuzung', karte: 12, kat: 'Line Navigation', ast: 'bewegung' },
+    { id: 'timer', wort: 'Timer', karte: 12, kat: 'Timing', ast: 'steuerung', bloecke: ['timer'] }
   ];
-  /* Beschriftungen für Verbindungen (feste Auswahl, damit keine Tastatur nötig ist) */
-  const VERBINDUNGEN = ['besteht aus', 'braucht', 'steuert', 'wiederholt', 'prüft', 'gehört zu', 'hilft bei'];
+  /* Beschriftungen für Verbindungen (feste Auswahl, damit keine Tastatur nötig ist), nach dem Konzept.
+     Verbindungen, die noch ein älteres Wort tragen (»gehört zu«, »hilft bei«), bleiben im Lernstand
+     und werden weiter angezeigt; zur Auswahl stehen nur noch diese Wörter. */
+  const VERBINDUNGEN = ['braucht', 'besteht aus', 'wiederholt', 'prüft', 'misst', 'steuert', 'ersetzt', 'ergänzt', 'liegt in', 'führt zu', 'endet, wenn'];
+  /* Reflexion im Team: feste Rahmenfragen, auf jedem Formular gleich (Konzept Abschnitt 3).
+     Jede Person füllt ihren Lernstand auf dem eigenen Gerät aus: erst »Individuum« allein,
+     dann »Team« im Gespräch mit der Partnerin oder dem Partner. Dazu kommt die Zusatzfrage
+     der Karte (LERNPFAD[n].reflexion). Umsetzung als Baustein: Programmier-Roadmap M14. */
+  const REFLEXION = {
+    regel: 'Wechselt nach jedem Test die Rollen: Ozobot bedienen, Map lesen, messen, notieren.',
+    sprache: 'Eine geringe Beteiligung oder eine offene Frage ist ein Anlass zum Lernen, kein Vorwurf.',
+    individuum: {
+      beteiligung: {
+        frage: 'Wie haben wir uns bei dieser Karte eingebracht?',
+        skala: ['ich viel weniger als mein Partner oder meine Partnerin', 'ich etwas weniger', 'gleichberechtigt', 'ich etwas mehr', 'ich viel mehr'],
+        /* Folgefrage je Skalenwert 1–5 */
+        folge: {
+          1: ['Was hat mich gebremst?', 'Was kann ich beim nächsten Mal tun, um mich mehr einzubringen?'],
+          2: ['Was hat mich gebremst?', 'Was kann ich beim nächsten Mal tun, um mich mehr einzubringen?'],
+          3: ['Woran habe ich gemerkt, dass es gleichberechtigt war?', 'Was wollen wir beibehalten?'],
+          4: ['Was kann ich beim nächsten Mal tun, um meine Partnerin oder meinen Partner mehr einzubeziehen?'],
+          5: ['Was kann ich beim nächsten Mal tun, um meine Partnerin oder meinen Partner mehr einzubeziehen?']
+        }
+      },
+      verstehen: ['Erkläre den neuen Begriff dieser Karte in eigenen Worten, ohne auf die Map zu schauen.', 'Was ist mir noch unklar?'],
+      strategie: {
+        frage: 'Welche Strategie hat mir geholfen?',
+        optionen: ['vorhersagen', 'Schritt für Schritt testen', 'Map ansehen'],
+        wieder: 'Würde ich sie wieder nutzen?'
+      }
+    },
+    team: {
+      vergleichen: 'Legt eure Skalenwerte nebeneinander. Stimmen sie überein? Wenn nicht, woran liegt das?',
+      rollen: {
+        frage: 'Wer hat den Ozobot bedient, die Map gelesen, gemessen, notiert?',
+        optionen: ['Ozobot bedient', 'Map gelesen', 'gemessen', 'notiert'],
+        wechsel: 'Habt ihr gewechselt?',
+        naechstes: 'Wer übernimmt beim nächsten Mal welche Rolle?'
+      },
+      vereinbarung: 'Auf welche eine Sache wollen wir bei der nächsten Karte in der Zusammenarbeit achten?',
+      partner: 'Deine Partnerin oder dein Partner ergänzt oder korrigiert deine Erklärung.'
+    },
+    /* Kurzfassung bei knapper Zeit: Skala, eine Folgefrage, Vereinbarung */
+    kurz: ['beteiligung', 'folge', 'vereinbarung']
+  };
   const KEY = (window.LSX && LSX.KEY) || 'inf-rg-5-6:lernstand';
   window.SRLD = {
-    CARDS, KEY, ABSCHNITTE, LERNPFAD, BEGRIFFE, VERBINDUNGEN,
+    CARDS, KEY, ABSCHNITTE, LERNPFAD, BEGRIFFE, VERBINDUNGEN, ASTE, REFLEXION,
     pfad: n => LERNPFAD[n] || null,
     begriff: id => BEGRIFFE.find(b => b.id === id) || null,
+    ast: id => ASTE[(BEGRIFFE.find(b => b.id === id) || {}).ast] || null,
     /* Lernstand aus dem Browser-Speicher lesen */
     load() {
       try { const t = localStorage.getItem(KEY); if (t) { const o = JSON.parse(t); if (o && o.app === 'ozobot-lernkarten') return o; } } catch (e) {}
