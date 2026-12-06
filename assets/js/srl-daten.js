@@ -151,7 +151,7 @@
     { id: 'bedingung', wort: 'Bedingung', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if surface color is … (3)', 'if … do (4)'] },
     { id: 'sensor', wort: 'Sensor', karte: 9, kat: '', ast: 'steuerung' },
     { id: 'farbsensor', wort: 'Farbsensor', karte: 9, kat: 'Logic', ast: 'steuerung', bloecke: ['if surface color is … (3)', 'get surface color (4)'] },
-    { id: 'rueckwaerts', wort: 'rückwärts', karte: 9, kat: 'Movement', ast: 'bewegung', bloecke: ['move backward … steps (2)'] },
+    { id: 'rueckwaerts', wort: 'rückwärts', karte: 9, kat: 'Movement', ast: 'bewegung', bloecke: ['move backward … steps (2)'] },  /* im Block »move« die Auswahl »backward« (am Editor bestätigt) */
     { id: 'abstandssensor', wort: 'Abstandssensor', karte: 10, kat: 'Sensors', ast: 'steuerung', bloecke: ['object in front … if (3)', 'read proximity sensor (4)'] },
     { id: 'wiederholebis', wort: 'Wiederhole, bis …', karte: 10, kat: 'Loops', ast: 'steuerung', bloecke: ['repeat forever + break out of loop (3)', 'repeat while / until (4)'] },
     { id: 'sprache', wort: 'Sprache', karte: 10, kat: 'Sounds', ast: 'ausgabe', bloecke: ['say color … (2)'] },

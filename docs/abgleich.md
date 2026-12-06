@@ -33,7 +33,7 @@ wenn ein Begriff angetippt ist.
 |---|---|---|
 | Kalibrieren | – | kein Block: Kalibrieren gehört zum Überspielen (Karte 3, »FLASHING«). Das Konzept nennt »calibrate«. |
 | Strecke, Schritte | move forward … steps (2), move distance: mm (4) | In Stufe 2 heißt der Block »move forward distance … step(s) speed …«. |
-| rückwärts | move backward … steps (2) | Annahme: »forward/backward« ist ein Auswahlfeld im Block »move«. Stufe 1 hat eigene Rückwärts-Bilder. |
+| rückwärts | move backward … steps (2) | Bestätigt (06.12.2026): »forward/backward« ist ein Auswahlfeld im Block »move« (move forward/backward, distance, speed). Stufe 1 hat eigene Rückwärts-Bilder. |
 | Drehung | rotate left / right (2), rotate angle: deg (4) | In Stufe 2 »rotate slight left« mit Auswahlfeld. |
 | Licht | set top light color (2) | |
 | Klang | play happy … (2) | Das Konzept nennt »play sound«; im Editor heißt der Block »play« mit Auswahl (happy, sad, …). |
