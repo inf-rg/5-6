@@ -33,14 +33,14 @@ wenn ein Begriff angetippt ist.
 |---|---|---|
 | Kalibrieren | – | kein Block: Kalibrieren gehört zum Überspielen (Karte 3, »FLASHING«). Das Konzept nennt »calibrate«. |
 | Strecke, Schritte | move forward … steps (2), move distance: mm (4) | In Stufe 2 heißt der Block »move forward distance … step(s) speed …«. |
-| rückwärts | move backward … steps (2) | Annahme: »forward/backward« ist ein Auswahlfeld im Block »move«. Stufe 1 hat eigene Rückwärts-Bilder. |
+| rückwärts | move backward … steps (2) | Bestätigt (06.12.2026): »forward/backward« ist ein Auswahlfeld im Block »move« (move forward/backward, distance, speed). Stufe 1 hat eigene Rückwärts-Bilder. |
 | Drehung | rotate left / right (2), rotate angle: deg (4) | In Stufe 2 »rotate slight left« mit Auswahlfeld. |
 | Licht | set top light color (2) | |
 | Klang | play happy … (2) | Das Konzept nennt »play sound«; im Editor heißt der Block »play« mit Auswahl (happy, sad, …). |
 | Sprache | say color … (2) | auch »say number«, »say direction«. Das Konzept nennt »say«. |
 | Warten | wait … second(s) (2) | Kategorie »Timing« (in Stufe 1 »Wait«). |
 | Schleife | repeat … times (2), repeat forever (2) | Das Konzept nennt »repeat«. |
-| Wiederhole, bis … | repeat forever + break out of loop (3), repeat while / until (4) | Das Konzept nennt »repeat until«. Im Editor zeigt der Block »repeat while«; »until« ist vermutlich das Auswahlfeld (wie in Blockly). Bitte am Editor prüfen. |
+| Wiederhole, bis … | repeat forever + break out of loop (3), repeat while / until (4) | Bestätigt (06.12.2026): Der Block »repeat« hat die Auswahl »while« / »until«. »repeat until« ist also diese Auswahl. Das Konzept nennt »repeat until«. |
 | Bedingung | if surface color is … (3), if … do (4) | In Stufe 3 steckt die Bedingung im Block (Kategorie »Logic«). |
 | Farbsensor | if surface color is … (3), get surface color (4) | Kategorie »Logic« (nicht »Sensors«). |
 | Abstandssensor | object in front … if (3), read proximity sensor (4) | Kategorie »Sensors«. |

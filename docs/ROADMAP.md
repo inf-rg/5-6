@@ -251,7 +251,7 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Editor-Stufen mit den Befehls-Dateien der Stufen 1–5 abgeglichen: alle Karten passen
 - [x] Zeitbedarf der Reflexion wird gespeichert und in der Lehrkraft-Ansicht angezeigt (Reiter »Zusammenarbeit«)
 - [ ] Zeitbedarf (5–10 Minuten je Karte) in der Erprobung messen
-- [x] Blocknamen der Begriffe mit dem Editor abgeglichen (offen: »repeat until« am Editor bestätigen)
+- [x] Blocknamen der Begriffe mit dem Editor abgeglichen (»repeat until« und »move backward« am Editor bestätigt)
 
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)
