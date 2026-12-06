@@ -365,6 +365,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 <script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/karten-player.js"></script>
 <script src="../assets/js/concept-map.js"></script>
+<script src="../assets/js/reflexion.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -776,6 +777,9 @@ const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
 if(window.SRLD&&SRLD.pfad(THIS)&&STEPS[1]&&STEPS[1].h==='Die Aufgabe')STEPS[1].x+=' Danach kannst du sagen: »'+SRLD.pfad(THIS).kann+'«';
 if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const r1=lpRender;lpRender=function(){r1();cm.lp();};const r2=awRender;awRender=function(){r2();cm.aw();};const r3=awCheck;awCheck=function(){return cm.check(r3());};}
+/* Reflexion im Team (assets/js/reflexion.js): Pflicht in »Auswerten«, Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
+if(window.RF){const rf=RF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
+  const f1=lpRender;lpRender=function(){f1();rf.lp();};const f2=awRender;awRender=function(){f2();rf.aw();};const f3=awCheck;awCheck=function(){return rf.check(f3());};const f4=renderChecks;renderChecks=function(){f4();rf.test();};}
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);
