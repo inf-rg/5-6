@@ -8,12 +8,18 @@
    Daten im Lernstand:
      srl.conceptmap = { knoten: { id: {x, y} }, kanten: [{von, nach, wort}], am }
      srl.cards[n].conceptmap = { brauche: [id, …] }
+   Aus der ZIB-Arbeitskopie (Vorwissen.html, Praxistipp »Vorwissen mit Concept-Maps aktivieren«) übernommen (M19):
+     srl.conceptmap.eigene = { id: { wort, frage: true|false, karte, am } }   – eigene Begriffe und offene Fragen
+     (ids beginnen mit »e_«; sie liegen wie die festen Begriffe unter knoten und können verbunden werden)
+     Vorwissen-Dialog mit drei Schritten (Sammeln · Verbinden · Offene Fragen), »Als Bild speichern« (PNG) in jedem Modus.
    Klassisches Skript (kein Modul), braucht srl-daten.js.
    In den Map-Karten 4–12 hängt es sich selbst ein (siehe unten).
    ===================================================================== */
 (function (root) {
 'use strict';
 const W = 720, H = 540, MITTE = 'programm';
+let EIG = {};                                   /* eigene Begriffe und offene Fragen des geladenen Lernstands */
+const eigen = id => /^e_/.test(id) ? EIG[id] || null : null;
 const $ = id => document.getElementById(id);
 const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
@@ -21,7 +27,7 @@ const esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g,
 function daten(LS) {
   LS.srl = LS.srl || { cards: {} }; LS.srl.cards = LS.srl.cards || {};
   const c = LS.srl.conceptmap || (LS.srl.conceptmap = { knoten: {}, kanten: [] });
-  c.knoten = c.knoten || {}; c.kanten = c.kanten || [];
+  c.knoten = c.knoten || {}; c.kanten = c.kanten || []; c.eigene = c.eigene || {}; EIG = c.eigene;
   if (!c.knoten[MITTE]) c.knoten[MITTE] = { x: W / 2, y: H / 2 };
   return c;
 }
@@ -33,7 +39,7 @@ function kartenDaten(LS, n) {
 }
 const begriffe = bis => SRLD.BEGRIFFE.filter(b => b.karte <= bis || b.id === MITTE);
 const neueBegriffe = n => ((SRLD.pfad(n) || {}).begriffe || []).filter(id => id !== MITTE);
-const wort = id => (SRLD.begriff(id) || { wort: id }).wort;
+const wort = id => { const e = eigen(id); return e ? e.wort : (SRLD.begriff(id) || { wort: id }).wort; };
 /* Stand einer Karte: welche neuen Begriffe sind noch nicht eingebaut (platziert und verbunden)? */
 function status(LS, n) {
   const c = (LS.srl && LS.srl.conceptmap) || { knoten: {}, kanten: [] };
@@ -43,24 +49,35 @@ function status(LS, n) {
 }
 
 /* ---------- Zeichnen ---------- */
-const kat = id => (SRLD.begriff(id) || {}).kat || '';
+const kat = id => eigen(id) ? (eigen(id).frage ? 'offene Frage' : 'eigener Begriff') : (SRLD.begriff(id) || {}).kat || '';
 /* Blockname unter dem Begriff (M15/M18): erster Block des Begriffs, gekürzt; sonst die Kategorie im Editor */
-const blockKurz = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : []; if (!bl.length) return '';
+const blockKurz = id => { const bl = SRLD.bloecke && !eigen(id) ? SRLD.bloecke(id) : []; if (!bl.length) return '';
   return bl[0].text.split(/ …| \+ | to next/)[0].replace(/:$/, '').trim(); };
 const unter = id => blockKurz(id) || kat(id);
 /* ausführlich für die Infozeile: alle Blöcke mit Stufe */
-const blockInfo = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : [], k = kat(id);
+const blockInfo = id => { const bl = SRLD.bloecke && !eigen(id) ? SRLD.bloecke(id) : [], k = kat(id);
   return bl.length ? 'Im Editor' + (k ? ' (' + k + ')' : '') + ': ' + bl.map(x => '»' + x.text + '«' + (x.stufe ? ' ab Stufe ' + x.stufe : '')).join(', ') : ''; };
 /* Kasten in der Ablage, wenn ein Begriff ausgewählt ist */
-const blockKasten = id => { const bl = SRLD.bloecke ? SRLD.bloecke(id) : [], k = kat(id); if (!bl.length) return '';
+const blockKasten = id => { const bl = SRLD.bloecke && !eigen(id) ? SRLD.bloecke(id) : [], k = kat(id); if (!bl.length) return '';
   return `<div class="blockinfo"><b>${esc(wort(id))} im Editor</b>${k ? `<small>Kategorie ${esc(k)}</small>` : ''}`
     + bl.map(x => `<code>${esc(x.text)}</code>${x.stufe ? `<small>ab Stufe ${x.stufe}</small>` : ''}`).join('') + '</div>'; };
 /* Farbe des Asts (SRLD.ASTE); ohne Ast dunkelblau */
-const astFarbe = id => ((SRLD.ast && SRLD.ast(id)) || {}).farbe || '#12355b';
+const EIGEN_FARBE = '#6b4fa0', FRAGE_FARBE = '#6b7480';
+const astFarbe = id => { const e = eigen(id); if (e) return e.frage ? FRAGE_FARBE : EIGEN_FARBE; return ((SRLD.ast && SRLD.ast(id)) || {}).farbe || '#12355b'; };
 const NEU_FILL = '#fff3b0', NEU_STROKE = '#c99a00';      /* neue Begriffe gelb hervorgehoben (Konzept) */
 const TIPP = '#e0a800';                                   /* vorgeschlagene Vorwissen-Knoten */
-const bw = id => Math.max(84, Math.round(wort(id).length * 9.6) + 28, Math.round(unter(id).length * 6.6) + 22);
-const bh = id => unter(id) ? 48 : 36;
+const bw = id => Math.max(84, Math.round(Math.max(...zeilen(id).map(z => z.length)) * 9.6) + 28, Math.round(unter(id).length * 6.6) + 22);
+const bh = id => (unter(id) ? 48 : 36) + (zeilen(id).length - 1) * 20;
+const kurz = (t, m) => t.length > m ? t.slice(0, m - 1) + '…' : t;
+/* Zeilen eines Knotens: feste Begriffe einzeilig, eigene Begriffe und Fragen bis zu zwei Zeilen à 22 Zeichen */
+function zeilen(id) {
+  const e = eigen(id), t = (e && e.frage ? '? ' : '') + wort(id);
+  if (!e || t.length <= 22) return [t];
+  const w = t.split(' '); let a = '';
+  while (w.length && (a + ' ' + w[0]).trim().length <= 22) a = (a + ' ' + w.shift()).trim();
+  if (!a) a = w.shift().slice(0, 21) + '-';
+  return [a, kurz(w.join(' '), 22)].filter(Boolean);
+}
 function randpunkt(a, b) {           /* Punkt auf dem Rand von Knoten b auf der Linie a → b */
   const dx = b.x - a.x, dy = b.y - a.y, hw = b.w / 2 + 3, hh = b.h / 2 + 3;
   if (!dx && !dy) return { x: b.x, y: b.y };
@@ -70,7 +87,7 @@ function randpunkt(a, b) {           /* Punkt auf dem Rand von Knoten b auf der 
 /* o: { bis, markiert:[ids], neu:[ids], sel, selKante, nurSvg } */
 function svg(LS, o) {
   const c = daten(LS), bis = o.bis || 12;
-  const ok = new Set(begriffe(bis).map(b => b.id));
+  const ok = new Set(begriffe(bis).map(b => b.id).concat(Object.keys(c.eigene || {})));
   const K = {};
   Object.keys(c.knoten).filter(id => ok.has(id)).forEach(id => { K[id] = { x: c.knoten[id].x, y: c.knoten[id].y, w: bw(id), h: bh(id) }; });
   let vb = `0 0 ${W} ${H}`;
@@ -93,12 +110,13 @@ function svg(LS, o) {
   Object.keys(K).forEach(id => {
     const k = K[id], mitte = id === MITTE, mark = (o.markiert || []).includes(id), neu = (o.neu || []).includes(id), sel = o.sel === id;
     const tipp = !mark && (o.tipp || []).includes(id);
-    const fill = mitte ? '#12355b' : mark ? '#ffe58a' : neu ? NEU_FILL : '#fff';
+    const fr = (eigen(id) || {}).frage;
+    const fill = mitte ? '#12355b' : mark ? '#ffe58a' : neu ? NEU_FILL : fr ? '#f1f3f6' : '#fff';
     const stroke = sel ? '#f58220' : neu ? NEU_STROKE : tipp ? TIPP : astFarbe(id);
     s += `<g class="cm-knoten" data-id="${id}" transform="translate(${k.x.toFixed(1)} ${k.y.toFixed(1)})">`
-      + `<rect x="${-k.w / 2}" y="${-k.h / 2}" width="${k.w}" height="${k.h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 4 : neu || tipp ? 3 : 2.5}"${(neu || tipp) && !sel ? ' stroke-dasharray="6 4"' : ''}/>`
-      + `<text y="${unter(id) ? -2 : 6}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="17" font-weight="900" fill="${mitte ? '#fff' : '#12355b'}">${mark ? '★ ' : ''}${esc(wort(id))}</text>`
-      + (unter(id) ? `<text y="15" text-anchor="middle" font-family="${blockKurz(id) ? 'Menlo,Consolas,monospace' : 'Nunito,sans-serif'}" font-size="11.5" font-weight="700" fill="#5b6f86">${esc(unter(id))}</text>` : '')
+      + `<rect x="${-k.w / 2}" y="${-k.h / 2}" width="${k.w}" height="${k.h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${sel ? 4 : neu || tipp ? 3 : 2.5}"${(neu || tipp || fr) && !sel ? ' stroke-dasharray="6 4"' : ''}/>`
+      + zeilen(id).map((z, i, a) => `<text y="${(unter(id) ? -2 : 6) - (a.length - 1) * 10 + i * 20}" text-anchor="middle" font-family="Nunito,sans-serif" font-size="17" font-weight="900" fill="${mitte ? '#fff' : '#12355b'}">${mark && !i ? '★ ' : ''}${esc(z)}</text>`).join('')
+      + (unter(id) ? `<text y="${15 + (zeilen(id).length - 1) * 10}" text-anchor="middle" font-family="${blockKurz(id) ? 'Menlo,Consolas,monospace' : 'Nunito,sans-serif'}" font-size="11.5" font-weight="700" fill="#5b6f86">${esc(unter(id))}</text>` : '')
       + '</g>';
   });
   return s + '</svg>';
@@ -136,6 +154,15 @@ const CSS = `
 .cm-ablage .cm-chips.woerter button{border-color:#f58220;color:#a4500b}
 .cm-ablage .cm-chips.woerter button.weg{border-color:#a33;color:#a33}
 .cm-ablage .leer{font:700 13px Nunito,sans-serif;color:#2f7a4b}
+.cm-ablage .schritte{display:flex;flex-direction:column;gap:3px}
+.cm-ablage .schritte>div{display:flex;gap:6px;align-items:flex-start;font:700 11.5px/1.25 Nunito,sans-serif;color:#5b6f86}
+.cm-ablage .schritte i{flex:none;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid #12355b;display:grid;place-items:center;font:900 11px Nunito,sans-serif;font-style:normal;color:#12355b}
+.cm-ablage .schritte b{display:block;font-size:12.5px;color:#12355b}
+.cm-ablage .schritte .ok i{background:#2f9e55;border-color:#2f9e55;color:#fff}
+.cm-ablage .eigen-knoepfe{display:flex;gap:5px}
+.cm-ablage .eigen-knoepfe button{flex:1;border:2px solid #6b4fa0;border-radius:9px;background:#fff;color:#6b4fa0;font:800 13px Nunito,sans-serif;padding:4px 6px;cursor:pointer}
+.cm-ablage .eigen-knoepfe button[data-eigenknoten=frage]{border-color:#6b7480;color:#4d5560;border-style:dashed}
+.cm-ft .tool.bild{flex:none}
 .cm-flaeche{position:relative;background:#fbfcfe;touch-action:none;overflow:hidden}
 .cm-flaeche .cm-svg{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .cm-knoten,.cm-kante{cursor:pointer}
@@ -166,6 +193,20 @@ const CSS = `
 `;
 function css() { if ($('cmCss')) return; const s = document.createElement('style'); s.id = 'cmCss'; s.textContent = CSS; document.head.appendChild(s); }
 
+/* ---------- Als Bild speichern (PNG, ohne Hervorhebungen) ---------- */
+function bildSpeichern(LS, bis, n) {
+  const t = svg(LS, { bis, fit: true }).replace('<svg ', '<svg width="1440" height="1080" ');
+  const vb = /viewBox="([\d.\- ]+)"/.exec(t)[1].split(' ').map(Number), f = 2;
+  const sv = t.replace(/width="1440" height="1080"/, `width="${Math.round(vb[2] * f)}" height="${Math.round(vb[3] * f)}"`);
+  const img = new Image();
+  img.onload = () => {
+    const cv = document.createElement('canvas'); cv.width = Math.round(vb[2] * f); cv.height = Math.round(vb[3] * f);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0);
+    const a = document.createElement('a'); a.download = 'meine-concept-map' + (n ? '-karte-' + n : '') + '.png';
+    try { a.href = cv.toDataURL('image/png'); document.body.appendChild(a); a.click(); a.remove(); } catch (e) {}
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv);
+}
 /* ---------- Bearbeiten (Overlay) ---------- */
 let ov = null;
 /* opts: { ls: () => LS, n, modus: 'vorwissen'|'neu'|'ansehen', save(), close(), assets: '../assets/srl/' } */
@@ -188,7 +229,7 @@ function open(opts) {
     <div class="cm-hdr"><img src="${opts.assets || '../assets/srl/'}strategie.svg" alt=""><div class="t"><b>Meine Concept Map</b><small>${esc(titel)}${pfad.kann && modus === 'neu' ? ' · ' + esc(pfad.kann) : ''}</small></div><button type="button" class="x" id="cmX">Fertig ✓</button></div>
     <div class="cm-ablage" id="cmAblage"></div>
     <div class="cm-flaeche" id="cmFlaeche"></div>
-    <div class="cm-ft">${modus === 'vorwissen' ? '<button type="button" class="tool" data-tool="markieren">★ Markieren</button>' : ''}<button type="button" class="tool" data-tool="verbinden">↔ Verbinden</button><div class="info" id="cmInfo"></div><span class="stand" id="cmStand"></span></div>
+    <div class="cm-ft">${modus === 'vorwissen' ? '<button type="button" class="tool" data-tool="markieren">★ Markieren</button>' : ''}<button type="button" class="tool" data-tool="verbinden">↔ Verbinden</button><div class="info" id="cmInfo"></div><span class="stand" id="cmStand"></span><button type="button" class="tool bild" data-png title="Die Karte als Bild (PNG) speichern">📷 Als Bild</button></div>
   </div>`;
   ($('stage') || document.body).appendChild(ov);
   const save = () => { const c = daten(LS()); c.am = new Date().toISOString(); try { opts.save && opts.save(); } catch (e) {} };
@@ -214,19 +255,31 @@ function open(opts) {
       + eigene.map(w => `<button type="button" class="eigen" ${attr}="${esc(w)}">${esc(w)}</button>`).join('')
       + (k ? '<button type="button" class="weg" data-weg="kante">Löschen</button>' : '') + '</div>'
       + `<div class="eigen-wort"><input type="text" id="cmEigen" maxlength="24" placeholder="eigenes Wort …" aria-label="Eigenes Wort für die Verbindung" autocomplete="off"><button type="button" data-eigen="${k ? 'neu' : 'wort'}" aria-label="Eigenes Wort übernehmen">✓</button></div>`;
+    /* Vorwissen in drei Schritten (nach dem Praxistipp »Vorwissen mit Concept-Maps aktivieren«, ZIB-Themenheft) */
+    const schritte = () => { if (modus !== 'vorwissen') return '';
+      const m = markiert(), eig = Object.keys(c.eigene).filter(id => c.eigene[id].karte === n);
+      const st = [['Sammeln', 'Markiere mindestens 3 Begriffe, die du brauchst.', m.length + eig.filter(id => !c.eigene[id].frage && c.knoten[id]).length >= 3],
+        ['Verbinden', 'Verbinde einen markierten Begriff mit einem anderen.', c.kanten.some(k => m.includes(k.von) || m.includes(k.nach) || eig.includes(k.von) || eig.includes(k.nach))],
+        ['Offene Fragen', 'Was weißt du noch nicht? Schreib eine Frage auf.', eig.some(id => c.eigene[id].frage)]];
+      return '<div class="schritte">' + st.map((x, i) => `<div class="${x[2] ? 'ok' : ''}"><i>${x[2] ? '✓' : i + 1}</i><span><b>${x[0]}</b>${esc(x[1])}</span></div>`).join('') + '</div>'; };
+    const eigenesFeld = () => modus === 'neu' ? '' : `<h4>Eigenes</h4><div class="eigen-wort"><input type="text" id="cmNeu" maxlength="40" placeholder="${modus === 'vorwissen' ? 'Begriff oder Frage …' : 'eigener Begriff …'}" aria-label="Eigener Begriff oder offene Frage" autocomplete="off"></div>`
+      + `<div class="eigen-knoepfe"><button type="button" data-eigenknoten="begriff">＋ Begriff</button>${modus === 'vorwissen' ? '<button type="button" data-eigenknoten="frage">? Frage</button>' : ''}</div>`;
     const leit = leitfrage ? `<div class="leitfrage"><b>Leitfrage</b>${esc(leitfrage)}${modus === 'vorwissen' && tipps.length ? '<small>☆ und gelb gestrichelt: Begriffe, die dir hier oft helfen.</small>' : ''}</div>` : '';
     const aeste = SRLD.ASTE ? '<div class="aeste">' + Object.keys(SRLD.ASTE).filter(a => a !== 'zentrum').map(a => `<span><i style="background:${SRLD.ASTE[a].farbe}"></i>${esc(SRLD.ASTE[a].name)}</span>`).join('') + '</div>' : '';
+    /* beim Auswerten: offene Fragen aus dem Vorwissen dieser Karte wieder zeigen */
+    const fragen = modus === 'neu' ? Object.keys(c.eigene).filter(id => c.eigene[id].frage && c.eigene[id].karte === n) : [];
+    const fragenBox = fragen.length ? `<div class="leitfrage"><b>Deine offenen Fragen</b>${fragen.map(id => '? ' + esc(c.eigene[id].wort)).join('<br>')}<small>Kannst du sie jetzt beantworten? Verbinde die Frage mit dem passenden Begriff.</small></div>` : '';
     if (offen) $('cmAblage').innerHTML = `<h4>Verbindung</h4><p><b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}</b><br>Welches Wort passt an die Linie?</p>` + woerter('data-wort');
     else if (kante) $('cmAblage').innerHTML = `<h4>Verbindung ändern</h4><p><b>${esc(wort(kante.von))} → ${esc(wort(kante.nach))}</b><br>jetzt: ${esc(kante.wort)}</p>` + woerter('data-neuwort', true);
-    else $('cmAblage').innerHTML = (sel ? blockKasten(sel) : '') + leit + '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
+    else $('cmAblage').innerHTML = (sel ? blockKasten(sel) : '') + leit + fragenBox + schritte() + '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
       + (frei.length ? '<div class="cm-chips">' + frei.map(b => `<button type="button" data-add="${b.id}" title="${esc(blockInfo(b.id))}" class="${neu.includes(b.id) ? 'neu' : tipps.includes(b.id) ? 'tipp' : ''}" style="border-color:${astFarbe(b.id)}">${esc(b.wort)}</button>`).join('') + '</div>' : '<div class="leer">Alle Begriffe liegen auf deiner Karte. ✓</div>')
-      + aeste;
+      + eigenesFeld() + aeste;
     $('cmFlaeche').innerHTML = svg(LS(), { bis, markiert: markiert(), neu, tipp: tipps, sel, selKante });
     ov.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
-    let info = esc(hilfe);
+    let info = esc(modus === 'vorwissen' && tool === 'verbinden' ? 'Tippe einen Begriff an, dann einen zweiten: So verbindest du sie. Zum Verschieben ziehen.' : hilfe);
     if (offen) info = `<b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}:</b> Wähle links ein Wort für die Verbindung.`;
     else if (kante) info = 'Wähle links ein neues Wort oder lösche die Verbindung.';
-    else if (sel) info = `<b>${esc(wort(sel))}</b>: Tippe jetzt den zweiten Begriff an.` + (sel !== MITTE ? ' <button type="button" class="weg" data-weg="knoten">In die Ablage</button>' : '');
+    else if (sel) info = `<b>${esc(wort(sel))}</b>: Tippe jetzt den zweiten Begriff an.` + (sel !== MITTE ? ` <button type="button" class="weg" data-weg="knoten">${eigen(sel) ? 'Löschen' : 'In die Ablage'}</button>` : '');
     $('cmInfo').innerHTML = info;
     const st = $('cmStand');
     if (modus === 'neu') { const s = status(LS(), n); st.className = 'stand' + (s.fertig ? '' : ' offen'); st.textContent = s.fertig ? 'Neue Begriffe eingebaut ✓' : 'Noch einbauen: ' + s.fehlend.map(wort).join(', '); }
@@ -272,9 +325,16 @@ function open(opts) {
     if (b = ev.target.closest('[data-wort]')) { if (offen) c.kanten.push({ von: offen.von, nach: offen.nach, wort: b.dataset.wort }); offen = null; save(); render(); return; }
     if (b = ev.target.closest('[data-neuwort]')) { if (c.kanten[selKante]) c.kanten[selKante].wort = b.dataset.neuwort; selKante = null; save(); render(); return; }
     if (b = ev.target.closest('[data-weg="kante"]')) { c.kanten.splice(selKante, 1); selKante = null; save(); render(); return; }
-    if (b = ev.target.closest('[data-weg="knoten"]')) { const id = sel; delete c.knoten[id]; c.kanten = c.kanten.filter(k => k.von !== id && k.nach !== id); sel = null; save(); render(); return; }
+    if (b = ev.target.closest('[data-png]')) { bildSpeichern(LS(), bis, n); return; }
+    if (b = ev.target.closest('[data-eigenknoten]')) {
+      const i = $('cmNeu'), w = ((i || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!w) { if (i) i.focus(); return; }
+      const frage = b.dataset.eigenknoten === 'frage', id = 'e_' + Date.now().toString(36);
+      c.eigene[id] = { wort: frage ? w.replace(/\?+$/, '') + '' : w, frage, karte: n, am: new Date().toISOString() }; EIG = c.eigene;
+      c.knoten[id] = freierPlatz(id); sel = frage ? null : id; save(); render(); return; }
+    if (b = ev.target.closest('[data-weg="knoten"]')) { const id = sel; delete c.knoten[id]; if (eigen(id)) delete c.eigene[id]; c.kanten = c.kanten.filter(k => k.von !== id && k.nach !== id); sel = null; save(); render(); return; }
   });
-  ov.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'cmEigen') { ev.preventDefault(); const b = ov.querySelector('[data-eigen]'); if (b) b.click(); } });
+  ov.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'cmNeu') { ev.preventDefault(); const b = ov.querySelector('[data-eigenknoten]'); if (b) b.click(); return; }
+    if (ev.key === 'Enter' && ev.target.id === 'cmEigen') { ev.preventDefault(); const b = ov.querySelector('[data-eigen]'); if (b) b.click(); } });
   ov._fest = !!opts.fest;
   ov._close = () => { try { opts.close && opts.close(); } catch (e) {} };
   render();

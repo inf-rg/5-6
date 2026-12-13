@@ -96,7 +96,7 @@ function karte(n){
 function cmKarte(n){
   if(!window.CM)return '';const pf=D.pfad(n)||{},s=CM.status(LS,n),cm=((LS.srl&&LS.srl.cards&&LS.srl.cards[n])||{}).conceptmap||{};
   return `<div class="box" style="margin-top:6px"><b>Concept Map:</b> neu in dieser Karte ${esc(s.neu.map(CM.wort).join(', '))} – ${s.fertig?'<span class="ja">eingebaut</span>':'<span class="leer">noch nicht eingebaut</span>'}`+
-    `${(cm.brauche||[]).length?`<span class="k" style="margin-top:3px">Vorher markiert (brauche ich)</span>${esc(cm.brauche.map(CM.wort).join(', '))}`:''}${pf.kann?`<span class="k" style="margin-top:3px">Kann-Satz</span>${esc(pf.kann)}`:''}</div>`;
+    `${(cm.brauche||[]).length?`<span class="k" style="margin-top:3px">Vorher markiert (brauche ich)</span>${esc(cm.brauche.map(CM.wort).join(', '))}`:''}${pf.kann?`<span class="k" style="margin-top:3px">Kann-Satz</span>${esc(pf.kann)}`:''}${cmEigene(n)}</div>`;
 }
 /* Strategie, Testprotokoll und Strategie-Auswertung nach dem ZIB-Themenheft (assets/js/zib.js) */
 function zbKarte(n){
@@ -112,6 +112,12 @@ function zbKarte(n){
     <div class="box"><span class="k">Woran lag es vor allem?</span>${list(z.attribution)}${z.weil?`<span class="k" style="margin-top:3px">Selbst erarbeitet, weil</span>${esc(z.weil)}`:''}</div>
     <div class="box"><span class="k">Strategie für die nächste Karte</span>${txt(z.regulation)}</div>
   </div>`;
+}
+/* eigene Begriffe und offene Fragen aus dem Vorwissen dieser Karte */
+function cmEigene(n){
+  const e=(((LS.srl||{}).conceptmap||{}).eigene)||{},ids=Object.keys(e).filter(id=>e[id].karte===n);
+  const b=ids.filter(id=>!e[id].frage).map(id=>e[id].wort),f=ids.filter(id=>e[id].frage).map(id=>e[id].wort+'?');
+  return (b.length?`<span class="k" style="margin-top:3px">Eigene Begriffe</span>${esc(b.join(', '))}`:'')+(f.length?`<span class="k" style="margin-top:3px">Offene Fragen</span>${list(f)}`:'');
 }
 /* Reflexion im Team (assets/js/reflexion.js) */
 function rfKarte(n){

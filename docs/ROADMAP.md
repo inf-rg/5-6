@@ -102,11 +102,11 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 3 von 3 |
 | M17 Kartenspezifische Teile | 6 von 6 |
 | M18 Abgleich und Erprobung | 4 von 5 |
-| M19 ZIB: Planung | 4 von 5 |
+| M19 ZIB: Planung | 5 von 5 |
 | M20 ZIB: Handlung | 4 von 6 |
 | M21 ZIB: Reflexion | 5 von 7 |
 | M22 ZIB: Strategietraining und Erprobung | 0 von 3 |
-| **Gesamt** | **103 von 122 (84 %)** |
+| **Gesamt** | **104 von 122 (85 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -266,7 +266,7 @@ Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Le
 - [x] Wenn-dann-Plan für die angetippten Schwierigkeiten statt des freien Feldes
 - [x] Identifikation »Wo gibt es so etwas wirklich?« in »Mein Lernprozess« (Motivation)
 - [x] Vorschlag aus der Strategie-Auswertung der letzten Karte
-- [ ] Freie Vorwissen-Concept-Map aus der Arbeitskopie (`Vorwissen.html`: offene Fragen, Farben, vier Schritte, PNG) in die vorhandene Concept Map übernehmen
+- [x] Vorwissen-Concept-Map aus der Arbeitskopie (`Vorwissen.html`) in die vorhandene Concept Map übernommen: drei Schritte, eigene Begriffe, offene Fragen (beim Auswerten wieder gezeigt), »Als Bild speichern« (PNG); Daten `srl.conceptmap.eigene`
 
 #### M20 – Handlung
 - [x] Leiste über der Map: »Meine Strategie« (antippen = Erklärung) und »Testprotokoll«
