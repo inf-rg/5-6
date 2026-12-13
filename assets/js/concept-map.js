@@ -305,7 +305,7 @@ function zyklusKnopf(o) {
 function auswertZeile(o) {
   const vor = $('aw_err'); if (!vor) return;
   let r = $('aw_cm');
-  if (!r) { r = document.createElement('div'); r.id = 'aw_cm'; r.className = 'cm-row'; vor.parentNode.insertBefore(r, vor);
+  if (!r) { r = document.createElement('div'); r.id = 'aw_cm'; r.className = 'cm-row'; const box = $('aw_pflicht'); if (box) box.appendChild(r); else vor.parentNode.insertBefore(r, vor);
     r.addEventListener('click', ev => { if (ev.target.closest('.cm-open')) open({ ls: o.ls, n: o.n(), modus: 'neu', save: o.save, assets: o.assets, close: o.rerender }); }); }
   const n = o.n(), s = status(o.ls(), n);
   r.classList.toggle('ok', s.fertig);
