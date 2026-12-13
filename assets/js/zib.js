@@ -176,6 +176,7 @@ const CSS = `
 .zb{border:2px solid #c9d5e2;border-radius:12px;padding:6px 8px;margin:4px 0 2px;background:#fbfcfe}
 .zb>b{display:block;font:900 15px Nunito,sans-serif;color:#12355b}
 .zb small{display:block;font:700 12.5px/1.3 Nunito,sans-serif;color:#5b6f86}
+.zb-alle{float:right;font:800 12.5px Nunito,sans-serif;color:#2f6fb3;text-decoration:underline}
 .zb-vs{font:800 12.5px/1.3 Nunito,sans-serif;color:#1d4d3a;background:#e8f3ee;border-radius:8px;padding:3px 7px;margin:4px 0}
 .zb-str{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
 .zb-str button{text-align:left;border:2px solid #12355b;border-radius:10px;background:#fff;padding:4px 8px;font:800 13px/1.2 Nunito,sans-serif;color:#12355b;cursor:pointer;min-height:40px}
@@ -236,6 +237,7 @@ const CSS = `
 .zb-tb th:nth-child(1){width:84px}.zb-tb th:nth-child(4){width:120px}.zb-tb th:nth-child(5){width:86px}.zb-tb th:nth-child(6){width:82px}
 .zb-tbz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .zb-tb small.e-ja{color:#237a41;font-weight:900}.zb-tb small.e-teils{color:#8a6a00;font-weight:900}.zb-tb small.e-nein{color:#b3261e;font-weight:900}
+.zb-tb.dicht td{padding:2px 5px}.zb-tb.dicht td:first-child small{display:none}.zb-tb.dicht .zb-tbz.k1{-webkit-line-clamp:1}.zb-tb.dicht td small.hf{display:inline;margin-left:4px}.zb-tb.dicht .zb-bar{margin:2px 0 1px}
 .zb-bar{display:block;height:8px;background:#eef3f8;border-radius:4px;overflow:hidden;margin:3px 0 2px}.zb-bar i{display:block;height:100%}
 /* Dialoge */
 .zb-ov{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:72;background:rgba(13,22,34,.6);display:grid;place-items:center;font-family:Nunito,sans-serif;color:#14233a}
@@ -323,10 +325,10 @@ function tagebuch(o) {
   const Z = tagebuchZeilen(LS), ERGT = { ja: '✓ erreicht', teils: '~ teilweise', nein: '✗ nicht' };
   const maxL = Math.max(3, ...Z.map(x => x.okBei || x.laeufe));
   const zeichne = () => {
-    D.in.innerHTML = (Z.length ? `<table class="zb-tb"><tr><th>Map</th><th>Mein Ziel</th><th>Strategie</th><th>Läufe bis zum Ziel</th><th>Zeit<br><small>geplant → gebraucht</small></th><th>Gefühl<br><small>vorher → nachher</small></th><th>Was ich gelernt habe</th></tr>` +
-      Z.map(x => `<tr><td><b>${x.n}</b><small>${esc(x.title)}</small></td><td title="${esc(x.ziel)}"><span class="zb-tbz">${esc(x.ziel || '–')}</span>${x.erg ? `<small class="e-${x.erg}">${ERGT[x.erg]}</small>` : ''}</td>` +
-        `<td><span class="zb-tbz">${esc(x.strategie || '–')}</span>${x.regulation ? `<small>→ ${esc(x.regulation)}</small>` : ''}</td>` +
-        `<td>${x.laeufe ? `<span class="zb-bar"><i style="width:${Math.round(100 * (x.okBei || x.laeufe) / maxL)}%;background:${x.okBei ? '#2f9e55' : '#c99a00'}"></i></span>${x.okBei ? x.okBei + ' von ' + x.laeufe : x.laeufe + ', nicht geschafft'}` : '–'}${x.hilfe ? `<small>Hilfe geholt: ${x.hilfe}×</small>` : ''}</td>` +
+    D.in.innerHTML = (Z.length ? `<table class="zb-tb${Z.length > 6 ? ' dicht' : ''}"><tr><th>Map</th><th>Mein Ziel</th><th>Strategie</th><th>Läufe bis zum Ziel</th><th>Zeit<br><small>geplant → gebraucht</small></th><th>Gefühl<br><small>vorher → nachher</small></th><th>Was ich gelernt habe</th></tr>` +
+      Z.map(x => `<tr><td title="${esc(x.title)}"><b>${x.n}</b><small>${esc(x.title)}</small></td><td title="${esc(x.ziel)}"><span class="zb-tbz k1">${esc(x.ziel || '–')}</span>${x.erg ? `<small class="e-${x.erg}">${ERGT[x.erg]}</small>` : ''}</td>` +
+        `<td><span class="zb-tbz k1">${esc(x.strategie || '–')}</span>${x.regulation ? `<small>→ ${esc(x.regulation)}</small>` : ''}</td>` +
+        `<td>${x.laeufe ? `<span class="zb-bar"><i style="width:${Math.round(100 * (x.okBei || x.laeufe) / maxL)}%;background:${x.okBei ? '#2f9e55' : '#c99a00'}"></i></span>${x.okBei ? x.okBei + ' von ' + x.laeufe : x.laeufe + ', nicht geschafft'}` : '–'}${x.hilfe ? `<small class="hf">Hilfe: ${x.hilfe}×</small>` : ''}</td>` +
         `<td>${x.plan ? x.plan + ' → ' + (x.gebraucht || '…') + ' min' : '–'}</td><td class="f">${FACE[x.vorher] || '–'} → ${FACE[x.nachher] || '…'}</td>` +
         `<td title="${esc(x.erkenntnis)}"><span class="zb-tbz">${esc(x.erkenntnis || x.vorsatz || '–')}</span></td></tr>`).join('') + '</table>'
       : '<div class="zb-hinweis">Noch keine Map ausgewertet. Das Lerntagebuch füllt sich mit jeder Map-Karte.</div>') +
@@ -354,6 +356,12 @@ function karte(o) {
     z.vorschlag = v && liste(n).includes(v.id) ? v.id : null;
   }
 
+  /* Vorschlag aus dem Strategietraining (karten/Strategien.html), nur wenn es noch keine frühere Karte gibt */
+  function trainingVs() {
+    const t = (LS().srl || {}).strategietraining || {}, k = t.karte4;
+    if (!k || !liste(n).includes(k)) return '';
+    return `Aus dem Strategietraining: Du wolltest »${esc(strat(k).t)}« ausprobieren.`;
+  }
   /* ===== Planung: Strategie wählen und Wenn-dann-Plan im Planungsbogen ===== */
   function plan() {
     const box = document.querySelector('#plan .pscroll'); if (!box) return;
@@ -366,8 +374,8 @@ function karte(o) {
     }
     const v = vorschlag(LS(), n);
     const vsText = v ? (z.vorschlag ? `Aus Karte ${v.n}: Du wolltest »${esc(strat(v.id).t)}« ${v.wahl === 'tauschen' ? 'ausprobieren' : 'weiter nutzen'}.${v.wie ? ' ' + esc(v.wie) : ''}`
-      : `Aus Karte ${v.n}: »${esc(strat(v.id).t)}« passt hier nicht so gut. Such dir eine neue Strategie aus.`) : '';
-    s.innerHTML = `<b>Wie gehst du vor? Wähle eine Strategie.</b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
+      : `Aus Karte ${v.n}: »${esc(strat(v.id).t)}« passt hier nicht so gut. Such dir eine neue Strategie aus.`) : trainingVs();
+    s.innerHTML = `<b>Wie gehst du vor? Wähle eine Strategie.<a class="zb-alle" href="Strategien.html" target="_top">Alle Strategien ›</a></b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
       <div class="zb-str">${liste(n).map(id => `<button type="button" data-zs="${id}" class="${z.strategie === id ? 'on' : ''}${z.vorschlag === id ? ' vs' : ''}">${esc(strat(id).t)}</button>`).join('')}</div>
       ${z.strategie ? `<div class="zb-erk">${esc(strat(z.strategie).e)}</div>` : ''}<div class="err" id="zb_eStr">Wähle eine Strategie.</div>`;
     /* Wenn-dann-Plan statt freiem Feld »Und was machst du dann?« */

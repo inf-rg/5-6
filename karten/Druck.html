@@ -39,6 +39,7 @@ tr{break-inside:avoid}
 .foot{margin-top:12px;font-size:8.5pt;color:#6b7785;border-top:1px solid #d6dde6;padding-top:4px}
 .pb{break-before:page}
 @media print{body{background:#fff}.bar{display:none}.page{margin:0;width:auto;min-height:0;padding:0;box-shadow:none}}
+table.tb{width:100%;border-collapse:collapse;font-size:9.5pt;margin-top:4px}table.tb th,table.tb td{border:1px solid #9aa7b6;padding:3px 5px;text-align:left;vertical-align:top}table.tb th{background:#eef3f8}
 </style>
 </head>
 <body>
@@ -110,8 +111,21 @@ function zbKarte(n){
       `${z.halbzeit?`<span class="k" style="margin-top:3px">Halbzeit: im Plan?</span>${esc(z.halbzeit.wert)}${z.halbzeit.tun?' → '+esc(z.halbzeit.tun):''}`:''}`+
       `${z.fragen.map(f=>`<span class="k" style="margin-top:3px">${esc(f.f)}</span>${esc(f.a)}`).join('')}</div>
     <div class="box"><span class="k">Woran lag es vor allem?</span>${list(z.attribution)}${z.weil?`<span class="k" style="margin-top:3px">Selbst erarbeitet, weil</span>${esc(z.weil)}`:''}</div>
-    <div class="box"><span class="k">Strategie für die nächste Karte</span>${txt(z.regulation)}</div>
-  </div>`;
+    <div class="box"><span class="k">Strategie für die nächste Karte</span>${txt(z.regulation)}${z.hilfe.length?`<span class="k" style="margin-top:3px">Hilfe geholt</span>${esc(z.hilfe.join(' → '))}`:''}</div>
+  </div>${z.feedback?`<div class="box" style="margin-top:6px;border-color:#2f6fb3"><span class="k">Rückmeldung der Lehrkraft</span>${esc(z.feedback.text)}</div>`:''}`;
+}
+/* Gesamtdruck: Strategietraining und Lerntagebuch (assets/js/zib.js) */
+function zbGesamt(){
+  if(!window.ZB)return '';const t=(LS.srl||{}).strategietraining,g=((LS.srl||{}).gesamt||{}).tagebuch||{},Z=ZB.tagebuchZeilen(LS);
+  const S=ZB.STRATEGIEN,ERG={ja:'erreicht',teils:'teilweise',nein:'nicht erreicht'};
+  let h='';
+  if(t&&(t.ausprobieren.length||t.karte4||t.gespraech))h+=`<h2 class="ges">Strategietraining</h2><div class="grid">
+    <div class="box"><span class="k">Will ich ausprobieren</span>${list((t.ausprobieren||[]).map(k=>(S[k]||{}).t).filter(Boolean))}</div>
+    <div class="box"><span class="k">Für Karte 4 gewählt</span>${txt(t.karte4&&S[t.karte4]?S[t.karte4].t:'')}${t.gespraech?`<span class="k" style="margin-top:3px">Aus dem Klassengespräch</span>${esc(t.gespraech)}`:''}</div></div>`;
+  if(Z.length)h+=`<h2 class="ges">Mein Lerntagebuch</h2><table class="tb"><tr><th>Map</th><th>Ziel</th><th>Strategie</th><th>Läufe</th><th>Zeit (min)</th><th>Erkenntnis</th></tr>`+
+    Z.map(x=>`<tr><td>${x.n}</td><td>${esc(x.ziel||'–')}${x.erg?` (${ERG[x.erg]})`:''}</td><td>${esc(x.strategie||'–')}${x.regulation?` → ${esc(x.regulation)}`:''}</td><td>${x.laeufe?(x.okBei?x.okBei+' von '+x.laeufe:x.laeufe):'–'}${x.hilfe?` · Hilfe ${x.hilfe}×`:''}</td><td>${x.plan?x.plan+' → '+(x.gebraucht||'…'):'–'}</td><td>${esc(x.erkenntnis||'–')}</td></tr>`).join('')+`</table>`+
+    (g.antwort?`<div class="box" style="margin-top:6px"><span class="k">Lerne ich jetzt erfolgreicher als früher?</span>${esc(ZB.TB_ANTWORT[g.antwort]||g.antwort)}${g.woran?' – '+esc(g.woran):''}</div>`:'');
+  return h;
 }
 /* eigene Begriffe und offene Fragen aus dem Vorwissen dieser Karte */
 function cmEigene(n){
@@ -168,7 +182,7 @@ function gesamt(){
     <div class="box"><span class="k">Habe ich mich verbessert?</span>${g.verbessert?D.VERBESSERT[g.verbessert]:'<span class="empty">–</span>'}</div>
     <div class="box" style="grid-column:1/3"><span class="k">Wie habe ich mich verbessert?</span>${list((g.wie||[]).map(i=>D.WIE[i]))}${g.wieText?`<div style="margin-top:3px">${esc(g.wieText)}</div>`:''}</div>
   </div>
-  <div class="box" style="margin-top:6px;border-color:#f58220"><b>Für die Zukunft nehme ich mir vor:</b><br>${txt(g.vorsatz)}</div>`+rfGesamt()+cmBild();
+  <div class="box" style="margin-top:6px;border-color:#f58220"><b>Für die Zukunft nehme ich mir vor:</b><br>${txt(g.vorsatz)}</div>`+zbGesamt()+rfGesamt()+cmBild();
   if(q.has('alle')) all.filter(k=>k.ziel||k.aw.fertig).forEach(k=>{h+=`<div class="pb"></div>`+head(`Karte ${k.n}: ${esc(k.title)}`,'Mein Lernprozess – Plan und Auswertung')+karte(k.n);});
   return h+foot();
 }

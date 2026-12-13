@@ -38,20 +38,20 @@ Das SRL-Konzept und das SRL-Poster des Rhein-Gymnasiums bleiben vorrangig. Das T
 ### Phase 2 – Handlung (Schritte 5–7)
 1. ✅ **Testprotokoll**: Leiste über der Map, Knopf »Testprotokoll«. Je Lauf: Was hat Evo gemacht? (alles richtig · zu kurz · zu weit · falsch abgebogen · vom Blatt · Licht/Ton falsch ab Karte 5 · Sensor reagiert nicht ab Karte 9 · etwas anderes) und Was ändere ich? (eine Zahl, Richtung, Reihenfolge, Block dazu/weg, Schleife ab 8, Bedingung ab 9).
 2. ✅ **Metakognitive Fragen** (Peters & Kitsantas 2010, nach dem Heft): Wenn der zweite Lauf nicht geklappt hat, einmal je Karte „Kurz nachdenken“: Was habe ich beobachtet? Was bedeutet das für mein Programm? Welche Idee habe ich jetzt? (mindestens eine Antwort).
-3. ○ **Teilziel-Leiste** in der Titelleiste zum Abhaken während des Testens (kein Platz neben »Mein Plan« und den Punkten; später prüfen).
+3. ✅ **Teilziel-Leiste** unter der Map zum Abhaken während des Testens (sichtbar, sobald der Plan fertig ist; Daten `zib.teilziele` = Nummern der Teilziele). Die Teilziele lassen sich in »Mein Lernprozess« mit ▲▼ umsortieren; Häkchen und Auswertung wandern mit.
 4. ✅ **Halbzeit-Check**: Beim Eintragen eines Laufs, wenn die Hälfte der geplanten Zeit seit »Plan fertig« vorbei ist und noch kein Lauf geklappt hat: „Liegst du im Plan? ja · knapp · nein“, sonst Vorschlag (Teilziel streichen, Strategie wechseln, Hilfe holen, weitermachen).
 5. ✅ **Selbstinstruktion**: »Meine Strategie: …« in der Leiste über der Map, antippen zeigt einen Satz Erklärung.
-6. ○ **Hilfe holen als Strategie** (Partner → Hinweiskarte → Lehrkraft), nur im Testschritt. Braucht Hinweiskarten je Map; die Hilfeleiter in allen Schritten bleibt gestrichen.
+6. ✅ **Hilfe holen als Strategie**: Knopf »Hilfe« in der Leiste über der Map, drei Stufen nacheinander (Partner fragen mit drei Fragen → Hinweiskarte der Map, ohne Lösung → Lehrkraft). Daten `zib.hilfe`; erscheint beim Auswerten, im Druck und im Lerntagebuch. Die Hilfeleiter in allen Schritten bleibt gestrichen.
 
 ### Phase 3 – Reflexion (Schritt 8 und Gesamtauswertung)
 1. ✅ **Evaluation mit Daten**: Der Dialog »Meine Strategie auswerten« zeigt Anzahl der Läufe, nach wie vielen es geklappt hat, den häufigsten Fehler und die Halbzeit-Antwort.
 2. ✅ **Attribution** in drei Gruppen: *Anstrengung* · *Strategie* (beide „selbst änderbar“) · *Material und Umstände*, dazu freiwillig „Das habe ich mir selbst erarbeitet, weil …“.
 3. ✅ **Regulation**: „Deine Strategie war … → behalten · anpassen (wie?) · tauschen (gegen welche?)“. Pflicht vor »Auswertung fertig«, sobald im Plan eine Strategie gewählt wurde. Die Wahl wird zum Vorschlag in der nächsten Karte.
-4. ○ **Feedback**: kurzer Kommentar der Lehrkraft je Karte, der in die JSON-Datei zurückgeschrieben wird. Teilweise vorhanden 🔶: Die Partnerin oder der Partner ergänzt in der Reflexion im Team die Erklärung (M14).
-5. ○ **Gesamtauswertung als Lerntagebuch**: je Karte Ziel, Beobachtung, Erkenntnis, Gefühl als Zeitleiste; Leitfrage „Lerne ich jetzt erfolgreicher als früher?“ mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien).
+4. ✅ **Feedback**: Reiter »Rückmeldung« in der Lehrkraft-Ansicht; Kommentar je Karte, die Datei wird mit gleichem Namen heruntergeladen und über den schulischen Weg zurückgegeben. Nach »Lernstand laden« erscheint die Rückmeldung einmal beim Öffnen einer Karte und dauerhaft beim Auswerten. Daten `srl.cards[n].feedback`. Dazu 🔶: Die Partnerin oder der Partner ergänzt in der Reflexion im Team die Erklärung (M14).
+5. ✅ **Gesamtauswertung als Lerntagebuch** (Knopf »Lerntagebuch«, Daten `srl.gesamt.tagebuch`): je Karte Ziel, Beobachtung, Erkenntnis, Gefühl als Zeitleiste; Leitfrage „Lerne ich jetzt erfolgreicher als früher?“ mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien).
 
 ### Strategietraining vor Karte 4
-○ Kurze Karte „Wie Forscher und Programmierer arbeiten“ zwischen Karte 3 und 4: die drei Phasen als Kreislauf mit den Poster-Symbolen, die Strategiekarten mit je einem Ozobot-Beispiel, Mini-Quiz „Welche Strategie passt?“, danach Klassengespräch.
+✅ Seite `karten/Strategien.html` (Menü »Strategietraining«) „Wie Forscher und Programmierer arbeiten“ zwischen Karte 3 und 4: die drei Phasen als Kreislauf mit den Poster-Symbolen, die Strategiekarten mit je einem Ozobot-Beispiel, Mini-Quiz „Welche Strategie passt?“, danach Klassengespräch. Die Wahl „Diese Strategie probiere ich auf Karte 4 aus“ erscheint im Plan von Karte 4 als Vorschlag. Daten `srl.strategietraining`.
 
 ### Überschneidung mit der Reflexion im Team
 Die Reflexion im Team fragt „Welche Strategie hat mir geholfen?“ (vorhersagen · Schritt für Schritt testen · Map ansehen). Sie bleibt vorerst unverändert. ○ Später angleichen: dieselben Strategie-Namen verwenden oder die Frage dort durch die Strategie aus dem Plan ersetzen.

@@ -103,10 +103,10 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M17 Kartenspezifische Teile | 6 von 6 |
 | M18 Abgleich und Erprobung | 4 von 5 |
 | M19 ZIB: Planung | 5 von 5 |
-| M20 ZIB: Handlung | 4 von 6 |
-| M21 ZIB: Reflexion | 5 von 7 |
-| M22 ZIB: Strategietraining und Erprobung | 0 von 3 |
-| **Gesamt** | **104 von 122 (85 %)** |
+| M20 ZIB: Handlung | 6 von 6 |
+| M21 ZIB: Reflexion | 7 von 7 |
+| M22 ZIB: Strategietraining und Erprobung | 1 von 3 |
+| **Gesamt** | **109 von 122 (89 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -273,8 +273,8 @@ Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Le
 - [x] Testprotokoll je Lauf (Ergebnis, Änderung, freiwillig genauer)
 - [x] Halbzeit-Check nach der Hälfte der geplanten Zeit
 - [x] »Kurz nachdenken« nach dem zweiten nicht erfolgreichen Lauf (einmal je Karte)
-- [ ] Teilziel-Leiste zum Abhaken während des Testens
-- [ ] Hilfe holen als Strategie (Partner → Hinweiskarte → Lehrkraft), nur im Testschritt
+- [x] Teilziel-Leiste zum Abhaken während des Testens (unter der Map, sobald der Plan fertig ist); Teilziele in »Mein Lernprozess« mit ▲▼ verschiebbar
+- [x] Hilfe holen als Strategie (Partner → Hinweiskarte → Lehrkraft), Knopf in der Leiste über der Map, Hinweiskarten je Map ohne Lösung
 
 #### M21 – Reflexion
 - [x] »Meine Strategie auswerten« in »Auswerten« (rechte Spalte), Daten aus dem Testprotokoll
@@ -282,11 +282,11 @@ Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Le
 - [x] Regulation (behalten · anpassen · tauschen), Pflicht vor »Auswertung fertig«
 - [x] Druckansicht `Druck.html?karte=n`: Abschnitt »Meine Strategie«
 - [x] Lehrkraft-Ansicht: Reiter »Strategien«
-- [ ] Feedback der Lehrkraft je Karte, zurück in die JSON-Datei
-- [ ] Gesamtauswertung als Lerntagebuch mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien)
+- [x] Feedback der Lehrkraft je Karte: Lehrkraft-Ansicht, Reiter »Rückmeldung«, Datei mit Kommentar herunterladen; die Lernenden sehen sie nach »Lernstand laden« und beim Auswerten
+- [x] Gesamtauswertung als Lerntagebuch mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien), Leitfrage »Lerne ich jetzt erfolgreicher als früher?«, auch im Gesamtdruck
 
 #### M22 – Strategietraining und Erprobung
-- [ ] Karte »Wie Forscher und Programmierer arbeiten« zwischen Karte 3 und 4
+- [x] Seite »Wie Forscher und Programmierer arbeiten« (`karten/Strategien.html`, Menü »Strategietraining«): Kreislauf der drei Phasen, acht Strategiekarten, Quiz, Klassengespräch; Wahl für Karte 4 erscheint im Plan als Vorschlag
 - [ ] Strategie-Frage der Reflexion im Team an die Strategien aus dem Plan angleichen
 - [ ] Erprobung: Zeitbedarf und Lesemenge in Klasse 5/6 prüfen
 
