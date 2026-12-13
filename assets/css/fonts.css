@@ -1,0 +1,9 @@
+/* Lokal ausgelieferte Schriften (statt Google Fonts) – keine Verbindung zu fremden Servern.
+   Lato, Nunito, Carlito: SIL Open Font License 1.1, siehe assets/fonts/OFL-*.txt.
+   Auf Latein + Satzzeichen/Symbole reduziert (WOFF). */
+@font-face{font-family:'Lato';font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/Lato-400.woff) format('woff')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/Lato-700.woff) format('woff')}
+@font-face{font-family:'Lato';font-style:normal;font-weight:900;font-display:swap;src:url(../fonts/Lato-900.woff) format('woff')}
+@font-face{font-family:'Nunito';font-style:normal;font-weight:200 1000;font-display:swap;src:url(../fonts/Nunito-var.woff) format('woff')}
+@font-face{font-family:'Carlito';font-style:normal;font-weight:400;font-display:swap;src:local('Carlito'),url(../fonts/Carlito-400.woff) format('woff')}
+@font-face{font-family:'Carlito';font-style:normal;font-weight:700;font-display:swap;src:local('Carlito Bold'),local('Carlito-Bold'),url(../fonts/Carlito-700.woff) format('woff')}

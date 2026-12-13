@@ -1,0 +1,10 @@
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+*.zip
+*.tmp
+lernstand-*.json
+
+# Musterlösungen nur lokal (nicht öffentlich veröffentlichen)
+karten/maps/Musterloesungen*

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernkarte: Mein Vorwissen (Concept-Map)</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<style>
+/* SRL-Werkzeug »Mein Vorwissen«: Concept-Map auf einem Notizblock.
+   Thema in der Mitte (roter Kreis), Begriffe in Kästchen, Pfeile mit Beschriftung.
+   Leitfragen nach dem Praxistipp »Vorwissen mit Concept-Maps aktivieren« (ZIB-Themenheft SRL, 2023):
+   1 Sammeln · 2 Ordnen (Oberbegriffe = Farben) · 3 Verbinden · 4 Offene Fragen */
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8;--red:#d2232a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+/* Kopf (wie in allen Karten) */
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:#7fc4ea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}.burger.open i{background:var(--deep)}
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:#eef3f8}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .tt{flex:1}
+#cards .lsinfo{padding:6px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+.top .savestate{margin-left:auto;font:800 13px Nunito,sans-serif;color:#bfe9c9}
+
+#ed{position:absolute;left:14px;top:70px;width:996px;height:684px}
+/* Notizblock */
+#pad{position:absolute;left:0;top:0;width:672px;height:684px;border-radius:10px;background-color:#fbfdff;
+  background-image:linear-gradient(#d3e4f1 1px,transparent 1px),linear-gradient(90deg,#d3e4f1 1px,transparent 1px);background-size:24px 24px;background-position:-1px 10px;
+  box-shadow:0 0 0 1px #c9d6e2,6px 8px 0 #e6edf3,0 10px 24px rgba(10,30,60,.22)}
+#rings{position:absolute;left:0;top:-14px;width:672px;height:44px;pointer-events:none;z-index:3}
+#board{position:absolute;left:0;top:34px;width:672px;height:650px;touch-action:none}
+#lines{position:absolute;inset:0;overflow:visible;pointer-events:none}
+#lines .ln{fill:none;stroke:#1b1b1b;stroke-width:3;stroke-linecap:round}
+#lines .lk{fill:none;stroke:#215968;stroke-width:3;stroke-linecap:round}
+#lines .lk.sel{stroke:#f58220}
+#center{position:absolute;left:218px;top:258px;width:240px;height:130px;display:grid;place-items:center;cursor:pointer;z-index:1}
+#center svg{position:absolute;inset:-6px;width:252px;height:142px;overflow:visible}
+#center .ct{position:relative;max-width:190px;text-align:center;font:900 19px/1.2 Nunito,sans-serif;color:#7a1014}
+#center .ct.leer{color:#c98b8e;font-weight:800}
+#center.tgt{filter:drop-shadow(0 0 6px #ffc928)}
+.box{position:absolute;width:142px;min-height:58px;padding:7px 8px;border:3px solid #1b1b1b;border-radius:3px;background:#fff;display:grid;place-items:center;text-align:center;
+  font:800 15px/1.2 Nunito,sans-serif;color:#111;cursor:grab;z-index:2;box-shadow:2px 3px 0 rgba(0,0,0,.08);word-break:break-word;hyphens:auto}
+.box .bt.leer{color:#9aa7b6;font-weight:700;font-size:13.5px}
+.box.g1{background:#fff3b8}.box.g2{background:#d6f2df}.box.g3{background:#d8e9fb}.box.g4{background:#fadbe4}
+.box.offen{border-style:dashed;border-color:#6b7480}
+.box.offen::after{content:"?";position:absolute;right:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:#f58220;color:#fff;font:900 15px/24px Nunito,sans-serif;text-align:center}
+.box.sel{box-shadow:0 0 0 4px #ffc928,2px 3px 0 rgba(0,0,0,.08)}
+.box.src{box-shadow:0 0 0 4px #f58220}
+.box.drag{cursor:grabbing;opacity:.92;z-index:5}
+.box.neu{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.box textarea,#center textarea,.lbl input{width:100%;border:0;background:transparent;resize:none;text-align:center;font:800 15px/1.2 Nunito,sans-serif;color:#111;outline:none;padding:0;-webkit-user-select:text;user-select:text}
+#center textarea{font:900 19px/1.2 Nunito,sans-serif;color:#7a1014;width:190px}
+.lbl{position:absolute;transform:translate(-50%,-50%);background:#fff;border:2px solid #215968;border-radius:10px;padding:1px 8px;font:800 12.5px/1.25 Nunito,sans-serif;color:#215968;z-index:3;cursor:pointer;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.lbl.leer{color:#8fb0bb;border-style:dashed}
+.lbl.sel{border-color:#f58220;color:#b35c00}
+.lbl input{font:800 12.5px Nunito,sans-serif;color:#215968;width:130px}
+/* Werkzeugleiste am gewählten Kästchen */
+#tools{position:absolute;z-index:8;display:none;gap:4px;align-items:center;background:#12355b;border-radius:12px;padding:5px 6px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+#tools.on{display:flex}
+#tools button{height:34px;min-width:34px;border:0;border-radius:8px;background:#244b78;color:#fff;font:900 14px Nunito,sans-serif;cursor:pointer;padding:0 8px;display:grid;place-items:center}
+#tools button.on{background:#ffc928;color:#12355b}
+#tools .sw{width:26px;min-width:26px;height:26px;border-radius:50%;border:2px solid #fff;padding:0}
+#tools .sw.g0{background:#fff;position:relative}#tools .sw.g0::after{content:"";position:absolute;left:2px;right:2px;top:10px;height:2px;background:#c0392b;transform:rotate(-45deg)}
+#tools .sw.g1{background:#fff3b8}#tools .sw.g2{background:#d6f2df}#tools .sw.g3{background:#d8e9fb}#tools .sw.g4{background:#fadbe4}
+#tools .sw.on{box-shadow:0 0 0 3px #ffc928}
+#tools .sep{width:1px;height:24px;background:#4d6d93;margin:0 2px}
+#tools .del{background:#a33}
+#hint{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:#f58220;color:#fff;font:800 14px Nunito,sans-serif;padding:6px 14px;border-radius:10px;z-index:9;display:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#hint.on{display:block}
+#hint button{margin-left:10px;border:0;background:#fff;color:#b35c00;border-radius:7px;font:900 12.5px Nunito,sans-serif;padding:2px 8px;cursor:pointer}
+
+/* rechte Spalte */
+#side{position:absolute;left:690px;top:0;width:306px;height:684px;display:flex;flex-direction:column;gap:8px}
+.sh{display:flex;align-items:center;gap:10px}
+.sh img{width:52px;height:52px;flex:none}
+.sh b{display:block;font:900 21px/1.1 Nunito,sans-serif;color:var(--deep)}
+.sh small{display:block;font:700 12.5px/1.25 Nunito,sans-serif;color:#5b6f86}
+#task{height:34px;border:1.5px solid #9aa7b6;border-radius:8px;font:800 14px Nunito,sans-serif;padding:0 6px;background:#fff;color:var(--deep);width:100%}
+.steps{display:flex;flex-direction:column;gap:5px}
+.stp{border:2px solid #d4dde7;border-radius:11px;background:#fff;padding:6px 9px 7px;cursor:pointer}
+.stp .sl{display:flex;align-items:center;gap:8px;font:900 15px Nunito,sans-serif;color:var(--deep)}
+.stp .nr{width:24px;height:24px;border-radius:50%;background:#d4dde7;color:var(--deep);display:grid;place-items:center;font:900 13px Nunito,sans-serif;flex:none}
+.stp.ok .nr{background:#2f9e55;color:#fff}
+.stp .sx{display:none;font:700 13.5px/1.3 Nunito,sans-serif;color:#2a3a50;margin-top:4px}
+.stp.on{border-color:var(--deep);background:#f4f8fc}
+.stp.on .sx{display:block}
+.stp.on .nr{background:var(--deep);color:#fff}.stp.on.ok .nr{background:#2f9e55}
+.leg{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.leg span{font:800 11.5px Nunito,sans-serif;border-radius:7px;padding:1px 7px;border:1.5px solid #9aa7b6}
+.leg .g1{background:#fff3b8}.leg .g2{background:#d6f2df}.leg .g3{background:#d8e9fb}.leg .g4{background:#fadbe4}
+.vorrat{border-top:1px solid #e3e9f0;padding-top:6px}
+.vorrat .vh{font:900 13px Nunito,sans-serif;color:#5b6f86;margin-bottom:4px}
+.vorrat .chips{display:flex;flex-wrap:wrap;gap:5px}
+.vorrat button{border:2px dashed #9aa7b6;background:#fff;border-radius:7px;padding:3px 8px;font:800 13px Nunito,sans-serif;color:#1b1b1b;cursor:pointer}
+.vorrat button.used{opacity:.35;text-decoration:line-through}
+.acts{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.acts .row{display:flex;gap:6px}
+.acts button,.acts a{flex:1;height:40px;border:0;border-radius:10px;font:900 14px Nunito,sans-serif;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.b-add{background:#7fc4ea;color:var(--deep)}
+.b-img{background:#e8eef5;color:var(--deep)}
+.b-go{background:#f58220;color:#fff;box-shadow:0 3px 0 #c45f0c;height:46px!important;font-size:16px!important}
+.b-reset{flex:none!important;width:40px;background:#fff!important;border:2px solid #d4dde7!important;color:#a33}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">SRL</span>
+    <h1>Mein Vorwissen</h1>
+    <span class="savestate" id="saveState">Wird automatisch gespeichert</span>
+  </div>
+  <nav id="cards" aria-label="Lernkarten"></nav>
+
+  <div id="ed">
+    <div id="pad">
+      <svg id="rings" viewBox="0 0 672 44" aria-hidden="true"></svg>
+      <div id="board" aria-label="Concept-Map">
+        <svg id="lines"><defs>
+          <marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#1b1b1b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="ahb" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#215968" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          <marker id="aho" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#f58220" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+        </defs><g id="lg"></g></svg>
+        <div id="center" role="button" tabindex="0" aria-label="Thema in der Mitte">
+          <svg viewBox="0 0 252 142" aria-hidden="true"><path d="M150 12 C214 14 248 44 244 76 C240 112 186 134 120 132 C54 130 8 108 8 72 C8 38 52 12 118 10 C150 9 176 12 196 18" fill="none" stroke="#d2232a" stroke-width="5" stroke-linecap="round"/><path d="M104 10 C130 6 160 8 182 13" fill="none" stroke="#d2232a" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <div class="ct" id="ct"></div>
+        </div>
+        <div id="boxes"></div>
+        <div id="lbls"></div>
+        <div id="tools" role="toolbar" aria-label="Kästchen bearbeiten"></div>
+        <div id="hint"></div>
+      </div>
+    </div>
+
+    <aside id="side">
+      <div class="sh"><img src="../assets/srl/strategie.png" alt=""><div><b>Concept-Map</b><small>Sammle, was du schon weißt – bevor du anfängst.</small></div></div>
+      <select id="task" aria-label="Für welche Aufgabe?"></select>
+      <div class="steps" id="steps"></div>
+      <div class="vorrat"><div class="vh">Begriffe-Kiste – tippen zum Einfügen</div><div class="chips" id="vorrat"></div></div>
+      <div class="acts">
+        <div class="row"><button type="button" class="b-add" id="add">+ Kästchen</button><button type="button" class="b-img" id="img">Als Bild speichern</button><button type="button" class="b-reset" id="reset" title="Neu anfangen" aria-label="Neu anfangen">↺</button></div>
+        <a class="b-go" id="go" href="#" target="_top">Zurück zur Karte ›</a>
+      </div>
+    </aside>
+  </div>
+</div></div>
+
+<script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
+<script>
+{
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage'),board=$('board');
+const esc=SRLD.esc;
+const W=672,H=650,CX=338,CY=323,RX=124,RY=66,BW=142;
+const GRP=['','Gruppe 1','Gruppe 2','Gruppe 3','Gruppe 4'];
+
+/* ---------- Spiralbindung ---------- */
+$('rings').innerHTML=Array.from({length:13},(_,i)=>{const x=46+i*48.3;return `<ellipse cx="${x}" cy="33" rx="6" ry="4" fill="#9aa7b6"/><path d="M${x-4} 33 C${x-10} 18 ${x-2} 4 ${x+6} 6 C${x+12} 8 ${x+10} 22 ${x+4} 30" fill="none" stroke="#5b6670" stroke-width="3.2" stroke-linecap="round"/>`;}).join('');
+
+/* ---------- Lernstand ---------- */
+let LS=SRLD.load();
+const mapCards=SRLD.mapCards();
+let task=(()=>{const q=new URLSearchParams(location.search).get('karte');
+  if(q!==null&&(+q===0||mapCards.some(c=>c.n===+q)))return +q;
+  const c=LS.current&&LS.current.card;return mapCards.some(x=>x.n===c)?c:0;})();
+const START=[[268,18],[34,70],[496,70],[34,438],[262,500],[496,452]];
+function M(){LS.srl=LS.srl||{cards:{}};LS.srl.vorwissen=LS.srl.vorwissen||{};
+  let m=LS.srl.vorwissen[task];
+  if(!m){m=LS.srl.vorwissen[task]={thema:SRLD.vw(task).thema,boxes:START.map(([x,y],i)=>({id:'b'+(i+1),x,y,t:'',g:0,o:false,m:true})),links:[],seq:6,am:null};}
+  return m;}
+let saveT=0;
+function store(){const m=M();m.am=new Date().toISOString();
+  try{const t=localStorage.getItem(SRLD.KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app){o.srl=o.srl||{cards:{}};o.srl.vorwissen=LS.srl.vorwissen;LS=o;}}}catch(e){}
+  try{localStorage.setItem(SRLD.KEY,JSON.stringify(LS));}catch(e){}
+  $('saveState').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+
+/* ---------- Zustand der Oberfläche ---------- */
+let sel=null,selLink=null,edit=null,conn=null,step=0;
+const size={};
+const byId=id=>M().boxes.find(b=>b.id===id);
+
+/* ---------- Zeichnen ---------- */
+function render(){
+  const m=M();
+  $('task').innerHTML=`<option value="0"${task===0?' selected':''}>Allgemein: Evo und OzoBlockly</option>`+mapCards.map(c=>`<option value="${c.n}"${c.n===task?' selected':''}>Karte ${c.n}: ${esc(c.title)}</option>`).join('');
+  const ct=$('ct');
+  if(edit==='c'){ct.innerHTML=`<textarea id="ted" rows="2" maxlength="60" aria-label="Thema">${esc(m.thema)}</textarea>`;}
+  else{ct.className='ct'+(m.thema.trim()?'':' leer');ct.textContent=m.thema.trim()||'Thema eintragen';}
+  $('center').classList.toggle('tgt',!!conn);
+  $('boxes').innerHTML=m.boxes.map(b=>`<div class="box g${b.g}${b.o?' offen':''}${sel===b.id?' sel':''}${conn===b.id?' src':''}" data-id="${b.id}" style="left:${b.x}px;top:${b.y}px">`+
+    (edit===b.id?`<textarea id="ted" rows="2" maxlength="60" aria-label="Begriff">${esc(b.t)}</textarea>`:`<span class="bt${b.t.trim()?'':' leer'}">${b.t.trim()?esc(b.t):'Tippen und Begriff eintragen'}</span>`)+`</div>`).join('');
+  document.querySelectorAll('.box').forEach(el=>{size[el.dataset.id]=[el.offsetWidth,el.offsetHeight];});
+  lines();tools();renderSide();
+  const te=$('ted');if(te){te.focus();te.setSelectionRange(te.value.length,te.value.length);}
+}
+function rectPt(b,tx,ty){/* Schnittpunkt der Linie Mitte→(tx,ty) mit dem Kästchenrand */
+  const [w,h]=size[b.id]||[BW,58],cx=b.x+w/2,cy=b.y+h/2,dx=tx-cx,dy=ty-cy;
+  if(!dx&&!dy)return [cx,cy];const s=Math.min(Math.abs((w/2+6)/(dx||1e-9)),Math.abs((h/2+6)/(dy||1e-9)));return [cx+dx*s,cy+dy*s];}
+function mid(b){const [w,h]=size[b.id]||[BW,58];return [b.x+w/2,b.y+h/2];}
+function curve(x1,y1,x2,y2,bend){const mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1;
+  const qx=mx-dy/l*bend,qy=my+dx/l*bend;return {d:`M${x1.toFixed(1)} ${y1.toFixed(1)} Q${qx.toFixed(1)} ${qy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`,lx:(x1+2*qx+x2)/4,ly:(y1+2*qy+y2)/4};}
+function geo(exp){/* alle Pfeile als Daten (für Bildschirm und Bild-Export; beim Export ohne leere Kästchen) */
+  const m=M(),out=[],voll=b=>!exp||b.t.trim();
+  m.boxes.filter(b=>b.m&&voll(b)).forEach(b=>{const [bx,by]=mid(b),dx=bx-CX,dy=by-CY,k=1/Math.sqrt((dx/RX)**2+(dy/RY)**2||1);
+    const ex=CX+dx*k*1.06,ey=CY+dy*k*1.06,[sx,sy]=rectPt(b,CX,CY);if(Math.hypot(sx-ex,sy-ey)<14)return;
+    out.push({typ:'m',...curve(sx,sy,ex,ey,(b.id.charCodeAt(b.id.length-1)%2?1:-1)*8)});});
+  m.links.forEach((l,i)=>{const a=byId(l.a),b=byId(l.b);if(!a||!b||!voll(a)||!voll(b))return;const [ax,ay]=mid(a),[bx,by]=mid(b);
+    const [sx,sy]=rectPt(a,bx,by),[ex,ey]=rectPt(b,ax,ay);out.push({typ:'l',i,l,...curve(sx,sy,ex,ey,10)});});
+  return out;}
+function lines(){
+  const G=geo();
+  $('lg').innerHTML=G.map(g=>g.typ==='m'?`<path class="ln" d="${g.d}" marker-end="url(#ah)"/>`:`<path class="lk${selLink===g.i?' sel':''}" d="${g.d}" marker-end="url(#${selLink===g.i?'aho':'ahb'})"/>`).join('');
+  $('lbls').innerHTML=G.filter(g=>g.typ==='l').map(g=>`<div class="lbl${g.l.t.trim()?'':' leer'}${selLink===g.i?' sel':''}" data-l="${g.i}" style="left:${g.lx}px;top:${g.ly}px">`+
+    (edit==='l'+g.i?`<input id="ted" maxlength="30" value="${esc(g.l.t)}" aria-label="Beschriftung des Pfeils" placeholder="z. B. braucht">`:(g.l.t.trim()?esc(g.l.t):'beschriften'))+`</div>`).join('');
+}
+function tools(){
+  const t=$('tools');
+  if(selLink!==null){const g=geo().find(x=>x.typ==='l'&&x.i===selLink);if(!g){selLink=null;t.classList.remove('on');return;}
+    t.innerHTML=`<button type="button" data-a="ltext">✎ Beschriften</button><button type="button" data-a="flip" title="Richtung umdrehen">⇄</button><button type="button" class="del" data-a="ldel" aria-label="Pfeil löschen">🗑</button>`;
+    t.classList.add('on');place(t,g.lx-90,g.ly+18);return;}
+  const b=sel&&byId(sel);if(!b||conn){t.classList.remove('on');return;}
+  const [w,h]=size[b.id]||[BW,58];
+  t.innerHTML=[0,1,2,3,4].map(g=>`<button type="button" class="sw g${g}${b.g===g?' on':''}" data-g="${g}" aria-label="${g?'Farbe '+g:'keine Farbe'}" title="${g?'Oberbegriff-Farbe '+g:'keine Farbe'}"></button>`).join('')+
+    `<span class="sep"></span><button type="button" data-a="text" title="Text ändern">✎</button><button type="button" data-a="o" class="${b.o?'on':''}" title="Offene Frage">?</button>`+
+    `<button type="button" data-a="m" class="${b.m?'on':''}" title="Pfeil zur Mitte">➚●</button><button type="button" data-a="conn" title="Pfeil zu einem anderen Kästchen">🔗</button><button type="button" class="del" data-a="del" aria-label="Kästchen löschen">🗑</button>`;
+  t.classList.add('on');
+  /* Platz suchen, an dem die Leiste möglichst kein anderes Kästchen verdeckt */
+  const tw=t.offsetWidth||400,cand=[[b.x+w/2-tw/2,b.y+h+10],[b.x+w/2-tw/2,b.y-54],[b.x,b.y+h+10],[b.x+w-tw,b.y+h+10],[b.x,b.y-54],[b.x+w-tw,b.y-54]];
+  let best=null,bs=1e9;cand.forEach(([x,y])=>{x=Math.max(4,Math.min(W-tw-4,x));y=Math.max(4,Math.min(H-48,y));
+    let s=0;M().boxes.forEach(o=>{if(o.id===b.id)return;const [ow,oh]=size[o.id]||[BW,58];const ix=Math.max(0,Math.min(x+tw,o.x+ow)-Math.max(x,o.x)),iy=Math.max(0,Math.min(y+44,o.y+oh)-Math.max(y,o.y));s+=ix*iy;});
+    if(y<b.y+h&&y+44>b.y)s+=1e6;if(s<bs){bs=s;best=[x,y];}});
+  place(t,best[0],best[1]);
+}
+function place(t,x,y){const w=t.offsetWidth||400;t.style.left=Math.max(4,Math.min(W-w-4,x))+'px';t.style.top=Math.max(4,Math.min(H-48,y))+'px';}
+function hint(txt,cancel){const h=$('hint');h.innerHTML=txt?esc(txt)+(cancel?'<button type="button" id="hx">Abbrechen</button>':''):'';h.classList.toggle('on',!!txt);}
+
+/* ---------- Leitfragen (Praxistipp Vorwissen) ---------- */
+const STEPS=[
+  ['Sammeln','Was fällt dir zum Thema in der Mitte ein? Schreib jeden Begriff in ein eigenes Kästchen. Tipp auf ein leeres Kästchen oder nimm Begriffe aus der Kiste.'],
+  ['Ordnen','Welche Begriffe gehören zusammen? Gib ihnen dieselbe Farbe und schiebe sie nah zusammen. Findest du einen Oberbegriff für jede Farbe?'],
+  ['Verbinden','Wie hängen zwei Begriffe zusammen? Tippe ein Kästchen an, dann auf 🔗 und auf das zweite Kästchen. Beschrifte den Pfeil, z. B. »braucht«, »gehört zu«, »misst«.'],
+  ['Offene Fragen','Was weißt du noch nicht? Schreib es in ein Kästchen und markiere es mit ?. Darauf achtest du bei der Aufgabe besonders.']];
+function stepOk(i){const m=M(),f=m.boxes.filter(b=>b.t.trim());
+  return i===0?f.length>=4:i===1?new Set(f.filter(b=>b.g).map(b=>b.g)).size>=2:i===2?m.links.length>=1:m.boxes.some(b=>b.o&&b.t.trim());}
+function renderSide(){
+  $('steps').innerHTML=STEPS.map(([h,x],i)=>`<div class="stp${step===i?' on':''}${stepOk(i)?' ok':''}" data-s="${i}"><div class="sl"><span class="nr">${stepOk(i)?'✓':i+1}</span>${h}</div><div class="sx">${x}${i===1?'<div class="leg"><span class="g1">gelb</span><span class="g2">grün</span><span class="g3">blau</span><span class="g4">rosa</span></div>':''}</div></div>`).join('');
+  const used=new Set(M().boxes.map(b=>b.t.trim().toLowerCase()));
+  $('vorrat').innerHTML=SRLD.vw(task).begriffe.map(w=>`<button type="button" class="${used.has(w.toLowerCase())?'used':''}" data-w="${esc(w)}">${esc(w)}</button>`).join('');
+  const go=$('go');
+  if(task>=4){const c=mapCards.find(x=>x.n===task);go.href=c.url;go.textContent=`Zurück zu Karte ${task} ›`;}
+  else{go.href='../index.html';go.textContent='Zur Startseite ›';}
+}
+
+/* ---------- Bearbeiten ---------- */
+function finishEdit(){const te=$('ted');if(!edit)return;const m=M(),v=te?te.value.replace(/\s+/g,' ').trim():'';
+  if(edit==='c')m.thema=v;else if(edit[0]==='l'){const l=m.links[+edit.slice(1)];if(l)l.t=v;}else{const b=byId(edit);if(b)b.t=v;}
+  edit=null;store();}
+function freeSpot(){const m=M();
+  const cand=[];for(let y=12;y<H-70;y+=30)for(let x=12;x<W-BW-12;x+=30)cand.push([x,y]);
+  const ok=([x,y])=>!m.boxes.some(b=>{const [w,h]=size[b.id]||[BW,58];return x<b.x+w+14&&x+BW+14>b.x&&y<b.y+h+14&&y+72>b.y;})&&!(x+BW>CX-RX-10&&x<CX+RX+10&&y+64>CY-RY-10&&y<CY+RY+10);
+  return cand.find(ok)||[20+Math.random()*(W-BW-40),20+Math.random()*(H-100)];}
+function addBox(t,x,y){const m=M();if(x===undefined)[x,y]=freeSpot();
+  const id='b'+(++m.seq);m.boxes.push({id,x:Math.round(x),y:Math.round(y),t:t||'',g:0,o:false,m:true});store();
+  sel=id;edit=t?null:id;render();const el=document.querySelector(`.box[data-id="${id}"]`);if(el)el.classList.add('neu');return id;}
+
+/* Ziehen und Tippen (Maus, Finger, Stift) */
+let drag=null;
+function pt(ev){const r=board.getBoundingClientRect(),k=r.width/W;return [(ev.clientX-r.left)/k,(ev.clientY-r.top)/k];}
+board.addEventListener('pointerdown',ev=>{
+  if(ev.target.closest('#tools,#hint')||ev.target.id==='ted')return;
+  const el=ev.target.closest('.box');
+  if(edit){finishEdit();if(!el&&!ev.target.closest('.lbl,#center')){sel=null;render();return;}}
+  if(!el)return;
+  const b=byId(el.dataset.id),[px,py]=pt(ev);
+  drag={id:b.id,ox:px-b.x,oy:py-b.y,sx:px,sy:py,moved:false,el};el.setPointerCapture(ev.pointerId);ev.preventDefault();});
+board.addEventListener('pointermove',ev=>{if(!drag)return;const [px,py]=pt(ev);
+  if(!drag.moved&&Math.hypot(px-drag.sx,py-drag.sy)<7)return;
+  if(!drag.moved){drag.moved=true;drag.el.classList.add('drag');$('tools').classList.remove('on');}
+  const b=byId(drag.id),[w,h]=size[b.id]||[BW,58];
+  b.x=Math.round(Math.max(0,Math.min(W-w,px-drag.ox)));b.y=Math.round(Math.max(0,Math.min(H-h,py-drag.oy)));
+  drag.el.style.left=b.x+'px';drag.el.style.top=b.y+'px';lines();});
+board.addEventListener('pointerup',ev=>{if(!drag)return;const d=drag;drag=null;d.el.classList.remove('drag');
+  if(d.moved){store();sel=d.id;render();return;}
+  if(conn){if(conn!==d.id){const m=M();if(!m.links.some(l=>(l.a===conn&&l.b===d.id)||(l.a===d.id&&l.b===conn))){m.links.push({a:conn,b:d.id,t:''});store();
+      conn=null;hint('');sel=null;selLink=m.links.length-1;edit='l'+selLink;render();return;}}
+    conn=null;hint('');render();return;}
+  selLink=null;
+  if(sel===d.id)edit=d.id;else sel=d.id;
+  if(!byId(d.id).t.trim())edit=d.id;
+  render();});
+board.addEventListener('pointercancel',()=>{if(drag){drag.el.classList.remove('drag');drag=null;render();}});
+/* Doppeltipp auf freie Fläche: neues Kästchen an dieser Stelle */
+let lastTap=0;
+board.addEventListener('click',ev=>{
+  if(ev.target.closest('#tools')){toolClick(ev);return;}
+  if(ev.target.closest('#hx')){conn=null;hint('');render();return;}
+  const lb=ev.target.closest('.lbl');
+  if(lb){if(ev.target.id==='ted')return;const i=+lb.dataset.l;if(selLink===i)edit='l'+i;selLink=i;sel=null;render();return;}
+  if(ev.target.closest('#center')){
+    if(conn){const b=byId(conn);b.m=!b.m;store();conn=null;hint('');render();return;}
+    if(edit!=='c'){edit='c';sel=null;selLink=null;render();}return;}
+  if(ev.target.closest('.box'))return;
+  const now=Date.now();
+  if(now-lastTap<380&&!conn){const [x,y]=pt(ev);addBox('',Math.min(W-BW-6,Math.max(4,x-BW/2)),Math.min(H-66,Math.max(4,y-29)));lastTap=0;return;}
+  lastTap=now;
+  if(conn){conn=null;hint('');}
+  if(sel||selLink!==null){sel=null;selLink=null;render();}});
+function toolClick(ev){const btn=ev.target.closest('button');if(!btn)return;const m=M();
+  if(selLink!==null){const l=m.links[selLink];
+    if(btn.dataset.a==='ltext')edit='l'+selLink;
+    else if(btn.dataset.a==='flip'){[l.a,l.b]=[l.b,l.a];store();}
+    else if(btn.dataset.a==='ldel'){m.links.splice(selLink,1);selLink=null;store();}
+    render();return;}
+  const b=byId(sel);if(!b)return;
+  if(btn.dataset.g!==undefined){b.g=+btn.dataset.g;store();if(b.g)step=Math.max(step,1);}
+  else switch(btn.dataset.a){
+    case 'text':edit=b.id;break;
+    case 'o':b.o=!b.o;store();break;
+    case 'm':b.m=!b.m;store();break;
+    case 'conn':conn=b.id;hint('Tippe auf das Kästchen, zu dem der Pfeil führen soll (oder auf die Mitte).',true);break;
+    case 'del':m.boxes=m.boxes.filter(x=>x.id!==b.id);m.links=m.links.filter(l=>l.a!==b.id&&l.b!==b.id);sel=null;store();break;}
+  render();}
+document.addEventListener('keydown',ev=>{
+  if(ev.target.id==='ted'&&ev.key==='Enter'){ev.preventDefault();const was=edit;finishEdit();if(was!=='c'&&was[0]!=='l')sel=was;render();}
+  else if(ev.target.id==='ted'&&ev.key==='Escape'){edit=null;render();}
+  else if(!edit&&(ev.key==='Delete'||ev.key==='Backspace')&&sel){toolClick({target:{closest:()=>({dataset:{a:'del'}})}});}});
+document.addEventListener('focusout',ev=>{if(ev.target.id==='ted')setTimeout(()=>{if(edit&&document.activeElement&&document.activeElement.id!=='ted'){finishEdit();render();}},120);});
+
+/* rechte Spalte */
+$('steps').onclick=ev=>{const s=ev.target.closest('.stp');if(s){step=+s.dataset.s;renderSide();}};
+$('vorrat').onclick=ev=>{const b=ev.target.closest('button');if(!b||b.classList.contains('used'))return;
+  const m=M(),leer=m.boxes.find(x=>!x.t.trim());if(edit)finishEdit();
+  if(leer){leer.t=b.dataset.w;sel=leer.id;store();render();}else addBox(b.dataset.w);};
+$('add').onclick=()=>{if(edit)finishEdit();addBox('');};
+$('task').onchange=e=>{if(edit)finishEdit();task=+e.target.value;sel=null;selLink=null;conn=null;hint('');step=0;render();};
+let resetArmed=0;
+$('reset').onclick=()=>{const r=$('reset');
+  if(Date.now()-resetArmed>4000){resetArmed=Date.now();r.textContent='?';r.title='Nochmal tippen: alles löschen';hint('Nochmal auf ↺ tippen, um diese Concept-Map zu löschen.');setTimeout(()=>{r.textContent='↺';if(Date.now()-resetArmed>=4000)hint('');},4000);return;}
+  resetArmed=0;r.textContent='↺';hint('');delete LS.srl.vorwissen[task];sel=null;selLink=null;edit=null;store();render();};
+$('go').addEventListener('click',()=>{if(edit)finishEdit();});
+
+/* ---------- Als Bild speichern (PNG) ---------- */
+function wrap(t,max){const w=t.split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>max&&l){out.push(l);l=x;}else l=(l+' '+x).trim();});if(l)out.push(l);return out;}
+$('img').onclick=()=>{if(edit){finishEdit();render();}
+  const m=M(),F='Nunito,Arial,Helvetica,sans-serif',FILL=['#ffffff','#fff3b8','#d6f2df','#d8e9fb','#fadbe4'];
+  let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H+40}" viewBox="0 -40 ${W} ${H+40}"><defs><pattern id="gr" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#d3e4f1" stroke-width="1"/></pattern>`+
+    `<marker id="a" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#1b1b1b" stroke-width="2.4"/></marker>`+
+    `<marker id="b" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L10 6 L1 11" fill="none" stroke="#215968" stroke-width="2.4"/></marker></defs>`+
+    `<rect x="0" y="-40" width="${W}" height="${H+40}" fill="#fbfdff"/><rect x="0" y="-40" width="${W}" height="${H+40}" fill="url(#gr)"/>`+
+    `<text x="14" y="-14" font-family="${F}" font-size="16" font-weight="800" fill="#5b6f86">Mein Vorwissen${task>=4?' – Karte '+task+': '+esc(SRLD.title(task)):''}${LS.name?' – '+esc(LS.name):''}</text>`;
+  const G=geo(true);
+  G.forEach(g=>{s+=`<path d="${g.d}" fill="none" stroke="${g.typ==='m'?'#1b1b1b':'#215968'}" stroke-width="3" stroke-linecap="round" marker-end="url(#${g.typ==='m'?'a':'b'})"/>`;});
+  s+=`<g transform="translate(${CX-126} ${CY-71})"><path d="M150 12 C214 14 248 44 244 76 C240 112 186 134 120 132 C54 130 8 108 8 72 C8 38 52 12 118 10 C150 9 176 12 196 18" fill="none" stroke="#d2232a" stroke-width="5" stroke-linecap="round"/></g>`;
+  const tl=wrap(m.thema||'',18);tl.forEach((l,i)=>{s+=`<text x="${CX}" y="${CY+6+(i-(tl.length-1)/2)*22}" text-anchor="middle" font-family="${F}" font-size="19" font-weight="900" fill="#7a1014">${esc(l)}</text>`;});
+  m.boxes.filter(b=>b.t.trim()).forEach(b=>{const [w,h]=size[b.id]||[BW,58];s+=`<rect x="${b.x}" y="${b.y}" width="${w}" height="${h}" fill="${FILL[b.g]}" stroke="${b.o?'#6b7480':'#1b1b1b'}" stroke-width="3"${b.o?' stroke-dasharray="8 5"':''}/>`;
+    const ls=wrap(b.t||'',15);ls.forEach((l,i)=>{s+=`<text x="${b.x+w/2}" y="${b.y+h/2+5+(i-(ls.length-1)/2)*18}" text-anchor="middle" font-family="${F}" font-size="15" font-weight="800" fill="#111">${esc(l)}</text>`;});
+    if(b.o)s+=`<circle cx="${b.x+w}" cy="${b.y}" r="12" fill="#f58220"/><text x="${b.x+w}" y="${b.y+5}" text-anchor="middle" font-family="${F}" font-size="15" font-weight="900" fill="#fff">?</text>`;});
+  G.filter(g=>g.typ==='l'&&g.l.t.trim()).forEach(g=>{const w=g.l.t.length*7.4+18;s+=`<rect x="${g.lx-w/2}" y="${g.ly-11}" width="${w}" height="22" rx="10" fill="#fff" stroke="#215968" stroke-width="2"/><text x="${g.lx}" y="${g.ly+4.5}" text-anchor="middle" font-family="${F}" font-size="12.5" font-weight="800" fill="#215968">${esc(g.l.t)}</text>`;});
+  s+='</svg>';
+  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=W*2;c.height=(H+40)*2;const x=c.getContext('2d');x.scale(2,2);x.drawImage(img,0,0);
+    c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=`Vorwissen_${task>=4?'Karte-'+task:'Allgemein'}.png`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);},'image/png');};
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);};
+
+/* ---------- Kartenmenü (wie in den anderen Karten) ---------- */
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function renderCards(){
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
+    '<a href="Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.png" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    SRLD.CARDS.map(c=>{const s=LS.cards&&LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${esc(c.title)}</span></a>`;}).join('')+
+    '<a href="#" class="cur"><span class="n" style="background:none"><img src="../assets/srl/strategie.png" width="24" height="24" alt=""></span><span class="tt">Mein Vorwissen</span></a>'+
+    '<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.png" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'+
+    '<div class="lsinfo">Deine Concept-Maps werden automatisch auf diesem Gerät gespeichert.</div>'+(window.LSX?LSX.footer('../'):'');}
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
+$('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
+$('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}
+  if(e.target.closest('#lsOut')){e.stopPropagation();LSX.logout(()=>{const b=new Blob([JSON.stringify(LS,null,1)],{type:'application/json'});const l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='Ozobot-Lernstand.json';document.body.appendChild(l);l.click();l.remove();},
+    msg=>{renderCards();$('cards').insertAdjacentHTML('beforeend',`<div class="lsinfo" style="color:#a33">${msg}</div>`);},'../index.html');}};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();render();
+}
+</script>
+</body>
+</html>
