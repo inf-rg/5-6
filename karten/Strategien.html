@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Lernkarte: Wie Forscher und Programmierer arbeiten</title>
+<link href="../assets/css/fonts.css" rel="stylesheet">
+<style>
+/* SRL-Seite »Strategietraining«: Wie Forscher und Programmierer arbeiten (ZIB-Themenheft: erklären – besprechen – anwenden). Zwischen Karte 3 und Karte 4. */
+#cards{z-index:80!important}
+:root{color-scheme:light dark;--bg:light-dark(#dfe6ee,#0d1622);--card:#ffffff;--ink:#14233a;--deep:#12355b;--acc:#ffc928;--soft:#eef3f8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);-webkit-tap-highlight-color:transparent}
+body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);-webkit-user-select:none;user-select:none}
+#wrap{position:fixed;inset:0;display:grid;place-items:center;grid-template-columns:100%;grid-template-rows:100%;overflow:hidden}
+#stage{width:1024px;height:768px;flex:none;position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 18px 50px rgba(10,30,60,.28);transform-origin:center}
+.top{position:absolute;left:0;right:0;top:0;height:58px;background:var(--deep);color:#fff;display:flex;align-items:center;padding:0 14px 0 18px;gap:14px}
+.burger{width:36px;height:34px;border:0;border-radius:9px;background:#7fc4ea;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none;margin-right:-4px}
+.burger i{display:block;width:18px;height:2.5px;border-radius:2px;background:var(--deep)}
+.burger.open{background:var(--acc)}.burger.open i{background:var(--deep)}
+.burger:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#cards{position:absolute;left:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:8px;z-index:60;display:none}
+#cards.open{display:block}
+#cards h3{margin:4px 8px 8px;font-size:13px;font-weight:900;color:#5b6f86}
+#cards a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:var(--deep);text-decoration:none;font-weight:800;font-size:15.5px}
+#cards a:hover{background:#eef3f8}
+#cards a.cur{background:#fff3cd}
+#cards a .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:900;flex:none}
+#cards a.cur .n{background:var(--acc);color:var(--deep)}
+#cards a .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+#cards a .st.done{background:#2f9e55}
+#cards a .st.work{background:#f58220}
+#cards a .tt{flex:1}
+#cards a em{font-style:normal;font-size:12px;font-weight:800;color:#b35c00;background:#ffe7cf;border-radius:8px;padding:1px 7px;white-space:nowrap}
+#cards .lsbar{display:flex;gap:6px;margin:8px 4px 4px;border-top:1px solid #e3e9f0;padding-top:10px}
+#cards .lsbar button{flex:1;min-height:40px;border:0;border-radius:9px;background:#7fc4ea;color:var(--deep);font:800 14px Nunito,sans-serif;cursor:pointer}
+#cards .lsinfo{padding:4px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+#cards .lsreset{margin:4px 8px 2px;border:0;background:none;color:#a33;font:800 12.5px Nunito,sans-serif;cursor:pointer;padding:4px 0;text-decoration:underline}
+#cards .soon{padding:8px 10px 6px;font-size:13.5px;color:#7a8899;font-weight:700}
+.top .tag{background:var(--acc);color:var(--deep);font-weight:900;font-size:13px;line-height:1;height:24px;padding:2px 11px 0;border-radius:12px;white-space:nowrap;display:inline-flex;align-items:center;box-sizing:border-box}
+.top h1{margin:0;font-size:23px;font-weight:900;letter-spacing:.2px;flex:1;white-space:nowrap}
+.top .savestate{margin-left:auto;font:800 13px Nunito,sans-serif;color:#bfe9c9}
+#cards .lsinfo{padding:6px 8px 2px;font-size:12.5px;color:#5b6f86;font-weight:700}
+
+.steps{position:absolute;left:24px;right:24px;top:70px;height:44px;display:flex;gap:8px}
+.steps button{flex:1;border:2px solid #c9d4e0;border-radius:12px;background:#fff;color:var(--deep);font:800 15px Nunito,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.steps button .k{width:24px;height:24px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:13px}
+.steps button.on{border-color:var(--deep);background:#fff3cd}
+.steps button.ok .k{background:#2f9e55}
+#main{position:absolute;left:24px;right:24px;top:124px;bottom:76px}
+.ft{position:absolute;left:24px;right:24px;bottom:16px;height:48px;display:flex;align-items:center;gap:12px}
+.ft .info{flex:1;font:700 14px Nunito,sans-serif;color:#5b6f86}
+.ft .go{height:46px;border:0;border-radius:12px;background:#f58220;color:#fff;font:900 17px Nunito,sans-serif;padding:0 20px;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+.ft .zurueck{background:#fff;color:var(--deep);border:2px solid var(--deep);box-shadow:none}
+h2.lead{margin:0 0 8px;font:900 21px Nunito,sans-serif;color:var(--deep)}
+p.sub{margin:0 0 10px;font:600 15px/1.35 Nunito,sans-serif}
+/* Schritt 1: Kreislauf */
+.kreis{position:relative;height:520px}
+.kreis svg.pf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ph{position:absolute;width:300px;border:3px solid;border-radius:18px;background:#fff;padding:10px 14px;font:600 14.5px/1.35 Nunito,sans-serif}
+.ph h3{margin:0 0 4px;display:flex;align-items:center;gap:10px;font:900 18px Nunito,sans-serif}
+.ph h3 img{width:44px;height:44px;flex:none}
+.ph h3 small{display:block;font:800 12.5px Nunito,sans-serif;color:#5b6f86}
+.ph ul{margin:4px 0 0;padding-left:18px}
+.ph .wo{margin-top:6px;font:800 12.5px Nunito,sans-serif;color:#5b6f86}
+.ph.p1{left:0;top:40px;border-color:#c0392b}.ph.p2{left:338px;top:250px;border-color:#2f6fb3}.ph.p3{right:0;top:40px;border-color:#d4a106}
+.motto{position:absolute;left:330px;top:78px;width:316px;text-align:center;font:900 19px/1.3 Nunito,sans-serif;color:var(--deep)}
+.motto small{display:block;margin-top:6px;font:700 14px/1.35 Nunito,sans-serif;color:#33475e}
+/* Schritt 2: Strategiekarten */
+.sk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sk .c{border:2px solid #c9d4e0;border-radius:14px;background:#fff;padding:9px 11px 8px;height:247px;display:flex;flex-direction:column;gap:5px;position:relative}
+.sk .c .nr{position:absolute;right:9px;top:7px;font:900 13px Nunito,sans-serif;color:#9aa7b6}
+.sk .c b{font:900 15.5px/1.25 Nunito,sans-serif;color:var(--deep);padding-right:18px}
+.sk .c .e{font:600 13.5px/1.33 Nunito,sans-serif}
+.sk .c .wann{font:700 12.5px/1.3 Nunito,sans-serif;color:#33475e;background:#eef3f8;border-radius:8px;padding:4px 7px}
+.sk .c button{margin-top:auto;border:2px solid #9aa7b6;border-radius:9px;background:#fff;color:var(--deep);font:800 13px Nunito,sans-serif;padding:4px 6px;cursor:pointer}
+.sk .c.on{border-color:#2f9e55;background:#f1fbf4}.sk .c.on button{border-color:#2f9e55;background:#2f9e55;color:#fff}
+/* Schritt 3: Quiz */
+.qz{display:flex;flex-direction:column;gap:7px}
+.qz .r{display:flex;align-items:center;gap:10px;border:2px solid #e3e9f0;border-radius:12px;padding:6px 10px;min-height:56px}
+.qz .r.ok{border-color:#2f9e55;background:#f1fbf4}.qz .r.no{border-color:#e0a030;background:#fff8ea}
+.qz .s{flex:1;font:700 14.5px/1.3 Nunito,sans-serif}
+.qz .s em{display:block;font-style:normal;font:700 12.5px/1.3 Nunito,sans-serif;color:#8a5a00}
+.qz .r.ok .s em{color:#1d6b38}
+.qz .o{display:flex;gap:6px;flex:none}
+.qz .o button{width:150px;min-height:38px;border:2px solid #9aa7b6;border-radius:10px;background:#fff;color:var(--deep);font:800 13px/1.15 Nunito,sans-serif;cursor:pointer;padding:2px 6px}
+.qz .o button.on.richtig{border-color:#2f9e55;background:#2f9e55;color:#fff}
+.qz .o button.on.falsch{border-color:#e0a030;background:#ffe9c2}
+/* Schritt 4: Klassengespräch */
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:100%}
+.kg .box{border:2px solid #c9d4e0;border-radius:14px;padding:12px 14px;background:#fff}
+.kg ol{margin:6px 0 0;padding-left:22px;font:700 15.5px/1.4 Nunito,sans-serif}.kg ol li{margin-bottom:10px}
+.kg .ch{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.kg .ch button{text-align:left;border:2px solid #9aa7b6;border-radius:10px;background:#fff;color:var(--deep);font:800 14px Nunito,sans-serif;padding:7px 10px;cursor:pointer}
+.kg .ch button.on{border-color:#2f9e55;background:#2f9e55;color:#fff}
+.kg textarea{width:100%;border:1.5px solid #9aa7b6;border-radius:8px;padding:6px 8px;font:600 14.5px Nunito,sans-serif;resize:none;margin-top:6px;-webkit-user-select:text;user-select:text}
+.kg .lbl{font:800 14px Nunito,sans-serif;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div class="top">
+    <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
+    <span class="tag">SRL</span>
+    <h1>Wie Forscher und Programmierer arbeiten</h1>
+    <span class="savestate" id="saveState">Wird automatisch gespeichert</span>
+  </div>
+  <nav id="cards" aria-label="Lernkarten"></nav>
+  <div class="steps" id="steps" role="tablist"></div>
+  <div id="main"></div>
+  <div class="ft" id="ft"></div>
+</div></div>
+<script src="../assets/js/lernstand.js"></script>
+<script src="../assets/js/srl-daten.js"></script>
+<script src="../assets/js/zib.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const LS_KEY=LSX.KEY;
+let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
+try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Daten: srl.strategietraining = { schritt, ausprobieren:[key], quiz:{i:key}, gespraech, karte4, fertig, fertigAm, am } */
+function T(){LS.srl=LS.srl||{cards:{}};const t=LS.srl.strategietraining=LS.srl.strategietraining||{};
+  t.ausprobieren=t.ausprobieren||[];t.quiz=t.quiz||{};return t;}
+function store(){T().am=new Date().toISOString();try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
+  $('saveState').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+const S=ZB.STRATEGIEN;
+const KURZ={messen:'Erst messen',zerlegen:'In Teilstrecken zerlegen',skizzieren:'Auf Papier skizzieren',frueher:'Früheres Programm nehmen',eine:'Nur eine Sache ändern',vorhersagen:'Vorher sagen, was Evo tut',muster:'Muster suchen',einzeln:'Sensor einzeln testen'};
+const WANN={messen:'Wenn du nicht weißt, wie weit Evo fahren soll.',zerlegen:'Wenn die Strecke lang ist oder viele Kurven hat.',skizzieren:'Wenn du den Überblick verlierst.',frueher:'Wenn du so etwas schon einmal programmiert hast.',eine:'Wenn Evo fast, aber nicht ganz richtig fährt.',vorhersagen:'Wenn du prüfen willst, ob du dein Programm verstehst.',muster:'Wenn sich auf der Map etwas wiederholt.',einzeln:'Wenn Evo auf einen Sensor nicht reagiert.'};
+const ORDER=['messen','zerlegen','skizzieren','frueher','eine','vorhersagen','muster','einzeln'];
+/* Quiz: Situation, richtige Strategie, zwei andere, Begründung */
+const QUIZ=[
+  ['Evo soll ein Quadrat fahren. Vier Mal kommt dasselbe: geradeaus, dann abbiegen.','muster',['messen','einzeln'],'Was sich wiederholt, kommt in eine Schleife.'],
+  ['Die Strecke ist lang und hat viele Kurven.','zerlegen',['eine','vorhersagen'],'Ein Stück nach dem anderen – jedes Stück ist ein Teilziel.'],
+  ['Evo fährt immer etwas zu weit. Du willst gleich drei Zahlen ändern.','eine',['skizzieren','frueher'],'Ändere nur eine Zahl, dann weißt du, was gewirkt hat.'],
+  ['Du weißt nicht, wie viele Zentimeter Evo bis zur Ecke fahren muss.','messen',['muster','einzeln'],'Erst die Strecke messen, dann die Zahl eintragen.'],
+  ['Evo soll vor einem Hindernis anhalten, aber er reagiert gar nicht.','einzeln',['zerlegen','frueher'],'Teste zuerst nur die Bedingung mit dem Sensor.'],
+  ['Auf einer früheren Karte hast du schon ein ganz ähnliches Programm gebaut.','frueher',['skizzieren','messen'],'Fang mit dem an, was schon geklappt hat.'],
+  ['Du willst wissen, ob du dein Programm wirklich verstehst.','vorhersagen',['eine','muster'],'Sag vorher, was Evo tut, und vergleiche danach.']
+];
+const mix=(a,s)=>{const r=a.slice();for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;};
+const SCHRITTE=['Drei Phasen','Strategiekarten','Welche Strategie passt?','Klassengespräch'];
+let schritt=Math.min(3,Math.max(0,+T().schritt||0));
+const quizOk=()=>QUIZ.every((q,i)=>T().quiz[i]===q[1]);
+function erledigt(k){const t=T();return k===0?t.schritt>=1||!!t.fertig:k===1?t.ausprobieren.length>0:k===2?quizOk():!!t.fertig;}
+function render(){
+  const t=T();
+  $('steps').innerHTML=SCHRITTE.map((s,i)=>`<button type="button" role="tab" data-s="${i}" class="${i===schritt?'on':''}${erledigt(i)?' ok':''}" aria-selected="${i===schritt}"><span class="k">${erledigt(i)?'✓':i+1}</span>${s}</button>`).join('');
+  let h='';
+  if(schritt===0){
+    h=`<div class="kreis"><svg class="pf" viewBox="0 0 976 520" aria-hidden="true"><defs><marker id="sp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#12355b"/></marker></defs>
+      <path d="M150 300 C150 420 230 420 330 400" fill="none" stroke="#12355b" stroke-width="5" marker-end="url(#sp)"/>
+      <path d="M648 400 C750 420 826 420 826 300" fill="none" stroke="#12355b" stroke-width="5" marker-end="url(#sp)"/>
+      <path d="M676 62 C620 14 356 14 300 62" fill="none" stroke="#12355b" stroke-width="5" stroke-dasharray="10 8" marker-end="url(#sp)"/></svg>
+      <div class="motto">Forscher und Programmierer arbeiten in Runden.<small>Erst planen, dann ausprobieren, dann nachdenken – und mit dem, was man gelernt hat, die nächste Runde planen.</small></div>
+      <div class="ph p1"><h3><img src="../assets/srl/ziel.svg" alt=""><span>1. Planen<small>vor dem Programmieren</small></span></h3><ul><li>Was ist mein Ziel? Welche Teilziele?</li><li>Welche Strategie wähle ich?</li><li>Wenn … passiert, dann …</li></ul><div class="wo">In den Karten: Mein Lernprozess, Plane dein Vorgehen</div></div>
+      <div class="ph p2"><h3><img src="../assets/srl/strategie.svg" alt=""><span>2. Handeln<small>beim Programmieren und Testen</small></span></h3><ul><li>Strategie anwenden</li><li>Testen und aufschreiben, was Evo macht</li><li>Halbzeit: Schaffe ich das noch?</li></ul><div class="wo">In den Karten: Strategie-Leiste, Testprotokoll</div></div>
+      <div class="ph p3"><h3><img src="../assets/srl/reagieren.svg" alt=""><span>3. Nachdenken<small>nach dem Programmieren</small></span></h3><ul><li>Habe ich mein Ziel erreicht?</li><li>Woran lag es? Anstrengung und Strategie kann ich ändern.</li><li>Strategie behalten, anpassen oder tauschen?</li></ul><div class="wo">In den Karten: Auswerten, Reflexion</div></div></div>`;
+  }else if(schritt===1){
+    h=`<h2 class="lead">Acht Strategien für Evo</h2><div class="sk">`+ORDER.map((k,i)=>{const on=t.ausprobieren.includes(k);
+      return `<div class="c${on?' on':''}"><span class="nr">${i+1}</span><b>${esc(S[k].t)}</b><span class="e">${esc(S[k].e)}</span><span class="wann">Hilft, ${esc(WANN[k].replace(/^Wenn/,'wenn'))}</span><button type="button" data-ap="${k}" aria-pressed="${on}">${on?'✓ Probiere ich aus':'☆ Probiere ich aus'}</button></div>`;}).join('')+`</div>`;
+  }else if(schritt===2){
+    h=`<div class="qz">`+QUIZ.map(([sit,ok,andere,grund],i)=>{const a=t.quiz[i],opts=mix([ok,...andere],i+3);const st=a?(a===ok?'ok':'no'):'';
+      return `<div class="r ${st}"><div class="s">${i+1}. ${esc(sit)}${st==='ok'?`<em>✓ ${esc(grund)}</em>`:st==='no'?`<em>Passt nicht ganz. Lies die Situation noch einmal.</em>`:''}</div><div class="o">`+
+        opts.map(k=>`<button type="button" data-q="${i}" data-k="${k}" class="${a===k?'on '+(k===ok?'richtig':'falsch'):''}">${esc(KURZ[k])}</button>`).join('')+`</div></div>`;}).join('')+`</div>`;
+  }else{
+    const k4=ZB.JE_KARTE[4]||[];
+    h=`<div class="kg"><div class="box"><h2 class="lead">Klassengespräch</h2><p class="sub">Sprecht in der Klasse darüber:</p><ol>
+      <li>Welche Strategie benutzt du schon – vielleicht auch in einem anderen Fach?</li>
+      <li>Welche Strategie ist für Evo besonders wichtig? Warum?</li>
+      <li>Woran merkst du, dass du die Strategie wechseln solltest?</li>
+      <li>Wo arbeiten Menschen auch so: planen – ausprobieren – nachdenken?</li></ol></div>
+      <div class="box"><h2 class="lead">Und du?</h2><div class="lbl">Diese Strategie probiere ich auf Karte 4 aus:</div><div class="ch">`+
+      k4.map(k=>`<button type="button" data-k4="${k}" class="${t.karte4===k?'on':''}">${esc(S[k].t)}</button>`).join('')+`</div>
+      <div class="lbl">Das nehme ich aus dem Gespräch mit:</div><textarea id="gespraech" rows="3" maxlength="300" placeholder="Ich nehme mit, dass …">${esc(t.gespraech||'')}</textarea></div></div>`;
+  }
+  $('main').innerHTML=h;
+  const info=schritt===2?(quizOk()?'Alle richtig ✓':`${QUIZ.filter((q,i)=>t.quiz[i]===q[1]).length} von ${QUIZ.length} richtig`):schritt===1?(t.ausprobieren.length?`${t.ausprobieren.length} Strategie${t.ausprobieren.length>1?'n':''} zum Ausprobieren gemerkt`:'Merke dir Strategien, die du ausprobieren willst.'):schritt===3&&t.fertig?'Fertig ✓ – du kannst noch etwas ändern.':'';
+  $('ft').innerHTML=(schritt?`<button type="button" class="go zurueck" data-s="${schritt-1}">‹ Zurück</button>`:'')+`<div class="info">${info}</div>`+
+    (schritt<3?`<button type="button" class="go" data-s="${schritt+1}">Weiter: ${SCHRITTE[schritt+1]} ›</button>`:`<button type="button" class="go" id="fertig">Fertig – weiter zu Karte 4 ›</button>`);
+}
+document.addEventListener('click',ev=>{const t=T();let b;
+  if(ev.target.closest('#cards,#burger'))return;
+  if(b=ev.target.closest('[data-s]')){schritt=+b.dataset.s;t.schritt=Math.max(+t.schritt||0,schritt);store();render();return;}
+  if(b=ev.target.closest('[data-ap]')){const k=b.dataset.ap,j=t.ausprobieren.indexOf(k);if(j<0)t.ausprobieren.push(k);else t.ausprobieren.splice(j,1);store();render();return;}
+  if(b=ev.target.closest('[data-q]')){t.quiz[b.dataset.q]=b.dataset.k;store();render();return;}
+  if(b=ev.target.closest('[data-k4]')){t.karte4=t.karte4===b.dataset.k4?'':b.dataset.k4;store();render();return;}
+  if(ev.target.closest('#fertig')){t.fertig=true;t.fertigAm=t.fertigAm||new Date().toISOString();store();const c=SRLD.CARDS.find(x=>x.n===4);location.href=c?c.url:'../index.html';}
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='gespraech'){T().gespraech=ev.target.value;store();}});
+const ICON_DONE='<span class="st done" title="erledigt"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+function renderCards(){
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3><a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a>'+
+    '<a href="Mein-Lernprozess.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a>'+
+    '<a href="Concept-Map.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/strategie.svg" width="24" height="24" alt=""></span><span class="tt">Meine Concept Map</span></a>'+'<a href="#" class="cur"><span class="n" style="background:none"><img src="../assets/srl/ueberpruefen.svg" width="24" height="24" alt=""></span><span class="tt">Strategietraining</span></a>'+
+    SRLD.CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done;return `<a href="${c.url}" target="_top">${done?ICON_DONE:`<span class="n">${c.n}</span>`}<span class="tt">${c.title}</span></a>`;}).join('')+
+    '<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.svg" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>';}
+function toggleCards(on){const o=on??!$('cards').classList.contains('open');$('cards').classList.toggle('open',o);$('burger').classList.toggle('open',o);}
+$('burger').onclick=e=>{e.stopPropagation();renderCards();toggleCards();};
+$('cards').onclick=e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}};
+document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+render();
+function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
+addEventListener('resize',fit);fit();
+}
+</script>
+</body>
+</html>

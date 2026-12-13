@@ -218,6 +218,8 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 #lp .teil label{display:flex;align-items:center;gap:6px}
 #lp .teil label span{font:900 14px Nunito,sans-serif;width:16px}
 #lp .teil input{margin-top:3px;padding:4px 8px}
+#lp .teil label .mv{display:flex;flex-direction:column;gap:1px;width:auto;flex:none;margin-top:3px}#lp .teil label .mv button{width:22px;height:14px;padding:0;border:1.5px solid #9aa7b6;border-radius:4px;background:#fff;color:#12355b;font:900 8px Nunito,sans-serif;line-height:1;cursor:pointer}#lp .teil label .mv button:disabled{opacity:.3;cursor:default}
+#lp #lp_ziel{flex:none}#lp .go{flex:none}#lp .check i{font-style:normal}#lp .mid.viel{gap:4px}#lp .mid.viel h2{font-size:24px}#lp .mid.viel .stage1{margin-top:0}#lp .mid.viel .stage1 img{width:40px;height:40px}#lp .mid.viel .stage1 b{font-size:19px}#lp .mid.viel .stage1 small{font-size:12.5px}#lp .mid.viel .teil input{padding:2px 8px;margin-top:2px}#lp .mid.viel .teil label .mv{margin-top:2px}#lp .mid.viel .teil label .mv button{height:12px}#lp .mid.viel .check{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}#lp .mid.viel .check .tl{grid-column:1/-1}#lp .mid.viel .check i{display:none}#lp .mid.viel .check button{padding:1px 0}
 #lp .check{display:flex;flex-direction:column;gap:3px}
 #lp .teil{max-height:200px;overflow-y:auto;overscroll-behavior:contain;flex:none}
 #lp .mid .go{flex:none}
@@ -620,6 +622,7 @@ function LPD(){LS.srl=LS.srl||{cards:{}};LS.srl.cards=LS.srl.cards||{};
   d.einschaetzung=d.einschaetzung||{gefuehl:0,lust:0,schwierigkeit:0,am:null};
   return d;}
 function lpStore(){LPD().einschaetzung.am=new Date().toISOString();lsTouch();KP.srlRefresh&&KP.srlRefresh();$('lp_saved').textContent='Gespeichert ✓ '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}
+function teilTausch(d,i,j){const t=d.ziel.teilziele;while(t.length<=Math.max(i,j))t.push('');[t[i],t[j]]=[t[j],t[i]];const e=d.auswertung&&d.auswertung.ergebnis;if(e){const a=e[i],b=e[j];if(b===undefined)delete e[i];else e[i]=b;if(a===undefined)delete e[j];else e[j]=a;}const zt=d.zib&&d.zib.teilziele;if(Array.isArray(zt))d.zib.teilziele=zt.map(k=>k===i?j:k===j?i:k);}
 const TEIL_MAX=5;let lp_teilN=1;
 let lp_tipOpen=false;
 function lpRender(){
@@ -642,8 +645,8 @@ function lpRender(){
   $('lp_motQ').innerHTML=mq;
   $('lp_ziel').value=z.text;
   {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,lp_teilN));lp_teilN=n;
-  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
-  $('lp_check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+LP_KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b> – ${t}</span></button>`).join('');
+  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"><span class="mv"><button type="button" data-mv="-1" data-i="${i}" aria-label="Teilziel ${i+1} nach oben" title="nach oben"${i?'':' disabled'}>▲</button><button type="button" data-mv="1" data-i="${i}" aria-label="Teilziel ${i+1} nach unten" title="nach unten"${i<n-1?'':' disabled'}>▼</button></span></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');$('lp_teil').parentNode.classList.toggle('viel',n>=2);}
+  $('lp_check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+LP_KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" title="${t}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b><i> – ${t}</i></span></button>`).join('');
 }
 /* ---------- Eingaben ---------- */
 $('lp').addEventListener('input',ev=>{const t=ev.target,d=LPD();
@@ -654,6 +657,7 @@ $('lp').addEventListener('input',ev=>{const t=ev.target,d=LPD();
   else return;lpStore();});
 $('lp').addEventListener('click',ev=>{const d=LPD();let b;
   if(b=ev.target.closest('#lp_faces button')){d.einschaetzung.gefuehl=+b.dataset.v;lpStore();lpRender();return;}
+  if(b=ev.target.closest('#lp_teil .mv button')){const i=+b.dataset.i,j=i+(+b.dataset.mv);if(j>=0){teilTausch(d,i,j);lpStore();lpRender();const x=document.querySelector('#lp_teil [data-i="'+j+'"][data-mv="'+b.dataset.mv+'"]');if(x&&!x.disabled)x.focus();}return;}
   if(ev.target.closest('#lp_teil .tplus')){lp_teilN++;lpRender();const ins=document.querySelectorAll('#lp_teil input');ins[ins.length-1].focus();return;}
   if(ev.target.closest('#lp_fly .flyx,#lp_fly .flyok,#lp_fly .flyback')){lp_tipOpen=false;lpRender();return;}
   if(ev.target.closest('#lp_ablenkung .tbtn')){lp_tipOpen=true;lpRender();return;}
@@ -792,7 +796,7 @@ const cardState=n=>LS.cards[n]||(LS.cards[n]={done:false,step:0,data:null});
 if(window.SRLD&&SRLD.pfad(THIS)&&STEPS[1]&&STEPS[1].h==='Die Aufgabe')STEPS[1].x+=' Danach kannst du sagen: »'+SRLD.pfad(THIS).kann+'«';
 if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const r1=lpRender;lpRender=function(){r1();cm.lp();};const r2=awRender;awRender=function(){r2();cm.aw();};const r3=awCheck;awCheck=function(){return cm.check(r3());};}
-/* Reflexion im Team (assets/js/reflexion.js): Pflicht in »Auswerten«, Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
+/* Reflexion im Team (assets/js/reflexion.js): in »Auswerten« (vorerst ohne Pflichtfragen), Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
 if(window.RF){const rf=RF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const f1=lpRender;lpRender=function(){f1();rf.lp();};const f2=awRender;awRender=function(){f2();rf.aw();};const f3=awCheck;awCheck=function(){return rf.check(f3());};const f4=renderChecks;renderChecks=function(){f4();rf.test();};}
 /* SRL nach dem ZIB-Themenheft (assets/js/zib.js): Strategie und Wenn-dann im Plan, Identifikation, Testprotokoll, Strategie auswerten */
@@ -811,7 +815,7 @@ const ICON_WORK='<span class="st work" title="in Arbeit"><svg viewBox="0 0 24 24
 function fmtTime(iso){try{const d=new Date(iso);return d.toLocaleDateString('de-DE')+', '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})+' Uhr';}catch(e){return iso;}}
 function renderCards(msg){
   const cur=LS.current?LS.current.card:THIS;
-  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a><a href="#" data-lp="1"><span class="n" style="background:none"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a><a href="Concept-Map.html" data-cm="1" target="_top"><span class="n" style="background:none"><img src="../assets/srl/strategie.svg" width="24" height="24" alt=""></span><span class="tt">Meine Concept Map</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
+  $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'+'<a href="../index.html" target="_top"><span class="n">★</span><span class="tt">Willkommen</span></a><a href="#" data-lp="1"><span class="n" style="background:none"><img src="../assets/srl/ziel.svg" width="24" height="24" alt=""></span><span class="tt">Mein Lernprozess</span></a><a href="Concept-Map.html" data-cm="1" target="_top"><span class="n" style="background:none"><img src="../assets/srl/strategie.svg" width="24" height="24" alt=""></span><span class="tt">Meine Concept Map</span></a>'+'<a href="Strategien.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/ueberpruefen.svg" width="24" height="24" alt=""></span><span class="tt">Strategietraining</span></a>'+CARDS.map(c=>{const s=LS.cards[c.n],done=s&&s.done,work=!done&&c.n===cur;
     const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
     return `<a href="${c.n===THIS||!c.url?'#':c.url}" target="_top" class="${c.n===THIS?'cur':''}">${icon}<span class="tt">${c.title}</span>${work&&s&&s.step?`<em>Schritt ${s.step+1}</em>`:''}</a>`;}).join('')
    +'<a href="Gesamtauswertung.html" target="_top"><span class="n" style="background:none"><img src="../assets/srl/reagieren.svg" width="24" height="24" alt=""></span><span class="tt">Gesamtauswertung</span></a>'

@@ -86,6 +86,23 @@ const ATTR = [
 ];
 const ATTR_FLACH = ATTR.reduce((a, g, gi) => a.concat(g.t.map((t, i) => ({ k: gi * 10 + i, t, g: g.g, selbst: g.selbst }))), []);
 const REG = { behalten: 'behalten', anpassen: 'anpassen', tauschen: 'tauschen' };
+/* Hilfe holen als Strategie (M20): drei Stufen, nur so weit wie nötig. Die Hinweise verraten keine Lösung. */
+const HILFE = [
+  { t: 'Partner fragen', e: 'Frag deine Partnerin oder deinen Partner:', q: ['Was hast du bei Evo beobachtet?', 'Welchen Block würdest du dir zuerst ansehen?', 'Wie würdest du die Aufgabe in Teile zerlegen?'] },
+  { t: 'Hinweiskarte', e: 'Ein Tipp für diese Map. Lies ihn und probiere dann selbst weiter.' },
+  { t: 'Lehrkraft', e: 'Heb die Hand. Sag der Lehrkraft, was du schon probiert hast und was Evo dann gemacht hat.' }
+];
+const HINWEIS = {
+  4: 'Fahre den Weg zuerst mit dem Finger ab und zähle die Ecken. An jeder Ecke braucht Evo eine Drehung. Miss dann die Strecke bis zur nächsten Ecke.',
+  5: 'Baue zuerst nur den Weg um den Block, wie in Karte 4. Tanz, Licht und Töne kommen danach dazu. Setze sie an Stellen, an denen sie den Weg nicht verschieben.',
+  6: 'Zähle die Punkte zwischen zwei Kreuzungen. Prüfe nach jeder Drehung: Schaut Evo jetzt in die Richtung, in die er weiterfahren soll?',
+  7: 'Zerlege den Weg in Abschnitte: bis zur Bücherei, bis zur Ampel, bis zur Sporthalle. Evo sieht die Ampel nicht. Er wartet nur so lange, wie du es ihm sagst.',
+  8: 'Schau dir eine einzige Stufe der Treppe genau an. Welche Befehle braucht sie? Wie viele Stufen gibt es? Daraus baust du die Schleife.',
+  9: 'Evo soll immer weiterfahren. Was muss er dabei immer wieder prüfen? Überlege, was innen in der Schleife stehen muss.',
+  10: 'Teste zuerst nur den Sensor: Reagiert Evo, wenn deine Hand vor ihm ist? Überlege dann: Woran merkt Evo, dass er in der Garage ist?',
+  11: 'Vergleiche das Programm Block für Block mit der Map. Ändere immer nur eine Sache und teste dann.',
+  12: 'Teste die Teile einzeln: erst das Startsignal, dann die Fahrt auf der Linie, dann die Zeitmessung. Prüfe auch die Fehler aus Karte 11.'
+};
 
 const ab = (n, was) => n >= AB[was];
 const liste = n => (JE_KARTE[n] || JE_KARTE[4]);
@@ -132,6 +149,8 @@ function statistik(z) {
   return { laeufe: l.length, okBei: okBei < 0 ? 0 : okBei + 1, haeufig: top != null ? ERG[top].t : '', haeufigN: top != null ? fehler[top] : 0 };
 }
 /* Auszug für Druck, Lehrkraft-Ansicht und Gesamtauswertung */
+/* Rückmeldung der Lehrkraft zu einer Karte (kommt über lehrkraft.html in die JSON-Datei) */
+function feedback(LS, n) { const f = (((LS.srl || {}).cards || {})[n] || {}).feedback; return f && voll(f.text) ? { text: f.text.trim(), am: f.am || null, gelesen: !!f.gelesen } : null; }
 function auszug(LS, n) {
   const z = lesen(LS, n); if (!z) return null;
   const st = statistik(z), r = z.regulation || {}, a = z.attribution || {};
@@ -145,6 +164,9 @@ function auszug(LS, n) {
     halbzeit: z.halbzeit ? { wert: HALBZEIT[z.halbzeit.wert] || '', tun: HALBZEIT_TUN[z.halbzeit.tun] || '' } : null,
     fragen: z.fragen ? FRAGEN.map(f => ({ f: f[1], a: (z.fragen[f[0]] || '').trim() })).filter(x => x.a) : [],
     attribution: (a.gruppen || []).map(k => ATTR_FLACH.find(x => x.k === k)).filter(Boolean).map(x => x.g + ': ' + x.t), weil: (a.weil || '').trim(),
+    hilfe: (z.hilfe || []).map(h => (HILFE[h.stufe] || {}).t).filter(Boolean),
+    teilzieleOk: (z.teilziele || []).length,
+    feedback: feedback(LS, n),
     regulation: r.wahl ? (r.wahl === 'tauschen' ? 'tauschen gegen »' + ((strat(r.neu) || {}).t || '…') + '«' : r.wahl === 'anpassen' ? 'anpassen: ' + (r.wie || '').trim() : 'behalten') : ''
   };
 }
@@ -154,6 +176,7 @@ const CSS = `
 .zb{border:2px solid #c9d5e2;border-radius:12px;padding:6px 8px;margin:4px 0 2px;background:#fbfcfe}
 .zb>b{display:block;font:900 15px Nunito,sans-serif;color:#12355b}
 .zb small{display:block;font:700 12.5px/1.3 Nunito,sans-serif;color:#5b6f86}
+.zb-alle{float:right;font:800 12.5px Nunito,sans-serif;color:#2f6fb3;text-decoration:underline}
 .zb-vs{font:800 12.5px/1.3 Nunito,sans-serif;color:#1d4d3a;background:#e8f3ee;border-radius:8px;padding:3px 7px;margin:4px 0}
 .zb-str{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
 .zb-str button{text-align:left;border:2px solid #12355b;border-radius:10px;background:#fff;padding:4px 8px;font:800 13px/1.2 Nunito,sans-serif;color:#12355b;cursor:pointer;min-height:40px}
@@ -182,6 +205,40 @@ const CSS = `
 #zb_rand .zb-tp{flex:none;width:190px;border:0;border-radius:10px;background:#7fc4ea;color:#12355b;text-align:left;padding:3px 10px;font:900 13.5px/1.2 Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #4f93b9}
 #zb_rand .zb-tp small{display:block;font:700 11.5px Nunito,sans-serif}
 #zb_rand .zb-erkl{position:absolute;left:0;top:50px;width:370px;background:#fff;border-radius:10px;padding:7px 10px;font:700 13px/1.3 Nunito,sans-serif;color:#33465c;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+#zb_rand .zb-hf{flex:none;width:74px;border:0;border-radius:10px;background:#f6a5c0;color:#5a1030;padding:3px 6px;font:900 13px/1.15 Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c76d8f}
+#zb_rand .zb-hf small{display:block;font:700 11px Nunito,sans-serif}
+/* Teilziel-Leiste unter der Map */
+#zb_teil{position:absolute;left:24px;top:478px;width:576px;height:34px;display:flex;gap:5px;align-items:center;z-index:3;font-family:Nunito,sans-serif;overflow:hidden}
+#zb_teil>b{flex:none;font:900 12.5px Nunito,sans-serif;color:#cfe3f3}
+#zb_teil button{flex:0 1 auto;min-width:0;max-width:170px;height:30px;border:2px solid #7fc4ea;border-radius:15px;background:rgba(255,255,255,.08);color:#e6f2fb;padding:0 9px;font:800 12px Nunito,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zb_teil button.on{background:#2f9e55;border-color:#2f9e55;color:#fff}
+#zb_teil button.on::before{content:"✓ "}
+/* Hilfe */
+.zb-stufen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.zb-stufen>div{border:2px solid #c9d5e2;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font:700 13.5px/1.35 Nunito,sans-serif;color:#33465c;min-height:190px}
+.zb-stufen>div.zu{opacity:.45}
+.zb-stufen>div.auf{border-color:#12355b;background:#f4fafe}
+.zb-stufen h4{margin:0;font:900 15px Nunito,sans-serif;color:#12355b}
+.zb-stufen h4 i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#12355b;color:#fff;font-size:13px;margin-right:6px}
+.zb-stufen ul{margin:0;padding-left:18px}
+.zb-stufen button{margin-top:auto;border:2px solid #12355b;border-radius:10px;background:#fff;color:#12355b;font:800 13px Nunito,sans-serif;padding:5px 8px;cursor:pointer}
+.zb-stufen .tipp{background:#fff8d6;border-left:4px solid #ffc928;border-radius:8px;padding:6px 8px;color:#33465c}
+/* Rückmeldung der Lehrkraft */
+.zb-fb{border-left:5px solid #6b4fa0;background:#f5f1fb;border-radius:8px;padding:8px 10px;font:700 14.5px/1.4 Nunito,sans-serif;color:#2c1f45;white-space:pre-wrap}
+.zb-fb small{display:block;font:800 12px Nunito,sans-serif;color:#6b4fa0;margin-bottom:3px;white-space:normal}
+/* Lerntagebuch */
+.zb-tb{border-collapse:collapse;width:100%;font:700 12.5px/1.25 Nunito,sans-serif;color:#33465c;table-layout:fixed}
+.zb-tb th{background:#eef3f8;color:#12355b;font:900 12px/1.2 Nunito,sans-serif;text-align:left;padding:4px 6px;border-bottom:2px solid #12355b}
+.zb-tb th small{font-weight:700;color:#5b6f86}
+.zb-tb td{padding:4px 6px;border-bottom:1px solid #e3e9f0;vertical-align:top}
+.zb-tb td small{display:block;font-size:11px;color:#5b6f86}
+.zb-tb td b{font:900 15px Nunito,sans-serif;color:#12355b}
+.zb-tb td.f{font-size:17px;white-space:nowrap}
+.zb-tb th:nth-child(1){width:84px}.zb-tb th:nth-child(4){width:120px}.zb-tb th:nth-child(5){width:86px}.zb-tb th:nth-child(6){width:82px}
+.zb-tbz{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.zb-tb small.e-ja{color:#237a41;font-weight:900}.zb-tb small.e-teils{color:#8a6a00;font-weight:900}.zb-tb small.e-nein{color:#b3261e;font-weight:900}
+.zb-tb.dicht td{padding:2px 5px}.zb-tb.dicht td:first-child small{display:none}.zb-tb.dicht .zb-tbz.k1{-webkit-line-clamp:1}.zb-tb.dicht td small.hf{display:inline;margin-left:4px}.zb-tb.dicht .zb-bar{margin:2px 0 1px}
+.zb-bar{display:block;height:8px;background:#eef3f8;border-radius:4px;overflow:hidden;margin:3px 0 2px}.zb-bar i{display:block;height:100%}
 /* Dialoge */
 .zb-ov{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:72;background:rgba(13,22,34,.6);display:grid;place-items:center;font-family:Nunito,sans-serif;color:#14233a}
 .zb-dlg{position:relative;width:720px;max-height:660px;background:#fff;border-radius:8px;box-shadow:0 16px 40px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
@@ -217,6 +274,9 @@ const CSS = `
 .zb-ft .err{flex:1;min-width:0;font:800 13px/1.25 Nunito,sans-serif;color:#b3261e}
 .zb-ft .info{flex:1;min-width:0;font:700 13px/1.25 Nunito,sans-serif;color:#5b6f86}
 .zb-ft .go{flex:none;height:42px;border:0;border-radius:12px;padding:0 18px;background:#f58220;color:#fff;font:900 16px Nunito,sans-serif;cursor:pointer;box-shadow:0 3px 0 #c45f0c}
+.zb-dlg .zb-in{flex:1 1 auto}
+.zb-ft .go{width:auto!important;margin:0!important;position:static!important}
+.zb-ft>div{display:block!important;position:static!important;width:auto!important}
 .zb-ft .go.zwei{background:#fff;color:#12355b;border:2px solid #12355b;box-shadow:none}
 /* Zeile in »Auswerten« (rechte Spalte, unten) */
 #aw .zb-row{display:flex;align-items:center;gap:8px;border:2px solid #f58220;border-radius:12px;padding:4px 8px;background:#fff8f0;margin-top:auto}
@@ -241,6 +301,46 @@ function dialog(o) {
   return api;
 }
 
+/* ---------- Lerntagebuch (Gesamtauswertung): je Karte Ziel, Strategie, Läufe, Zeit, Gefühl, Erkenntnis ---------- */
+const TB_ANTWORT = { ja: 'Ja, deutlich', etwas: 'Ja, etwas', noch: 'Noch nicht' };
+const FACE = ['', '😟', '🙁', '😐', '🙂', '😄'];
+function tagebuchZeilen(LS) {
+  return SRLD.mapCards().map(c => {
+    const k = SRLD.karte(LS, c.n), z = auszug(LS, c.n), r = SRLD.reflexion ? SRLD.reflexion(LS, c.n) : {};
+    if (!k.ziel && !(z && z.strategie)) return null;
+    const zr = lesen(LS, c.n) || {};
+    const erk = ((zr.fragen || {}).idee || '').trim() || (r.verstehen || '').trim() || k.aw.gelungen || '';
+    return { n: c.n, title: c.title, ziel: k.ziel, erg: k.aw.fertig ? (k.aw.erg.ziel || '') : '', strategie: z ? z.strategie : '', regulation: z ? z.regulation : '',
+      laeufe: z ? z.statistik.laeufe : 0, okBei: z ? z.statistik.okBei : 0, hilfe: z ? z.hilfe.length : 0,
+      plan: k.plan.minuten || 0, gebraucht: k.aw.fertig ? (k.aw.minuten || k.plan.minuten || 0) : 0,
+      vorher: k.vorher.gefuehl || 0, nachher: k.aw.gefuehl || 0, erkenntnis: erk, vorsatz: k.aw.vorsatz };
+  }).filter(Boolean);
+}
+function tagebuch(o) {
+  css(); const LS = o.ls(), A = o.assets || '../assets/srl/';
+  LS.srl = LS.srl || { cards: {} }; const G = LS.srl.gesamt = LS.srl.gesamt || {}; const T = G.tagebuch = G.tagebuch || { antwort: '', woran: '' };
+  const save = () => { T.am = jetzt(); try { o.save && o.save(); } catch (e) {} };
+  const D = dialog({ titel: 'Mein Lerntagebuch', unter: 'Was ist in jeder Map passiert? Lerne ich jetzt erfolgreicher als früher?', icon: 'reagieren.svg', assets: A });
+  D.el.querySelector('.zb-dlg').style.cssText = 'width:960px;height:686px;max-height:none';
+  const Z = tagebuchZeilen(LS), ERGT = { ja: '✓ erreicht', teils: '~ teilweise', nein: '✗ nicht' };
+  const maxL = Math.max(3, ...Z.map(x => x.okBei || x.laeufe));
+  const zeichne = () => {
+    D.in.innerHTML = (Z.length ? `<table class="zb-tb${Z.length > 6 ? ' dicht' : ''}"><tr><th>Map</th><th>Mein Ziel</th><th>Strategie</th><th>Läufe bis zum Ziel</th><th>Zeit<br><small>geplant → gebraucht</small></th><th>Gefühl<br><small>vorher → nachher</small></th><th>Was ich gelernt habe</th></tr>` +
+      Z.map(x => `<tr><td title="${esc(x.title)}"><b>${x.n}</b><small>${esc(x.title)}</small></td><td title="${esc(x.ziel)}"><span class="zb-tbz k1">${esc(x.ziel || '–')}</span>${x.erg ? `<small class="e-${x.erg}">${ERGT[x.erg]}</small>` : ''}</td>` +
+        `<td><span class="zb-tbz k1">${esc(x.strategie || '–')}</span>${x.regulation ? `<small>→ ${esc(x.regulation)}</small>` : ''}</td>` +
+        `<td>${x.laeufe ? `<span class="zb-bar"><i style="width:${Math.round(100 * (x.okBei || x.laeufe) / maxL)}%;background:${x.okBei ? '#2f9e55' : '#c99a00'}"></i></span>${x.okBei ? x.okBei + ' von ' + x.laeufe : x.laeufe + ', nicht geschafft'}` : '–'}${x.hilfe ? `<small class="hf">Hilfe: ${x.hilfe}×</small>` : ''}</td>` +
+        `<td>${x.plan ? x.plan + ' → ' + (x.gebraucht || '…') + ' min' : '–'}</td><td class="f">${FACE[x.vorher] || '–'} → ${FACE[x.nachher] || '…'}</td>` +
+        `<td title="${esc(x.erkenntnis)}"><span class="zb-tbz">${esc(x.erkenntnis || x.vorsatz || '–')}</span></td></tr>`).join('') + '</table>'
+      : '<div class="zb-hinweis">Noch keine Map ausgewertet. Das Lerntagebuch füllt sich mit jeder Map-Karte.</div>') +
+      `<div class="zb-q">Lerne ich jetzt erfolgreicher als früher?<small>Schau auf die Läufe bis zum Ziel, die Zeit und deine Strategien.</small></div>${chips(Object.keys(TB_ANTWORT).map(k => ({ k, t: TB_ANTWORT[k] })), T.antwort ? [T.antwort] : [], 'data-ztb')}
+      <input type="text" id="zb_woran" maxlength="200" placeholder="Ich merke das daran, dass …" value="${esc(T.woran || '')}">`;
+    D.ft.innerHTML = `<div class="info">Wird automatisch gespeichert. Gedruckt in der Gesamtauswertung.</div><button type="button" class="go" data-zx>Fertig ✓</button>`;
+  };
+  zeichne();
+  D.el.addEventListener('click', ev => { const b = ev.target.closest('[data-ztb]'); if (b) { T.antwort = b.dataset.ztb; save(); zeichne(); } });
+  D.el.addEventListener('input', ev => { if (ev.target.id === 'zb_woran') { T.woran = ev.target.value; save(); } });
+}
+
 /* ---------- Einbindung in eine Map-Karte ---------- */
 function karte(o) {
   css();
@@ -256,6 +356,12 @@ function karte(o) {
     z.vorschlag = v && liste(n).includes(v.id) ? v.id : null;
   }
 
+  /* Vorschlag aus dem Strategietraining (karten/Strategien.html), nur wenn es noch keine frühere Karte gibt */
+  function trainingVs() {
+    const t = (LS().srl || {}).strategietraining || {}, k = t.karte4;
+    if (!k || !liste(n).includes(k)) return '';
+    return `Aus dem Strategietraining: Du wolltest »${esc(strat(k).t)}« ausprobieren.`;
+  }
   /* ===== Planung: Strategie wählen und Wenn-dann-Plan im Planungsbogen ===== */
   function plan() {
     const box = document.querySelector('#plan .pscroll'); if (!box) return;
@@ -268,8 +374,8 @@ function karte(o) {
     }
     const v = vorschlag(LS(), n);
     const vsText = v ? (z.vorschlag ? `Aus Karte ${v.n}: Du wolltest »${esc(strat(v.id).t)}« ${v.wahl === 'tauschen' ? 'ausprobieren' : 'weiter nutzen'}.${v.wie ? ' ' + esc(v.wie) : ''}`
-      : `Aus Karte ${v.n}: »${esc(strat(v.id).t)}« passt hier nicht so gut. Such dir eine neue Strategie aus.`) : '';
-    s.innerHTML = `<b>Wie gehst du vor? Wähle eine Strategie.</b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
+      : `Aus Karte ${v.n}: »${esc(strat(v.id).t)}« passt hier nicht so gut. Such dir eine neue Strategie aus.`) : trainingVs();
+    s.innerHTML = `<b>Wie gehst du vor? Wähle eine Strategie.<a class="zb-alle" href="Strategien.html" target="_top">Alle Strategien ›</a></b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
       <div class="zb-str">${liste(n).map(id => `<button type="button" data-zs="${id}" class="${z.strategie === id ? 'on' : ''}${z.vorschlag === id ? ' vs' : ''}">${esc(strat(id).t)}</button>`).join('')}</div>
       ${z.strategie ? `<div class="zb-erk">${esc(strat(z.strategie).e)}</div>` : ''}<div class="err" id="zb_eStr">Wähle eine Strategie.</div>`;
     /* Wenn-dann-Plan statt freiem Feld »Und was machst du dann?« */
@@ -330,11 +436,64 @@ function karte(o) {
       r.addEventListener('click', ev => {
         if (ev.target.closest('.zb-sk')) { const e = r.querySelector('.zb-erkl'); if (e) e.remove(); else { const d = document.createElement('div'); d.className = 'zb-erkl'; d.textContent = strat(Z().strategie).e; r.appendChild(d); } return; }
         if (ev.target.closest('.zb-tp')) protokoll();
+        if (ev.target.closest('.zb-hf')) hilfe();
       });
     }
     const l = z.laeufe.length;
     r.innerHTML = `<button type="button" class="zb-sk" title="${esc(strat(z.strategie).e)}"><span>Meine Strategie: ${esc(strat(z.strategie).t)}</span><small>antippen: Was heißt das?</small></button>` +
-      (ab(n, 'protokoll') ? `<button type="button" class="zb-tp">📝 Testprotokoll ›<small>${l ? l + (l === 1 ? ' Lauf' : ' Läufe') + ' notiert' : 'nach jedem Test eintragen'}</small></button>` : '');
+      (ab(n, 'protokoll') ? `<button type="button" class="zb-tp">📝 Testprotokoll ›<small>${l ? l + (l === 1 ? ' Lauf' : ' Läufe') + ' notiert' : 'nach jedem Test eintragen'}</small></button>` : '') +
+      `<button type="button" class="zb-hf" title="Hilfe holen: erst Partner, dann Hinweiskarte, dann Lehrkraft">Hilfe ›<small>${(z.hilfe || []).length ? 'Stufe ' + (Math.max(...z.hilfe.map(h => h.stufe)) + 1) : '3 Stufen'}</small></button>`;
+    teilLeiste();
+  }
+  /* Teilziel-Leiste unter der Map: die Teilziele aus »Mein Lernprozess« zum Abhaken (Selbstbeobachtung) */
+  function teilLeiste() {
+    const ed = $('ed'); if (!ed) return;
+    const zl = ((LS().srl.cards[n] || {}).ziel || {}), tz = (zl.teilziele || []).map((t, i) => ({ t: (t || '').trim(), i })).filter(x => x.t);
+    let t = $('zb_teil');
+    if (!tz.length || !planDaten(LS(), n).fertig) { if (t) t.remove(); return; }
+    if (!t) {
+      t = document.createElement('div'); t.id = 'zb_teil'; ed.appendChild(t);
+      t.addEventListener('click', ev => { const b = ev.target.closest('[data-zt]'); if (!b) return;
+        const z = Z(), k = +b.dataset.zt; z.teilziele = z.teilziele || []; const i = z.teilziele.indexOf(k);
+        if (i < 0) z.teilziele.push(k); else z.teilziele.splice(i, 1); save(); teilLeiste(); });
+    }
+    const ok = Z().teilziele || [];
+    t.innerHTML = '<b>Teilziele:</b>' + tz.map(x => `<button type="button" data-zt="${x.i}" class="${ok.includes(x.i) ? 'on' : ''}" title="${esc(x.t)}">${x.i + 1}. ${esc(x.t)}</button>`).join('');
+  }
+
+  /* ===== Hilfe holen: Partner → Hinweiskarte → Lehrkraft ===== */
+  function hilfe() {
+    const z = Z(); z.hilfe = z.hilfe || [];
+    let stufe = z.hilfe.length ? Math.max(...z.hilfe.map(h => h.stufe)) : -1;
+    const D = dialog({ titel: 'Hilfe holen', unter: 'Erst selbst überlegen, dann Schritt für Schritt Hilfe holen.', icon: 'strategie.svg', assets: A, zu: () => rand() });
+    const zeichne = () => {
+      D.in.innerHTML = `<div class="zb-hinweis">Hilfe holen ist eine Strategie. Nimm nur so viel Hilfe, wie du brauchst. Die nächste Stufe öffnet sich, wenn die vorige nicht gereicht hat.</div><div class="zb-stufen">` +
+        HILFE.map((h, i) => {
+          const auf = i <= stufe, naechste = i === stufe + 1;
+          let inhalt = `<div>${esc(h.e)}</div>`;
+          if (i === 0) inhalt += `<ul>${h.q.map(q => `<li>${esc(q)}</li>`).join('')}</ul>`;
+          if (i === 1 && auf) inhalt += `<div class="tipp">${esc(HINWEIS[n] || 'Lies die Aufgabe noch einmal und zerlege sie in kleine Teile.')}</div>`;
+          return `<div class="${auf ? 'auf' : naechste ? '' : 'zu'}"><h4><i>${i + 1}</i>${esc(h.t)}</h4>${auf || i === 0 ? inhalt : '<div>Erst, wenn Stufe ' + i + ' nicht gereicht hat.</div>'}${naechste ? `<button type="button" data-zhs="${i}">${i === 0 ? 'Ich frage meinen Partner' : i === 1 ? 'Hinweiskarte aufdecken' : 'Ich hole die Lehrkraft'}</button>` : auf ? '<div style="margin-top:auto;color:#237a41;font-weight:900">✓ genutzt</div>' : ''}</div>`;
+        }).join('') + '</div>';
+      D.ft.innerHTML = `<div class="info">Was du genutzt hast, siehst du beim Auswerten.</div><button type="button" class="go" data-zx>Weiter probieren ›</button>`;
+    };
+    zeichne();
+    D.el.addEventListener('click', ev => { const b = ev.target.closest('[data-zhs]'); if (!b) return;
+      stufe = +b.dataset.zhs; z.hilfe.push({ stufe, am: jetzt() }); save(); zeichne(); });
+  }
+
+  /* ===== Rückmeldung der Lehrkraft: einmal anzeigen, wenn sie neu ist ===== */
+  function rueckmeldung() {
+    const c = (LS().srl && LS().srl.cards) || {};
+    const neu = Object.keys(c).map(Number).filter(k => feedback(LS(), k) && !feedback(LS(), k).gelesen).sort((a, b) => a - b);
+    if (!neu.length) return;
+    /* erst, wenn der Startdialog der Karte (»Weitermachen«) und andere Fenster zu sind */
+    const st = $('kpStart');
+    if (document.querySelector('.zb-ov,.rf-ov,.cm-ov') || (st && st.offsetParent)) { setTimeout(rueckmeldung, 700); return; }
+    const D = dialog({ titel: 'Rückmeldung deiner Lehrkraft', unter: neu.map(k => 'Karte ' + k).join(', '), icon: 'reagieren.svg', assets: A, klein: true, x: 'Später' });
+    D.in.innerHTML = neu.map(k => { const f = feedback(LS(), k); return `<div class="zb-fb"><small>Karte ${k} – ${esc(SRLD.title(k))}${f.am ? ' · ' + new Date(f.am).toLocaleDateString('de-DE') : ''}</small>${esc(f.text)}</div>`; }).join('');
+    D.ft.innerHTML = `<div class="info">Du findest sie auch beim Auswerten der Karte.</div><button type="button" class="go" data-zgel>Gelesen ✓</button>`;
+    D.el.addEventListener('click', ev => { if (!ev.target.closest('[data-zgel]')) return; neu.forEach(k => { c[k].feedback.gelesen = true; }); save(); D.zu(); });
   }
   function test() { rand(); }
 
@@ -426,7 +585,8 @@ function karte(o) {
     const zeichne = () => {
       const f = fehlt(LS(), n);
       let h = '';
-      if (ab(n, 'protokoll')) h += `<div class="zb-stat">${st.laeufe ? `Testprotokoll: ${st.laeufe} ${st.laeufe === 1 ? 'Lauf' : 'Läufe'}${st.okBei ? `, geschafft nach ${st.okBei}` : ', noch nicht ganz geschafft'}${st.haeufig ? ` · am häufigsten: ${esc(st.haeufig)} (${st.haeufigN}×)` : ''}` : 'Im Testprotokoll steht noch kein Lauf.'}${z.halbzeit ? ` · Halbzeit: ${esc(HALBZEIT[z.halbzeit.wert])}` : ''}</div>`;
+      if (ab(n, 'protokoll')) h += `<div class="zb-stat">${st.laeufe ? `Testprotokoll: ${st.laeufe} ${st.laeufe === 1 ? 'Lauf' : 'Läufe'}${st.okBei ? `, geschafft nach ${st.okBei}` : ', noch nicht ganz geschafft'}${st.haeufig ? ` · am häufigsten: ${esc(st.haeufig)} (${st.haeufigN}×)` : ''}` : 'Im Testprotokoll steht noch kein Lauf.'}${z.halbzeit ? ` · Halbzeit: ${esc(HALBZEIT[z.halbzeit.wert])}` : ''}${(z.hilfe || []).length ? ` · Hilfe: ${esc([...new Set(z.hilfe.map(h => HILFE[h.stufe].t))].join(', '))}` : ''}</div>`;
+      const fb = feedback(LS(), n); if (fb) h += `<div class="zb-fb"><small>Rückmeldung deiner Lehrkraft</small>${esc(fb.text)}</div>`;
       if (ab(n, 'attribution')) {
         h += `<div class="zb-q">Woran lag es vor allem, dass es so gelaufen ist?<small>Du kannst mehrere antippen. Anstrengung und Strategie kannst du selbst ändern.</small></div>
           <div class="zb-grp">${ATTR.map((g, gi) => `<div class="${g.selbst ? 'selbst' : ''}"><h4>${esc(g.g)}${g.selbst ? ' <small>· selbst änderbar</small>' : ''}</h4>${g.t.map((t, i) => { const k = gi * 10 + i; return `<button type="button" data-zat="${k}" class="${a.gruppen.includes(k) ? 'on' : ''}">${esc(t)}</button>`; }).join('')}</div>`).join('')}</div>
@@ -459,9 +619,9 @@ function karte(o) {
   const pl = $('plan');
   if (pl) { pl.addEventListener('click', planKlick); pl.addEventListener('click', planChip); pl.addEventListener('input', planEingabe, true); }
   const lpEl = $('lp'); if (lpEl) lpEl.addEventListener('click', lpKlick);
-  setTimeout(rand, 0);
+  setTimeout(rand, 0); setTimeout(rueckmeldung, 1500);
   return { plan, planCheck, lp, test, aw, check, rand };
 }
 
-root.ZB = { karte, daten, lesen, auszug, statistik, fehlt, vorschlag, STRATEGIEN, JE_KARTE, AB };
+root.ZB = { karte, tagebuch, tagebuchZeilen, TB_ANTWORT, daten, lesen, auszug, statistik, fehlt, vorschlag, feedback, STRATEGIEN, JE_KARTE, AB, HILFE, HINWEIS };
 })(window);
