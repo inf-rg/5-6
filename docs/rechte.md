@@ -1,6 +1,6 @@
 # Rechte und Herkunft der Inhalte
 
-Stand: 03.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (siehe `LICENSE`)
+Stand: 13.12.2026 · Lizenz des Repositorys: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de) (siehe `LICENSE`)
 
 Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bearbeitbar, Weitergabe nur kostenlos und unter gleichen Bedingungen. Inhalte Dritter stehen unten mit ihrem eigenen Status.
 
@@ -10,6 +10,7 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 |---|---|---|---|
 | Lernkarten 1–12, Willkommen, Mein Lernprozess, Gesamtauswertung | `index.html`, `karten/*.html` | eigene Arbeit | frei |
 | Karten-Steuerung, Lernstand, SRL-Seiten | `assets/js/karten-player.js` | eigene Arbeit | frei |
+| SRL nach dem ZIB-Themenheft: Strategie wählen, Wenn-dann-Plan, Testprotokoll, Strategie auswerten | `assets/js/zib.js`, `docs/IDEEN-ZIB.md` | eigene Umsetzung; Ideen nach dem ZIB-Themenheft (siehe »Dritte«) | frei |
 | Concept Map (Baustein, Begriffe, Lernpfad) | `assets/js/concept-map.js`, `assets/js/srl-daten.js` | eigene Arbeit | frei |
 | 3D-Modell und Simulation des Evo | `assets/js/evo-sim.js`, `evo-modell/` | eigener Nachbau | frei |
 | Nachbau der Editor-Oberfläche »Ozos Editor« (Arbeitsfläche, Menüs, Flash-Dialog, Simulation) mit eigenem Logo (Roboterkopf + Schriftzug) | in den Karten 1–3 | eigener Nachbau nach Bildschirmvorlagen; Logo eigene Gestaltung | frei; die eingebetteten Block-Grafiken siehe »Dritte« |
@@ -25,6 +26,7 @@ Grundsatz: Alles Eigene ist frei unter CC BY-NC-SA 4.0 – frei nutzbar und bear
 | Namen und Marken »Ozobot«, »Evo«, »OzoBlockly« | überall im Text | Ozo Edu, Inc. (früher Evollve, Inc.) | Marken; nur beschreibende Nennung, keine Logos |
 | Block-Grafiken aus dem OzoBlockly-Editor (exportierte SVG-Blöcke mit 172 eingebetteten Symbolen) | Karten 1–3 | Ozo Edu, Inc.; Blockform aus Google Blockly (Apache 2.0) | **ungeklärt** – laut Nutzungsbedingungen von Ozobot ist Veröffentlichung ohne schriftliche Zustimmung nicht erlaubt. Nicht von der CC-Lizenz erfasst. Freigabe bei Ozobot anfragen oder durch eigene Grafiken ersetzen (siehe Recherche 01.12.2026). |
 | Schriften Lato, Nunito, Carlito | `assets/fonts/` (lokal, auf Latein reduziert), Lizenztexte `assets/fonts/OFL-*.txt` | jeweilige Urheber | SIL Open Font License 1.1 |
+| Ideen aus dem Themenheft »Selbstreguliertes Lernen fördern« (Lesperance, Holzmeier, Munk, Holzberger 2023, Wissenschaft macht Schule Bd. 6, Waxmann; <https://www.pedocs.de/volltexte/2023/28190/>) | `assets/js/zib.js`, `docs/IDEEN-ZIB.md` | Autorinnen und Autoren, Waxmann | CC BY-NC-SA 4.0 (gleiche Lizenz); nur Ideen mit Quellenangabe übernommen, keine Abbildungen oder Texte. Fremdinhalte des Heftes (Fotos, Grafiken) sind von der Lizenz ausgenommen und werden nicht verwendet. |
 | Link auf den OzoBlockly-Editor | `ozoblockly.com` | Ozobot / Evollve, Inc. | nur Verlinkung |
 
 ## Nicht im Repository

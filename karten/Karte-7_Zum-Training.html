@@ -366,6 +366,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 <script src="../assets/js/karten-player.js"></script>
 <script src="../assets/js/concept-map.js"></script>
 <script src="../assets/js/reflexion.js"></script>
+<script src="../assets/js/zib.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -774,6 +775,10 @@ if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()
 /* Reflexion im Team (assets/js/reflexion.js): Pflicht in »Auswerten«, Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
 if(window.RF){const rf=RF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const f1=lpRender;lpRender=function(){f1();rf.lp();};const f2=awRender;awRender=function(){f2();rf.aw();};const f3=awCheck;awCheck=function(){return rf.check(f3());};const f4=renderChecks;renderChecks=function(){f4();rf.test();};}
+/* SRL nach dem ZIB-Themenheft (assets/js/zib.js): Strategie und Wenn-dann im Plan, Identifikation, Testprotokoll, Strategie auswerten */
+if(window.ZB){const zb=ZB.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
+  const z1=renderPlan;renderPlan=function(){z1();zb.plan();};const z2=planCheck;planCheck=function(){return zb.planCheck(z2());};const z3=lpRender;lpRender=function(){z3();zb.lp();};
+  const z4=awRender;awRender=function(){z4();zb.aw();};const z5=awCheck;awCheck=function(){return zb.check(z5());};const z6=renderChecks;renderChecks=function(){z6();zb.test();};}
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);

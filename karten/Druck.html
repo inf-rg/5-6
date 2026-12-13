@@ -47,6 +47,7 @@ tr{break-inside:avoid}
 <script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/concept-map.js"></script>
+<script src="../assets/js/zib.js"></script>
 <script>
 (function(){
 const D=SRLD, esc=D.esc, LS=D.load();
@@ -77,7 +78,7 @@ function karte(n){
     <div class="box"><span class="k">So lange brauche ich (geschätzt)</span>${p.minuten?p.minuten+' Minuten':'<span class="empty">–</span>'}</div>
     <div class="box"><span class="k">Das könnte schwierig werden</span>${list(p.risiken)}</div>
     <div class="box"><span class="k">Was ich dann mache</span>${txt(p.gegen)}</div>
-  </div>
+  </div>${zbKarte(n)}
   <h2 class="aw">Nachher: Auswerten ${a.fertig?`<span style="font-weight:400;font-size:10pt">(abgeschlossen am ${dat(a.am)})</span>`:''}</h2>`;
   if(!a.fertig&&!a.sterne&&!Object.keys(a.erg).length){h+=`<div class="box empty">Die Auswertung ist noch nicht ausgefüllt.</div>`;return h;}
   h+=`<table><tr><th style="width:24%">Überprüfen</th><th>Was ich mir vorgenommen habe</th><th style="width:18%">Ergebnis</th></tr>`+
@@ -96,6 +97,21 @@ function cmKarte(n){
   if(!window.CM)return '';const pf=D.pfad(n)||{},s=CM.status(LS,n),cm=((LS.srl&&LS.srl.cards&&LS.srl.cards[n])||{}).conceptmap||{};
   return `<div class="box" style="margin-top:6px"><b>Concept Map:</b> neu in dieser Karte ${esc(s.neu.map(CM.wort).join(', '))} – ${s.fertig?'<span class="ja">eingebaut</span>':'<span class="leer">noch nicht eingebaut</span>'}`+
     `${(cm.brauche||[]).length?`<span class="k" style="margin-top:3px">Vorher markiert (brauche ich)</span>${esc(cm.brauche.map(CM.wort).join(', '))}`:''}${pf.kann?`<span class="k" style="margin-top:3px">Kann-Satz</span>${esc(pf.kann)}`:''}</div>`;
+}
+/* Strategie, Testprotokoll und Strategie-Auswertung nach dem ZIB-Themenheft (assets/js/zib.js) */
+function zbKarte(n){
+  if(!window.ZB)return '';const z=ZB.auszug(LS,n);if(!z||!z.strategie)return '';
+  const st=z.statistik;
+  return `<h2 class="lp">Meine Strategie: planen, testen, auswerten</h2><div class="grid">
+    <div class="box"><span class="k">Gewählt im Plan</span>${esc(z.strategie)}${z.vorschlag&&z.vorschlag!==z.strategie?` <span class="k">(Vorschlag war: ${esc(z.vorschlag)})</span>`:''}`+
+      `${z.wenn.length?`<span class="k" style="margin-top:3px">Wenn …, dann …</span><ul>${z.wenn.map(w=>`<li>Wenn ${esc(w.wenn)}, dann ${esc(w.dann.replace(/^dann\s+/i,''))}</li>`).join('')}</ul>`:''}`+
+      `${z.wozu.length?`<span class="k" style="margin-top:3px">So etwas gibt es wirklich bei</span>${esc(z.wozu.join(', '))}`:''}</div>
+    <div class="box"><span class="k">Testprotokoll</span>${st.laeufe?`${st.laeufe} ${st.laeufe===1?'Lauf':'Läufe'}${st.okBei?`, geschafft nach ${st.okBei}`:''}${st.haeufig?` · am häufigsten: ${esc(st.haeufig)}`:''}<ol style="margin:2px 0 0 18px;padding:0">${z.laeufe.map(l=>`<li>${esc(l.erg)}${l.aendere.length?' → '+esc(l.aendere.join(', ')):''}${l.text?' ('+esc(l.text)+')':''}</li>`).join('')}</ol>`:'<span class="empty">–</span>'}`+
+      `${z.halbzeit?`<span class="k" style="margin-top:3px">Halbzeit: im Plan?</span>${esc(z.halbzeit.wert)}${z.halbzeit.tun?' → '+esc(z.halbzeit.tun):''}`:''}`+
+      `${z.fragen.map(f=>`<span class="k" style="margin-top:3px">${esc(f.f)}</span>${esc(f.a)}`).join('')}</div>
+    <div class="box"><span class="k">Woran lag es vor allem?</span>${list(z.attribution)}${z.weil?`<span class="k" style="margin-top:3px">Selbst erarbeitet, weil</span>${esc(z.weil)}`:''}</div>
+    <div class="box"><span class="k">Strategie für die nächste Karte</span>${txt(z.regulation)}</div>
+  </div>`;
 }
 /* Reflexion im Team (assets/js/reflexion.js) */
 function rfKarte(n){
