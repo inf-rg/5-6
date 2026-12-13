@@ -383,7 +383,7 @@ function karte(o) {
     aw() {
       const vor = $('aw_err'); if (!vor) return;
       let r = $('aw_rf');
-      if (!r) { r = document.createElement('div'); r.id = 'aw_rf'; r.className = 'rf-row'; vor.parentNode.insertBefore(r, vor);
+      if (!r) { r = document.createElement('div'); r.id = 'aw_rf'; r.className = 'rf-row'; const box = $('aw_pflicht'); if (box) box.appendChild(r); else vor.parentNode.insertBefore(r, vor);
         r.addEventListener('click', ev => { if (ev.target.closest('.rf-open')) oeffnen(0); }); }
       const s = status(o.ls(), n);
       r.classList.toggle('ok', s.fertig);

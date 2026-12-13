@@ -1,6 +1,6 @@
 # Ozobot-Lernkarten × Selbstreguliertes Lernen (SRL) – Konzept und Roadmap
 
-Stand: 06.12.2026 · Grundlage: „SRL am Rhein-Gymnasium – Konzept kompakt“, „Methodenblatt Phasierung“, SRL-Poster des Rhein-Gymnasiums (alle vorrangig), DigitUS „SRL mit digitalen Medien“ (ergänzend)
+Stand: 13.12.2026 · Grundlage: „SRL am Rhein-Gymnasium – Konzept kompakt“, „Methodenblatt Phasierung“, SRL-Poster des Rhein-Gymnasiums (alle vorrangig), DigitUS „SRL mit digitalen Medien“ (ergänzend)
 
 ---
 
@@ -73,13 +73,13 @@ Alles bleibt auf dem Gerät (Browser-Speicher, Schlüssel `inf-rg-5-6:lernstand`
 | **Versionen** | Git-Historie; Sicherungs-Builds auf Aufforderung unter `Lernkarten\Builds\Build-NNN_Datum` |
 | **iPad / Safari** | Browser-Speicher kann nach Tagen ohne Besuch gelöscht werden → JSON-Datei ist die verbindliche Sicherung |
 
-Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Lernpfad und Begriffe der Concept Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/concept-map.js` (Concept Map: Bearbeiten, Einbindung, Zeichnen für Druck und Lehrkraft), `assets/js/reflexion.js` (Reflexion im Team: Formular, Pflicht, Vereinbarung, Rollen-Hinweis), `assets/js/evo-sim.js` (3D-Evo), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
+Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), `assets/js/lernstand.js` (Speicherschlüssel, »Sichern & abmelden«, Datenschutzhinweis), `assets/js/srl-daten.js` (SRL-Texte, Material und Schwierigkeiten je Map, Lernpfad und Begriffe der Concept Map, Auslesen für Druck- und Lehrkraft-Ansicht), `assets/js/concept-map.js` (Concept Map: Bearbeiten, Einbindung, Zeichnen für Druck und Lehrkraft), `assets/js/reflexion.js` (Reflexion im Team: Formular, Pflicht, Vereinbarung, Rollen-Hinweis), `assets/js/evo-sim.js` (3D-Evo), `assets/js/zib.js` (SRL nach dem ZIB-Themenheft: Strategie, Wenn-dann-Plan, Testprotokoll, Strategie-Auswertung), `assets/srl/` (SRL-Symbole, Mondrian-Satz). Prüfung: `tools/pruefen.py` (GitHub Action).
 
 ---
 
 ## Teil C – Roadmap
 
-### Stand am 06.12.2026
+### Stand am 13.12.2026
 
 | Meilenstein | erledigt |
 |---|---|
@@ -102,7 +102,11 @@ Gemeinsamer Code: `assets/js/karten-player.js` (Ablaufsteuerung, Tempo, Pause), 
 | M16 Reflexion in Druck, Lehrkraft-Ansicht, Gesamtauswertung | 3 von 3 |
 | M17 Kartenspezifische Teile | 6 von 6 |
 | M18 Abgleich und Erprobung | 4 von 5 |
-| **Gesamt** | **90 von 101 (89 %)** |
+| M19 ZIB: Planung | 5 von 5 |
+| M20 ZIB: Handlung | 4 von 6 |
+| M21 ZIB: Reflexion | 5 von 7 |
+| M22 ZIB: Strategietraining und Erprobung | 0 von 3 |
+| **Gesamt** | **104 von 122 (85 %)** |
 
 ### M0 – Grundlage
 - [x] Repository `inf-rg/5-6`, Pages, `.nojekyll`, README
@@ -252,6 +256,39 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Zeitbedarf der Reflexion wird gespeichert und in der Lehrkraft-Ansicht angezeigt (Reiter »Zusammenarbeit«)
 - [ ] Zeitbedarf (5–10 Minuten je Karte) in der Erprobung messen
 - [x] Blocknamen der Begriffe mit dem Editor abgeglichen (»repeat until« und »move backward« am Editor bestätigt)
+
+### SRL nach dem ZIB-Themenheft (ab 13.12.2026)
+
+Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Lernen fördern* (CC BY-NC-SA 4.0). Drei Phasen nach Zimmerman: Planung – Handlung – Reflexion. Damit bekommt die Handlungsphase (Programmieren und Testen) eigene SRL-Elemente. Ideen, Zuordnung zum Poster und Stand: `docs/IDEEN-ZIB.md`. Baustein: `assets/js/zib.js`, Daten `srl.cards[n].zib`. Neue Elemente kommen schrittweise (Karte 4: Strategie, 5: Testprotokoll, 6: Halbzeit und »Kurz nachdenken«, 7: Attribution).
+
+#### M19 – Planung
+- [x] Strategie wählen im Planungsbogen (vier Strategien je Map, Pflicht vor »Plan fertig«)
+- [x] Wenn-dann-Plan für die angetippten Schwierigkeiten statt des freien Feldes
+- [x] Identifikation »Wo gibt es so etwas wirklich?« in »Mein Lernprozess« (Motivation)
+- [x] Vorschlag aus der Strategie-Auswertung der letzten Karte
+- [x] Vorwissen-Concept-Map aus der Arbeitskopie (`Vorwissen.html`) in die vorhandene Concept Map übernommen: drei Schritte, eigene Begriffe, offene Fragen (beim Auswerten wieder gezeigt), »Als Bild speichern« (PNG); Daten `srl.conceptmap.eigene`
+
+#### M20 – Handlung
+- [x] Leiste über der Map: »Meine Strategie« (antippen = Erklärung) und »Testprotokoll«
+- [x] Testprotokoll je Lauf (Ergebnis, Änderung, freiwillig genauer)
+- [x] Halbzeit-Check nach der Hälfte der geplanten Zeit
+- [x] »Kurz nachdenken« nach dem zweiten nicht erfolgreichen Lauf (einmal je Karte)
+- [ ] Teilziel-Leiste zum Abhaken während des Testens
+- [ ] Hilfe holen als Strategie (Partner → Hinweiskarte → Lehrkraft), nur im Testschritt
+
+#### M21 – Reflexion
+- [x] »Meine Strategie auswerten« in »Auswerten« (rechte Spalte), Daten aus dem Testprotokoll
+- [x] Attribution in drei Gruppen (Anstrengung, Strategie, Material und Umstände)
+- [x] Regulation (behalten · anpassen · tauschen), Pflicht vor »Auswertung fertig«
+- [x] Druckansicht `Druck.html?karte=n`: Abschnitt »Meine Strategie«
+- [x] Lehrkraft-Ansicht: Reiter »Strategien«
+- [ ] Feedback der Lehrkraft je Karte, zurück in die JSON-Datei
+- [ ] Gesamtauswertung als Lerntagebuch mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien)
+
+#### M22 – Strategietraining und Erprobung
+- [ ] Karte »Wie Forscher und Programmierer arbeiten« zwischen Karte 3 und 4
+- [ ] Strategie-Frage der Reflexion im Team an die Strategien aus dem Plan angleichen
+- [ ] Erprobung: Zeitbedarf und Lesemenge in Klasse 5/6 prüfen
 
 ### Bewusst nicht (mehr) geplant
 - SRL in den Einführungskarten 1–3 (früher: Pilot in Karte 1)

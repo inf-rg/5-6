@@ -360,12 +360,30 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
 #lp .vors img{width:26px;height:26px;flex:none}
 #lp .vors span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 @media (prefers-reduced-motion:reduce){.hl.on,.ozo.pulse{animation:none}}
+/* Pflichtzeilen Concept Map und Reflexion nebeneinander, damit »Auswertung fertig« in die Mitte passt */
+#aw_pflicht{display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:none}
+#aw_pflicht:empty{display:none}
+#aw_pflicht>div{flex-wrap:wrap;gap:3px 6px;padding:3px 6px}
+#aw_pflicht>div img{width:26px;height:26px}
+#aw_pflicht>div .tx{flex:1 1 80px;min-width:0;font-size:12px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#aw_pflicht>div button{flex:1 1 100%;height:28px!important;font-size:13px!important;justify-content:center}
+#aw .urs button{padding:1px 7px;font-size:12px;line-height:1.2}
+#aw .tl .leg{white-space:nowrap}
+#aw #aw_vorsatz{height:38px;min-height:38px;flex:none;font-size:13.5px;line-height:1.2;padding:3px 8px}
+#aw .mid{gap:4px;padding-top:10px;padding-bottom:10px}
+#aw .urs{gap:3px}
+#aw .mid>*{flex-shrink:0}
+#aw .mid>#aw_rows{flex:0 1 auto;min-height:34px;max-height:116px}
+#aw .mid>.go{height:40px;flex:none}
+#aw .mid>.for{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aw .mid>.stage1 img{width:46px;height:46px}
 </style>
 <script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/karten-player.js"></script>
 <script src="../assets/js/concept-map.js"></script>
 <script src="../assets/js/reflexion.js"></script>
+<script src="../assets/js/zib.js"></script>
 </head>
 <body>
 <div id="wrap"><div id="stage">
@@ -462,6 +480,7 @@ body:has(#plan.on) .dev-sticker,body:has(#lp.on) .dev-sticker,body:has(#aw.on) .
         <div><b>Reagieren</b><small>Was mache ich beim nächsten Mal anders?</small></div>
       </div>
       <textarea id="aw_vorsatz" rows="2" maxlength="200" placeholder="Beim nächsten Mal …"></textarea>
+      <div id="aw_pflicht"></div>
       <div class="err" id="aw_err"></div>
       <button type="button" class="go" id="aw_go">Auswertung fertig ✓</button>
     </section>
@@ -776,6 +795,10 @@ if(window.CM){const cm=CM.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()
 /* Reflexion im Team (assets/js/reflexion.js): Pflicht in »Auswerten«, Vereinbarung in »Mein Lernprozess«, Rollen-Hinweis im Test */
 if(window.RF){const rf=RF.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
   const f1=lpRender;lpRender=function(){f1();rf.lp();};const f2=awRender;awRender=function(){f2();rf.aw();};const f3=awCheck;awCheck=function(){return rf.check(f3());};const f4=renderChecks;renderChecks=function(){f4();rf.test();};}
+/* SRL nach dem ZIB-Themenheft (assets/js/zib.js): Strategie und Wenn-dann im Plan, Identifikation, Testprotokoll, Strategie auswerten */
+if(window.ZB){const zb=ZB.karte({n:THIS,ls:()=>LS,save:()=>lsTouch(),rerender:()=>{if($('lp').classList.contains('on'))lpRender();if($('aw').classList.contains('on'))awRender();}});
+  const z1=renderPlan;renderPlan=function(){z1();zb.plan();};const z2=planCheck;planCheck=function(){return zb.planCheck(z2());};const z3=lpRender;lpRender=function(){z3();zb.lp();};
+  const z4=awRender;awRender=function(){z4();zb.aw();};const z5=awCheck;awCheck=function(){return zb.check(z5());};const z6=renderChecks;renderChecks=function(){z6();zb.test();};}
 let lsReady=false;
 function collectCard(){return {checks:checks.slice(),plan};}
 function restoreCard(d){if(d&&Array.isArray(d.checks))checks=CHECKS.map((_,i)=>!!d.checks[i]);if(d&&d.plan)plan=Object.assign(plan,d.plan);

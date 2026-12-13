@@ -22,6 +22,7 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `assets/js/karten-player.js` | Gemeinsame Steuerung aller Karten (Player mit Pause, Tempo, Startfenster) |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |
 | `assets/js/reflexion.js` | Reflexion im Team nach jeder Map-Karte (Pflicht vor »Auswertung fertig«). Kurzfassung für ein Gerät: eine Karte einmal mit `?reflexion=kurz` öffnen, `?reflexion=voll` schaltet zurück |
+| `assets/js/zib.js` | SRL nach dem ZIB-Themenheft (`docs/IDEEN-ZIB.md`): Strategie wählen und Wenn-dann-Plan im Plan, Testprotokoll mit Halbzeit-Check und »Kurz nachdenken« beim Testen, Strategie auswerten (Attribution, Regulation) |
 | `assets/js/zusatz-fehler.js` | Karte 11: Zusatz »Mehr Fehler« mit Schleife und Bedingung, Block für Block am Bildschirm prüfen |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |
 | `docs/abgleich.md` | Abgleich der Karten mit den Editor-Stufen und Blocknamen (M18) |
@@ -48,7 +49,7 @@ Alle Karten nutzen dieselbe Steuerung (`assets/js/karten-player.js`):
 
 Der Lernstand wird **nur auf dem eigenen Gerät** gespeichert, im Browser (Schlüssel mit dem Präfix `inf-rg-5-6:`) und auf Wunsch als JSON-Datei (Menü ☰ → „Lernstand speichern“). Es werden keine Daten an einen Server übertragen. Auf geteilten iPads: Menü ☰ → „Sichern & abmelden“. Ausführlich: [datenschutz.html](datenschutz.html).
 
-**Lehrkraft-Ansicht:** [lehrkraft.html](lehrkraft.html) liest mehrere abgegebene Lernstands-Dateien und zeigt die Lerngruppe im Überblick (Zielerreichung, Zeit, Emotion und Motivation vorher/nachher, Vorsätze, Concept Maps und Zusammenarbeit: Beteiligung je Map, abgeglichen mit der Datei der Partnerin oder des Partners). Die Dateien werden nur im Browser gelesen, nichts wird gespeichert oder hochgeladen.
+**Lehrkraft-Ansicht:** [lehrkraft.html](lehrkraft.html) liest mehrere abgegebene Lernstands-Dateien und zeigt die Lerngruppe im Überblick (Zielerreichung, Zeit, Emotion und Motivation vorher/nachher, Vorsätze, Concept Maps, Strategien und Zusammenarbeit: Beteiligung je Map, abgeglichen mit der Datei der Partnerin oder des Partners). Die Dateien werden nur im Browser gelesen, nichts wird gespeichert oder hochgeladen.
 
 **Druckansicht:** `karten/Druck.html?karte=4` … `?karte=12` sowie `?gesamt` (mit `&alle` zusätzlich alle Karten) – erreichbar über die Links „Drucken“ in Plan, Auswertung und Gesamtauswertung.
 
