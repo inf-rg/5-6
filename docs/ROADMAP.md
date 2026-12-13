@@ -42,7 +42,7 @@ Ziel aus Schritt 3 (änderbar) · Material (Evo-Nummer) · geschätzte Zeit · m
 - **Mitte – Überprüfen:** Ziel und Teilziele ja / teils / nein, Selbsttest-Ergebnis, geplante gegen gebrauchte Zeit, Ursachen (die im Plan vorhergesehenen Schwierigkeiten sind markiert). **Reagieren:** »Was mache ich beim nächsten Mal anders?« – der Vorsatz erscheint in der nächsten Map-Karte.
 - **Links – Emotionen:** Gefühl jetzt gegen vorher; Erleben beim Arbeiten (z. B. »Ich kam nicht weiter«) mit Flyover »Was hat dir geholfen?«.
 - **Rechts – Motivation:** Zufriedenheit (Sterne), Schwierigkeit jetzt gegen vorher, »Was ist mir richtig gut gelungen?«.
-- **Reflexion im Team** (Pflicht, `assets/js/reflexion.js`): erst »Allein« (Beteiligung 1–5 mit Folgefrage, eigenes Verstehen, Strategie, Frage der Karte), dann »Im Team« (Partnername und Einschätzung, Rollen, Ergänzung der Erklärung, Frage der Karte, Vereinbarung). Die Vereinbarung erscheint in der nächsten Karte unter dem Vorsatz.
+- **Reflexion im Team** (`assets/js/reflexion.js`, seit 13.12.2026 ohne Pflichtfragen): erst »Allein« (Beteiligung 1–5 mit Folgefrage, eigenes Verstehen, Strategie, Frage der Karte), dann »Im Team« (Partnername und Einschätzung, Rollen, Ergänzung der Erklärung, Frage der Karte, Vereinbarung). Die Vereinbarung erscheint in der nächsten Karte unter dem Vorsatz.
 
 ### Abschluss: Gesamtauswertung
 `karten/Gesamtauswertung.html`, erreichbar über das Menü und am Ende von Karte 12. Links Überblick über alle Map-Ziele (Erreichung, Teilziele, Sterne mit Verlauf, Schwierigkeit vorher → nachher, Vorsätze). Rechts Gesamteinschätzung: Hat alles so geklappt? Habe ich mich verbessert? Wie? Was nehme ich mir für die Zukunft vor?
@@ -227,7 +227,7 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 - [x] Vereinbarung in »Mein Lernprozess« der nächsten Karte
 - [x] Hinweis »Rollen nach jedem Test wechseln« im Testschritt
 - [x] Daten: `srl.cards[n].reflexion = { individuum, team, kurz, fertig }`, Partnername im Lernstand (`partner`)
-- [x] Pflicht: »Auswertung fertig« erst nach »Reflexion fertig«
+- [x] Pflicht: »Auswertung fertig« erst nach »Reflexion fertig« (13.12.2026 aufgehoben: keine Pflichtantworten, Pflichtfragen legt Carsten später fest)
 
 #### M15 – Concept Map nach dem Konzept (`assets/js/concept-map.js`)
 - [x] Leitfragen in den Dialogen »Vorwissen« und »Auswerten«

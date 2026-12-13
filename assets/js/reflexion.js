@@ -6,7 +6,8 @@
    Strategie, Frage der Karte), dann »Im Team« nach dem Gespräch mit der
    Partnerin oder dem Partner (Skalenwerte vergleichen, Rollen, Ergänzung
    der Erklärung, Frage der Karte, eine Vereinbarung).
-   Die Reflexion ist Pflicht vor »Auswertung fertig«. Die Vereinbarung
+   Pflichtfragen stehen in PFLICHT (vorerst keine); ob die Reflexion vor
+   »Auswertung fertig« abgeschlossen sein muss, regelt VOR_AUSWERTUNG. Die Vereinbarung
    erscheint in »Mein Lernprozess« der nächsten Karte.
    Fragen und Texte: SRLD.REFLEXION und SRLD.LERNPFAD[n].reflexion (srl-daten.js).
 
@@ -61,22 +62,28 @@ function daten(LS, n) {
 const voll = s => (s || '').trim().length >= MIN;
 /* Was fehlt noch? Liste kurzer Satzteile für die Fehlermeldung */
 const extra = n => (SRLD.pfad(n) || {}).extra || '';
+/* Pflichtfragen (Entscheidung 13.12.2026: vorerst keine). Schlüssel siehe fehlt():
+   beteiligung, folge, verstehen, strategie, vorhersage, beobachtet, partner, partnerWert, rollen, vereinbarung */
+const PFLICHT = [];
+/* Muss die Reflexion vor »Auswertung fertig« abgeschlossen sein? (vorerst nein) */
+const VOR_AUSWERTUNG = false;
 function fehlt(r, n) {
   const i = r.individuum, t = r.team, kurz = r.kurz, m = [];
-  if (!i.beteiligung) m.push('wie du dich eingebracht hast');
-  else if (!(i.folge || []).some(voll)) m.push('eine Antwort auf die Frage zu deiner Beteiligung');
+  const p = (k, text) => { if (PFLICHT.includes(k)) m.push(text); };
+  if (!i.beteiligung) p('beteiligung', 'wie du dich eingebracht hast');
+  else if (!(i.folge || []).some(voll)) p('folge', 'eine Antwort auf die Frage zu deiner Beteiligung');
   if (!kurz) {
-    if (!voll(i.verstehen)) m.push('deine Erklärung des neuen Begriffs');
-    if (!(i.strategie || []).length) m.push('welche Strategie dir geholfen hat');
+    if (!voll(i.verstehen)) p('verstehen', 'deine Erklärung des neuen Begriffs');
+    if (!(i.strategie || []).length) p('strategie', 'welche Strategie dir geholfen hat');
     if (extra(n) === 'vorhersage') {
-      if (!i.vorhersage || i.vorhersage.sek == null) m.push('deine Vorhersage der Wartezeit');
-      if (i.beobachtet == null) m.push('wie lange Evo wirklich gewartet hat');
+      if (!i.vorhersage || i.vorhersage.sek == null) p('vorhersage', 'deine Vorhersage der Wartezeit');
+      if (i.beobachtet == null) p('beobachtet', 'wie lange Evo wirklich gewartet hat');
     }
-    if (!voll(t.partner)) m.push('den Namen deiner Partnerin oder deines Partners');
-    if (!t.partnerWert) m.push('die Einschätzung deiner Partnerin oder deines Partners');
-    if (!Object.keys(t.rollen || {}).length) m.push('wer welche Rolle hatte');
+    if (!voll(t.partner)) p('partner', 'den Namen deiner Partnerin oder deines Partners');
+    if (!t.partnerWert) p('partnerWert', 'die Einschätzung deiner Partnerin oder deines Partners');
+    if (!Object.keys(t.rollen || {}).length) p('rollen', 'wer welche Rolle hatte');
   }
-  if (!voll(t.vereinbarung)) m.push('eure Vereinbarung');
+  if (!voll(t.vereinbarung)) p('vereinbarung', 'eure Vereinbarung');
   return m;
 }
 function status(LS, n) {
@@ -389,9 +396,9 @@ function karte(o) {
       r.classList.toggle('ok', s.fertig);
       r.innerHTML = `<img src="${oo.assets}reagieren.svg" alt=""><span class="tx"><b>Reflexion:</b> ${s.fertig ? 'fertig ✓' : 'erst allein, dann im Team'}</span><button type="button" class="rf-open">${s.fertig ? 'Ansehen' : 'Reflektieren'} ›</button>`;
     },
-    /* Pflicht vor »Auswertung fertig« */
+    /* Pflicht vor »Auswertung fertig« nur mit VOR_AUSWERTUNG */
     check(ok) {
-      const s = status(o.ls(), n); if (s.fertig) return ok;
+      const s = status(o.ls(), n); if (s.fertig || !VOR_AUSWERTUNG) return ok;
       const e = $('aw_err'), t = 'Mach noch die Reflexion fertig.';
       if (e) { e.textContent = ok ? t : e.textContent.replace(/\.$/, '') + '. ' + t; e.classList.add('on'); }
       return false;
@@ -433,5 +440,5 @@ function karte(o) {
   return api;
 }
 
-root.RF = { karte, open, status, fehlt, daten, vereinbarungAlt, kurzModus };
+root.RF = { karte, open, status, fehlt, daten, vereinbarungAlt, kurzModus, PFLICHT };
 })(window);

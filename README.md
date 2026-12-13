@@ -21,7 +21,7 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `evo-modell/Evo-Modell.html` | Drehbares 3D-Modell des Evo mit Sensoren |
 | `assets/js/karten-player.js` | Gemeinsame Steuerung aller Karten (Player mit Pause, Tempo, Startfenster) |
 | `assets/js/evo-sim.js` | Evo-Objekt für Simulationen (3D-Ansicht, Fahrphysik, Sensoren) |
-| `assets/js/reflexion.js` | Reflexion im Team nach jeder Map-Karte (Pflicht vor »Auswertung fertig«). Kurzfassung für ein Gerät: eine Karte einmal mit `?reflexion=kurz` öffnen, `?reflexion=voll` schaltet zurück |
+| `assets/js/reflexion.js` | Reflexion im Team nach jeder Map-Karte (vorerst ohne Pflichtfragen; Liste `PFLICHT` in der Datei). Kurzfassung für ein Gerät: eine Karte einmal mit `?reflexion=kurz` öffnen, `?reflexion=voll` schaltet zurück |
 | `assets/js/zib.js` | SRL nach dem ZIB-Themenheft (`docs/IDEEN-ZIB.md`): Strategie wählen und Wenn-dann-Plan im Plan, Testprotokoll mit Halbzeit-Check und »Kurz nachdenken« beim Testen, Strategie auswerten (Attribution, Regulation) |
 | `assets/js/zusatz-fehler.js` | Karte 11: Zusatz »Mehr Fehler« mit Schleife und Bedingung, Block für Block am Bildschirm prüfen |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |
