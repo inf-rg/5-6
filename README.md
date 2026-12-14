@@ -25,6 +25,7 @@ Interaktive Lernkarten für den Ozobot Evo und den Editor OzoBlockly, Informatik
 | `assets/js/reflexion.js` | Reflexion im Team nach jeder Map-Karte (vorerst ohne Pflichtfragen; Liste `PFLICHT` in der Datei). Kurzfassung für ein Gerät: eine Karte einmal mit `?reflexion=kurz` öffnen, `?reflexion=voll` schaltet zurück |
 | `assets/js/zib.js` | SRL nach dem ZIB-Themenheft (`docs/IDEEN-ZIB.md`): Strategie wählen und Wenn-dann-Plan im Plan, Testprotokoll mit Halbzeit-Check und »Kurz nachdenken« beim Testen, Strategie auswerten (Attribution, Regulation), Teilziel-Leiste, Hilfe holen (drei Stufen), Rückmeldung der Lehrkraft, Lerntagebuch |
 | `assets/js/zusatz-fehler.js` | Karte 11: Zusatz »Mehr Fehler« mit Schleife und Bedingung, Block für Block am Bildschirm prüfen |
+| `demo/Ich-bin-Mustermensch.json` | Beispiel-Durchgang »Ich bin Mustermensch« über alle Karten (alle SRL-Felder ausgefüllt, ohne Lösungsprogramme). Laden über den Knopf »Beispiel« oben rechts auf der Willkommensseite (Passwort für Lehrkräfte, kein echter Schutz) oder in `lehrkraft.html` |
 | `docs/ROADMAP.md` | Konzept und Roadmap: Einbindung in das selbstregulierte Lernen (SRL) |
 | `docs/abgleich.md` | Abgleich der Karten mit den Editor-Stufen und Blocknamen (M18) |
 

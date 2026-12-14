@@ -74,6 +74,7 @@ const lab=(arr,v)=>v?arr[v-1]:'–';
 const delta=(a,b,inv)=>a&&b?((inv?b<a:b>a)?`<span class="pos">${a}→${b}</span>`:b<a?`<span class="neg">${a}→${b}</span>`:`${a}→${b}`):(a||b?`${a||'–'}→${b||'–'}`:'–');
 
 function stName(f,o){
+  if(o.name&&String(o.name).trim())return String(o.name).trim();   /* z. B. Beispiel-Durchgang demo/Ich-bin-Mustermensch.json */
   let n=f.name.replace(/\.json$/i,'').replace(/^ozobot-lernstand-?/i,'').replace(/^\d{4}-\d\d-\d\d\s*/,'').trim();
   return n||(o.evo?o.evo:'Schüler/in '+(S.length+1));
 }

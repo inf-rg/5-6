@@ -99,6 +99,19 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .tip{margin-top:auto;padding:10px 12px;border-radius:10px;background:#fff3cd;font-size:15px;font-weight:800;line-height:1.35;color:#6b4e00}
 
 
+/* Beispiel-Durchgang (Lehrkraft): Knopf oben rechts, kleines Fenster mit Passwort */
+.demo{flex:none;height:34px;border:2px solid rgba(255,255,255,.6);border-radius:17px;background:none;color:#fff;font:800 13.5px Nunito,sans-serif;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.demo.open{background:var(--acc);color:var(--deep);border-color:var(--acc)}
+.demo:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#demoBox{position:absolute;right:12px;top:54px;width:330px;background:#fff;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:12px 14px;z-index:61;display:none;color:var(--ink)}
+#demoBox.open{display:block}
+#demoBox h3{margin:0 0 6px;font-size:16px;font-weight:900;color:var(--deep)}
+#demoBox p{margin:0 0 8px;font-size:13.5px;line-height:1.35;font-weight:700;color:#5b6f86}
+#demoBox .row{display:flex;gap:6px}
+#demoBox input{flex:1;height:40px;border:2px solid var(--deep);border-radius:9px;padding:0 10px;font:800 16px Nunito,sans-serif;color:var(--deep)}
+#demoBox button{flex:none;min-height:40px;border:0;border-radius:9px;background:var(--orange);color:#fff;font:900 15px Nunito,sans-serif;padding:0 14px;cursor:pointer}
+#demoBox .msg{min-height:18px;margin-top:6px;font-size:13px;font-weight:800;color:#a33}
+
 @media (prefers-reduced-motion:reduce){.go:active{transform:none}}
 </style>
 </head>
@@ -108,6 +121,14 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
     <button class="burger" id="burger" aria-label="Alle Lernkarten" aria-expanded="false"><i></i><i></i><i></i></button>
     <span class="tag">Start</span>
     <h1>Willkommen beim Ozobot-Lehrgang</h1>
+    <button type="button" class="demo" id="demoBtn" aria-expanded="false" aria-controls="demoBox" title="Beispiel-Durchgang für Lehrkräfte">&#128274; Beispiel</button>
+  </div>
+
+  <div id="demoBox" role="dialog" aria-label="Beispiel-Durchgang laden">
+    <h3>Beispiel-Durchgang</h3>
+    <p>Für Lehrkräfte: lädt einen vollständig ausgefüllten Lernstand von »Ich bin Mustermensch« (alle Karten, ohne Lösungsprogramme). Der Lernstand auf diesem Gerät wird dabei ersetzt.</p>
+    <div class="row"><input type="password" id="demoPw" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Passwort" aria-label="Passwort"><button type="button" id="demoGo">Laden</button></div>
+    <div class="msg" id="demoMsg" aria-live="polite"></div>
   </div>
 
   <nav id="cards" aria-label="Lernkarten"></nav>
@@ -250,6 +271,28 @@ $('cards').onclick=e=>{e.stopPropagation();
   const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#'){e.preventDefault();toggleCards(false);}
 };
 document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards(false);});
+
+/* ---------- Beispiel-Durchgang »Ich bin Mustermensch« (Lehrkraft) ----------
+   Datei: demo/Ich-bin-Mustermensch.json (gleiches Format wie »Lernstand speichern«).
+   Das Passwort steht hier im Klartext: Es verhindert nur, dass Lernende den Beispiel-Durchgang
+   aus Versehen laden. Ein echter Schutz ist das nicht. */
+const DEMO={datei:'demo/Ich-bin-Mustermensch.json',pw:'L'};
+function toggleDemo(on){const o=on??!$('demoBox').classList.contains('open');$('demoBox').classList.toggle('open',o);$('demoBtn').classList.toggle('open',o);$('demoBtn').setAttribute('aria-expanded',o);
+  if(o){toggleCards(false);$('demoPw').value='';$('demoMsg').textContent='';$('demoMsg').style.color='';setTimeout(()=>$('demoPw').focus(),0);}}
+async function demoLaden(){
+  if($('demoPw').value.trim()!==DEMO.pw){$('demoMsg').textContent='Das Passwort stimmt nicht.';$('demoPw').select();return;}
+  let o=null;
+  try{const r=await fetch(DEMO.datei,{cache:'no-store'});if(!r.ok)throw 0;o=await r.json();}catch(e){}
+  if(!o){ /* z. B. unter file://: dort darf die Seite die Datei nicht selbst lesen */
+    toggleDemo(false);render('Die Beispieldatei ließ sich nicht direkt öffnen. Wähle sie selbst aus: '+DEMO.datei);toggleCards(true);lsFile.click();return;}
+  if(o.app!=='ozobot-lernkarten'||!o.cards){$('demoMsg').textContent='Die Beispieldatei ist beschädigt.';return;}
+  LS=o;store();fillEvo();const t='Beispiel-Durchgang »'+(o.name||'Ich bin Mustermensch')+'« geladen.';render(t);
+  $('demoPw').value='';$('demoMsg').style.color='#237a41';$('demoMsg').textContent=t+' Alle Karten zeigen jetzt diesen Lernstand.';
+}
+$('demoBtn').onclick=e=>{e.stopPropagation();toggleDemo();};
+$('demoBox').onclick=e=>{e.stopPropagation();if(e.target.closest('#demoGo'))demoLaden();};
+$('demoPw').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();demoLaden();}};
+document.addEventListener('click',e=>{if(!e.target.closest('#demoBox'))toggleDemo(false);});
 
 /* ---------- Evo-Nummer ---------- */
 function fillEvo(){

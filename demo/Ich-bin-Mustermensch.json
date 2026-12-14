@@ -1,0 +1,2397 @@
+{
+  "app": "ozobot-lernkarten",
+  "version": 1,
+  "name": "Ich bin Mustermensch",
+  "demo": "Beispiel-Durchgang für Lehrkräfte – keine echten Schülerdaten, keine Musterlösungen der Maps.",
+  "saved": "2026-12-03T11:40:00.000Z",
+  "current": {
+    "card": 12,
+    "step": 7
+  },
+  "evo": "Ozobot07",
+  "partner": "Alex Beispiel",
+  "cards": {
+    "1": {
+      "done": true,
+      "step": 0,
+      "data": {
+        "found": [
+          "ozobot_delay_dropdown_simple",
+          "controls_repeat_dropdown",
+          "ozobot_LED_colour_picker",
+          "ozobot_go_to_next_intersection",
+          "ozobot_if_line_color",
+          "controls_if_object_in_front_if_do_1"
+        ]
+      }
+    },
+    "2": {
+      "done": true,
+      "step": 0,
+      "data": null
+    },
+    "3": {
+      "done": true,
+      "step": 0,
+      "data": {
+        "path": "light"
+      }
+    },
+    "4": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 20,
+          "risiken": [
+            0,
+            1,
+            5
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-03T09:12:00.000Z"
+        }
+      }
+    },
+    "5": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            2,
+            3
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 25,
+          "risiken": [
+            0,
+            2
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-05T09:12:00.000Z"
+        }
+      }
+    },
+    "6": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 25,
+          "risiken": [
+            0,
+            1,
+            3
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-10T09:12:00.000Z"
+        }
+      }
+    },
+    "7": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 25,
+          "risiken": [
+            1,
+            4,
+            5
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-12T09:12:00.000Z"
+        }
+      }
+    },
+    "8": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 25,
+          "risiken": [
+            0,
+            1,
+            4
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-17T09:12:00.000Z"
+        }
+      }
+    },
+    "9": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 30,
+          "risiken": [
+            0,
+            3,
+            4
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-19T09:12:00.000Z"
+        }
+      }
+    },
+    "10": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true,
+          false
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 30,
+          "risiken": [
+            0,
+            1,
+            4
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-24T09:12:00.000Z"
+        }
+      }
+    },
+    "11": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 20,
+          "risiken": [
+            0,
+            3,
+            4
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-11-26T09:12:00.000Z"
+        }
+      }
+    },
+    "12": {
+      "done": true,
+      "step": 7,
+      "data": {
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "plan": {
+          "page": 0,
+          "aufgabe": "",
+          "kriterien": [],
+          "material": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "schritte": [
+            "",
+            "",
+            ""
+          ],
+          "minuten": 35,
+          "risiken": [
+            0,
+            2,
+            4
+          ],
+          "gegenmittel": "",
+          "zuversicht": 0,
+          "fertig": true,
+          "fertigAm": "2026-12-01T09:12:00.000Z"
+        }
+      }
+    }
+  },
+  "srl": {
+    "cards": {
+      "4": {
+        "emotionen": {
+          "ablenkung": [
+            6
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo fährt einmal um den Block und kommt wieder im Startkreis an.",
+          "teilziele": [
+            "Die Strecken bis zu den Ecken messen",
+            "Die erste Seite programmieren und testen",
+            "Den ganzen Weg fertig machen"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-03T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 5,
+          "schwierigkeit": 2,
+          "am": "2026-11-03T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "programm",
+            "block",
+            "befehl",
+            "ueberspielen"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 5,
+          "erlebt": [
+            0,
+            3,
+            4
+          ],
+          "hilfe": "Ich habe die Strecke noch einmal mit dem Lineal nachgemessen.",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 25,
+          "ursachen": [
+            0
+          ],
+          "ursacheText": "An einer Ecke war meine Messung ungenau.",
+          "vorsatz": "Ich messe zweimal, bevor ich die Zahl eintrage.",
+          "sterne": 4,
+          "schwierigkeit": 3,
+          "gelungen": "Evo ist genau im Startkreis angekommen.",
+          "fertig": true,
+          "fertigAm": "2026-11-03T10:05:00.000Z",
+          "am": "2026-11-03T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Wir haben uns beim Messen und Programmieren abgewechselt.",
+              "Dass wir abwechselnd messen."
+            ],
+            "verstehen": "Reihenfolge heißt: Evo macht die Befehle nacheinander, von oben nach unten.",
+            "unklar": "Wie genau muss man messen?",
+            "strategie": [
+              1,
+              2
+            ],
+            "wieder": "ja",
+            "karte": "Alex wollte zuerst alles auf einmal programmieren. Wir haben dann doch Stück für Stück gemacht, weil das mein Vorschlag war."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "beide",
+              "1": "partner",
+              "2": "ich",
+              "3": "partner"
+            },
+            "gewechselt": "teils",
+            "naechste": "Ich bediene den Ozobot, Alex misst.",
+            "ergaenzung": "Alex hat ergänzt, dass auch die Drehungen zur Reihenfolge gehören.",
+            "karte": "Wir haben beide geschätzt und dann gemessen. Ich habe gemessen, Alex hat aufgeschrieben.",
+            "vereinbarung": "Wir sagen vor jedem Test, wer was macht."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-03T10:12:00.000Z",
+          "am": "2026-11-03T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [],
+          "strategien": [
+            "zerlegen",
+            "messen"
+          ],
+          "strategie": "zerlegen",
+          "strategieAm": "2026-11-03T09:12:00.000Z",
+          "wenn": {
+            "0": "dann messe ich noch einmal mit dem Lineal",
+            "1": "dann zeige ich mit der Hand die Richtung",
+            "5": "dann kalibriere ich Evo noch einmal"
+          },
+          "wozu": [
+            0,
+            3
+          ],
+          "wozuEigen": [],
+          "laeufe": [],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "regulation": {
+            "wahl": "anpassen",
+            "am": "2026-11-03T10:01:00.000Z",
+            "wie": "Ich zerlege den Weg, aber teste schon nach zwei Teilstücken."
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-03T10:02:00.000Z"
+        }
+      },
+      "5": {
+        "emotionen": {
+          "ablenkung": [
+            1
+          ],
+          "fokus": "Ich schaue nur auf meine Map und meinen Evo.",
+          "vorher": "",
+          "eigene": [
+            {
+              "t": "aufgeregt",
+              "f": "pos"
+            }
+          ]
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo tanzt, blinkt bunt und spielt Töne und kommt trotzdem wieder im Startkreis an.",
+          "teilziele": [
+            "Den Weg aus Karte 4 nehmen",
+            "Tanz und Licht einbauen",
+            "Töne dazu und testen"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-05T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 5,
+          "schwierigkeit": 2,
+          "am": "2026-11-05T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "reihenfolge",
+            "block",
+            "strecke"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 3,
+          "erlebt": [
+            0,
+            4
+          ],
+          "hilfe": "Wir haben die Tanzfigur wieder rausgenommen und neu eingebaut.",
+          "ergebnis": {
+            "ziel": "teils",
+            "0": "ja",
+            "1": "ja",
+            "2": "teils"
+          },
+          "minuten": 35,
+          "ursachen": [
+            0,
+            2
+          ],
+          "ursacheText": "Die Tanzfigur hat den Weg verschoben.",
+          "vorsatz": "Ich teste nach jedem neuen Teil und nicht erst am Ende.",
+          "sterne": 3,
+          "schwierigkeit": 4,
+          "gelungen": "Das Blinken sieht richtig gut aus.",
+          "fertig": true,
+          "fertigAm": "2026-11-05T10:05:00.000Z",
+          "am": "2026-11-05T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 4,
+            "folge": [
+              "Ich lasse Alex öfter den Evo bedienen."
+            ],
+            "verstehen": "Licht und Klang sind Befehle, die Evo zwischendurch macht, ohne zu fahren.",
+            "unklar": "Warum verschiebt der Tanz den Weg?",
+            "strategie": [
+              1
+            ],
+            "wieder": "ja",
+            "karte": "Die bunten Farben waren meine Idee, weil Karneval bunt ist."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 2,
+            "abweichung": "",
+            "rollen": {
+              "0": "ich",
+              "1": "partner",
+              "2": "partner",
+              "3": "ich"
+            },
+            "gewechselt": "nein",
+            "naechste": "Alex bedient den Ozobot.",
+            "ergaenzung": "Alex hat gesagt, dass Klang auch ein Ausgang ist wie Licht.",
+            "karte": "Wir haben beide Ideen ausprobiert und die genommen, die besser aussah.",
+            "vereinbarung": "Wir wechseln nach jedem Test, wer den Evo bedient."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-05T10:12:00.000Z",
+          "am": "2026-11-05T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [
+            "zerlegen"
+          ],
+          "strategien": [
+            "zerlegen",
+            "frueher"
+          ],
+          "strategie": "zerlegen",
+          "strategieAm": "2026-11-05T09:12:00.000Z",
+          "wenn": {
+            "0": "dann teste ich den Weg ohne Tanz",
+            "2": "dann schreibe ich die Blöcke auf"
+          },
+          "wozu": [
+            7
+          ],
+          "wozuEigen": [
+            "Karnevalswagen"
+          ],
+          "laeufe": [
+            {
+              "erg": 2,
+              "aendere": [
+                0
+              ],
+              "text": "Tanz verschiebt den Weg",
+              "am": "2026-11-05T09:20:00.000Z"
+            },
+            {
+              "erg": 3,
+              "aendere": [
+                2
+              ],
+              "text": "Tanz an eine andere Stelle",
+              "am": "2026-11-05T09:26:00.000Z"
+            },
+            {
+              "erg": 5,
+              "aendere": [
+                3
+              ],
+              "text": "Ton fehlte",
+              "am": "2026-11-05T09:32:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-05T09:38:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1
+          ],
+          "regulation": {
+            "wahl": "behalten",
+            "am": "2026-11-05T10:01:00.000Z"
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-05T10:02:00.000Z"
+        },
+        "feedback": {
+          "text": "Schön, dass du nach jedem neuen Teil testen willst. Achte beim nächsten Mal auf deine Zeitplanung.",
+          "am": "2026-11-05T16:00:00.000Z",
+          "gelesen": true
+        }
+      },
+      "6": {
+        "emotionen": {
+          "ablenkung": [
+            8
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo fährt auf der Straße an A, B, C und D vorbei und zurück ins Startfeld.",
+          "teilziele": [
+            "Die Punkte bis A zählen",
+            "Bis C fahren",
+            "Zurück ins Startfeld"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-10T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 3,
+          "lust": 4,
+          "schwierigkeit": 3,
+          "am": "2026-11-10T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "strecke",
+            "mm",
+            "drehung",
+            "reihenfolge"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 4,
+          "erlebt": [
+            4,
+            5
+          ],
+          "hilfe": "",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 25,
+          "ursachen": [
+            0
+          ],
+          "ursacheText": "Einmal habe ich mich verzählt.",
+          "vorsatz": "Ich zähle die Punkte mit dem Finger.",
+          "sterne": 4,
+          "schwierigkeit": 3,
+          "gelungen": "Ich war genau in der Zeit.",
+          "fertig": true,
+          "fertigAm": "2026-11-10T10:05:00.000Z",
+          "am": "2026-11-10T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Alex hat gerechnet, ich habe kontrolliert und dann umgekehrt.",
+              "Dass wir uns gegenseitig kontrollieren."
+            ],
+            "verstehen": "Schritte sind eine Einheit für die Strecke. Ich zähle Punkte statt mm.",
+            "unklar": "",
+            "strategie": [
+              1,
+              2
+            ],
+            "wieder": "ja",
+            "karte": "Erst zählen, wie viele Punkte bis zur Kreuzung, dann die Zahl in den Block schreiben."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "partner",
+              "1": "ich",
+              "2": "beide",
+              "3": "ich"
+            },
+            "gewechselt": "ja",
+            "naechste": "Ich bediene den Ozobot.",
+            "ergaenzung": "Alex hat ergänzt, dass man nach jeder Drehung neu zählen muss.",
+            "karte": "Einer rechnet, einer kontrolliert. Die Kontrolle hat einen Zählfehler gefunden.",
+            "vereinbarung": "Einer rechnet, einer kontrolliert."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-10T10:12:00.000Z",
+          "am": "2026-11-10T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [
+            "zerlegen"
+          ],
+          "strategien": [
+            "zerlegen",
+            "messen"
+          ],
+          "strategie": "zerlegen",
+          "strategieAm": "2026-11-10T09:12:00.000Z",
+          "wenn": {
+            "0": "dann zähle ich noch einmal",
+            "1": "dann drehe ich die Map in Fahrtrichtung",
+            "3": "dann teile ich die Strecke"
+          },
+          "wozu": [
+            2,
+            5
+          ],
+          "wozuEigen": [],
+          "laeufe": [
+            {
+              "erg": 3,
+              "aendere": [
+                1
+              ],
+              "text": "Drehung an der zweiten Kreuzung",
+              "am": "2026-11-10T09:20:00.000Z"
+            },
+            {
+              "erg": 1,
+              "aendere": [
+                0
+              ],
+              "text": "Eine Zahl angepasst",
+              "am": "2026-11-10T09:26:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-10T09:32:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "fragen": {
+            "beobachtet": "Evo ist an der Kreuzung in die falsche Richtung gefahren.",
+            "bedeutet": "Das heißt, eine Drehung stimmt nicht.",
+            "idee": "Ich probiere, die Drehung mit der Hand nachzumachen.",
+            "am": "2026-11-10T09:33:00.000Z"
+          },
+          "regulation": {
+            "wahl": "tauschen",
+            "am": "2026-11-10T10:01:00.000Z",
+            "neu": "vorhersagen"
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-10T10:02:00.000Z"
+        }
+      },
+      "7": {
+        "emotionen": {
+          "ablenkung": [
+            5,
+            6
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo fährt bis zur Sporthalle und hält an der Bücherei und an der Ampel richtig.",
+          "teilziele": [
+            "Bis zur Bücherei",
+            "An der Ampel warten",
+            "Jubeln an der Sporthalle"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-12T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 4,
+          "schwierigkeit": 3,
+          "am": "2026-11-12T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "schritte",
+            "strecke",
+            "licht",
+            "reihenfolge"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 5,
+          "erlebt": [
+            3,
+            4,
+            5
+          ],
+          "hilfe": "",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 20,
+          "ursachen": [
+            99
+          ],
+          "ursacheText": "",
+          "vorsatz": "Ich sage weiter vorher, was Evo macht.",
+          "sterne": 5,
+          "schwierigkeit": 2,
+          "gelungen": "Meine Vorhersage war fast richtig.",
+          "fertig": true,
+          "fertigAm": "2026-11-12T10:05:00.000Z",
+          "am": "2026-11-12T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Wir haben beide gleich viel gesagt.",
+              "Die Vorhersagen getrennt aufschreiben."
+            ],
+            "verstehen": "Warten heißt: Evo bleibt stehen und macht für eine Zeit nichts.",
+            "unklar": "",
+            "strategie": [
+              0,
+              1
+            ],
+            "wieder": "ja",
+            "karte": "Meine Vorhersage war eine Sekunde zu kurz, weil ich eine Wartezeit vergessen hatte.",
+            "vorhersage": {
+              "sek": 4,
+              "vorTest": true,
+              "am": "2026-11-12T09:25:00.000Z"
+            },
+            "beobachtet": 5
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "ich",
+              "1": "partner",
+              "2": "partner",
+              "3": "ich"
+            },
+            "gewechselt": "ja",
+            "naechste": "Alex bedient den Ozobot.",
+            "ergaenzung": "Alex: Evo sieht die Ampel nicht, er wartet nur.",
+            "karte": "Wir haben getrennt vorhergesagt. Alex lag richtig, ich nicht ganz.",
+            "vereinbarung": "Wir schreiben Vorhersagen getrennt auf."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-12T10:12:00.000Z",
+          "am": "2026-11-12T10:12:00.000Z",
+          "dauer": 540
+        },
+        "zib": {
+          "vorschlag": [
+            "vorhersagen"
+          ],
+          "strategien": [
+            "vorhersagen",
+            "zerlegen"
+          ],
+          "strategie": "vorhersagen",
+          "strategieAm": "2026-11-12T09:12:00.000Z",
+          "wenn": {
+            "1": "dann schaue ich auf die Map, wo die Haltepunkte sind",
+            "4": "dann lese ich die Blöcke laut vor",
+            "5": "dann erinnere ich mich: Evo wartet nur"
+          },
+          "wozu": [
+            6,
+            4
+          ],
+          "wozuEigen": [],
+          "laeufe": [
+            {
+              "erg": 7,
+              "aendere": [
+                2
+              ],
+              "text": "Licht kam zu spät",
+              "am": "2026-11-12T09:20:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-12T09:26:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "attribution": {
+            "gruppen": [
+              0,
+              10
+            ],
+            "weil": "ich vorher gesagt habe, was Evo tun soll.",
+            "am": "2026-11-12T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "tauschen",
+            "am": "2026-11-12T10:01:00.000Z",
+            "neu": "muster"
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-12T10:02:00.000Z"
+        }
+      },
+      "8": {
+        "emotionen": {
+          "ablenkung": [
+            4
+          ],
+          "fokus": "Ich denke an die Pause danach.",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "Ja: erst eine Stufe, dann die Schleife.",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo fährt mit einer Schleife die Treppe hoch und leuchtet oben grün.",
+          "teilziele": [
+            "Eine Stufe programmieren",
+            "Die Schleife bauen",
+            "Licht und Ton am Ende"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-17T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 3,
+          "lust": 3,
+          "schwierigkeit": 4,
+          "am": "2026-11-17T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "reihenfolge",
+            "strecke",
+            "drehung",
+            "schritte"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 3,
+          "erlebt": [
+            0,
+            1
+          ],
+          "hilfe": "Die Hinweiskarte hat mir geholfen, auf eine Stufe zu schauen.",
+          "ergebnis": {
+            "ziel": "teils",
+            "0": "ja",
+            "1": "ja",
+            "2": "teils"
+          },
+          "minuten": 40,
+          "ursachen": [
+            0,
+            3
+          ],
+          "ursacheText": "Ich habe zuerst nicht gesehen, was sich wiederholt.",
+          "vorsatz": "Ich schaue mir zuerst ein Stück genau an, bevor ich die Schleife baue.",
+          "sterne": 3,
+          "schwierigkeit": 4,
+          "gelungen": "Die Schleife funktioniert jetzt.",
+          "fertig": true,
+          "fertigAm": "2026-11-17T10:05:00.000Z",
+          "am": "2026-11-17T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 2,
+            "folge": [
+              "Ich war müde und habe Alex machen lassen.",
+              "Ich frage nach, wenn ich etwas nicht verstehe."
+            ],
+            "verstehen": "Eine Schleife wiederholt die Blöcke, die in ihr stehen, mehrmals.",
+            "unklar": "Wann gehört ein Block in die Schleife und wann danach?",
+            "strategie": [
+              1
+            ],
+            "wieder": "vielleicht",
+            "karte": "Die Lösung mit weniger Blöcken in der Schleife wäre bei einer höheren Treppe besser, weil man nur die Zahl ändern muss."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 4,
+            "abweichung": "Alex hat sich mehr eingebracht, das sehen wir beide so.",
+            "rollen": {
+              "0": "partner",
+              "1": "partner",
+              "2": "ich",
+              "3": "ich"
+            },
+            "gewechselt": "nein",
+            "naechste": "Ich bediene den Ozobot.",
+            "ergaenzung": "Alex hat ergänzt, dass die Schleife eine Zahl braucht.",
+            "karte": "Wir haben nach der zweiten Lösung gesucht, aber nur kurz. Alex hat sie gefunden.",
+            "vereinbarung": "Ich sage Bescheid, wenn ich nicht mehr mitkomme."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-17T10:12:00.000Z",
+          "am": "2026-11-17T10:12:00.000Z",
+          "dauer": 600
+        },
+        "zib": {
+          "vorschlag": [
+            "muster"
+          ],
+          "strategien": [
+            "muster",
+            "vorhersagen"
+          ],
+          "strategie": "muster",
+          "strategieAm": "2026-11-17T09:12:00.000Z",
+          "wenn": {
+            "0": "dann baue ich zuerst eine Stufe ohne Schleife",
+            "1": "dann drehe ich die Map",
+            "4": "dann suche ich, was sich wiederholt"
+          },
+          "wozu": [
+            3
+          ],
+          "wozuEigen": [],
+          "laeufe": [
+            {
+              "erg": 4,
+              "aendere": [
+                5
+              ],
+              "text": "Schleife falsch",
+              "am": "2026-11-17T09:20:00.000Z"
+            },
+            {
+              "erg": 2,
+              "aendere": [
+                0
+              ],
+              "text": "eine Zahl angepasst",
+              "am": "2026-11-17T09:26:00.000Z"
+            },
+            {
+              "erg": 3,
+              "aendere": [
+                1
+              ],
+              "text": "",
+              "am": "2026-11-17T09:32:00.000Z"
+            },
+            {
+              "erg": 5,
+              "aendere": [
+                2
+              ],
+              "text": "Licht an der falschen Stelle",
+              "am": "2026-11-17T09:38:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-17T09:44:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1
+          ],
+          "halbzeit": {
+            "wert": "knapp",
+            "tun": 2,
+            "am": "2026-11-17T09:30:00.000Z"
+          },
+          "fragen": {
+            "beobachtet": "Evo ist zu weit gefahren und von der Treppe runter.",
+            "bedeutet": "Das heißt, in der Schleife stimmt etwas nicht.",
+            "idee": "Ich schaue mir eine einzige Stufe an.",
+            "am": "2026-11-17T09:33:00.000Z"
+          },
+          "attribution": {
+            "gruppen": [
+              11,
+              0
+            ],
+            "weil": "",
+            "am": "2026-11-17T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "behalten",
+            "am": "2026-11-17T10:01:00.000Z"
+          },
+          "hilfe": [
+            {
+              "stufe": 0,
+              "am": "2026-11-17T09:38:00.000Z"
+            },
+            {
+              "stufe": 1,
+              "am": "2026-11-17T09:41:00.000Z"
+            }
+          ],
+          "fertig": true,
+          "fertigAm": "2026-11-17T10:02:00.000Z"
+        },
+        "feedback": {
+          "text": "Gut, dass du Hilfe geholt hast. Muster suchen passt hier – probier es bei Karte 9 weiter.",
+          "am": "2026-11-17T16:00:00.000Z",
+          "gelesen": true
+        }
+      },
+      "9": {
+        "emotionen": {
+          "ablenkung": [
+            6,
+            7
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "Ich teste zuerst nur den Sensor.",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo fährt im Gehege herum und dreht immer um, wenn er den roten Zaun sieht.",
+          "teilziele": [
+            "Den Farbsensor einzeln testen",
+            "Die Bedingung in die Schleife setzen",
+            "Fünf Minuten im Gehege fahren"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-19T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 4,
+          "schwierigkeit": 4,
+          "am": "2026-11-19T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "schleife",
+            "reihenfolge",
+            "drehung"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 5,
+          "erlebt": [
+            3,
+            5
+          ],
+          "hilfe": "",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 30,
+          "ursachen": [
+            3
+          ],
+          "ursacheText": "Erst war die Farbe falsch eingestellt.",
+          "vorsatz": "Ich teste neue Blöcke zuerst einzeln.",
+          "sterne": 5,
+          "schwierigkeit": 3,
+          "gelungen": "Evo bleibt die ganze Zeit im Gehege.",
+          "fertig": true,
+          "fertigAm": "2026-11-19T10:05:00.000Z",
+          "am": "2026-11-19T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Wir haben abwechselnd getestet und beobachtet.",
+              "Das Abwechseln."
+            ],
+            "verstehen": "Eine Bedingung prüft etwas. Wenn es stimmt, macht Evo das, was darin steht.",
+            "unklar": "",
+            "strategie": [
+              0,
+              1
+            ],
+            "wieder": "ja",
+            "karte": "Wenn Evo Rot sieht, dann dreht er um. Ich habe es Alex erklärt und nicht nur gezeigt."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "ich",
+              "1": "partner",
+              "2": "beide",
+              "3": "partner"
+            },
+            "gewechselt": "ja",
+            "naechste": "Alex bedient den Ozobot.",
+            "ergaenzung": "Alex: Die Bedingung muss immer wieder geprüft werden.",
+            "karte": "Einer testet, einer beobachtet. Wir haben erst aufgeschrieben und dann geändert.",
+            "vereinbarung": "Erst aufschreiben, was wir sehen, dann ändern."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-19T10:12:00.000Z",
+          "am": "2026-11-19T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [
+            "muster",
+            "vorhersagen"
+          ],
+          "strategien": [
+            "einzeln",
+            "muster"
+          ],
+          "strategie": "einzeln",
+          "strategieAm": "2026-11-19T09:12:00.000Z",
+          "wenn": {
+            "0": "dann kalibriere ich Evo",
+            "3": "dann prüfe ich die Farbe im Block",
+            "4": "dann schaue ich, ob die Bedingung in der Schleife steht"
+          },
+          "wozu": [
+            0,
+            1
+          ],
+          "wozuEigen": [
+            "Fensterputz-Roboter"
+          ],
+          "laeufe": [
+            {
+              "erg": 6,
+              "aendere": [
+                6
+              ],
+              "text": "Farbe falsch eingestellt",
+              "am": "2026-11-19T09:20:00.000Z"
+            },
+            {
+              "erg": 4,
+              "aendere": [
+                6
+              ],
+              "text": "",
+              "am": "2026-11-19T09:26:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-19T09:32:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "fragen": {
+            "beobachtet": "Evo ist über den Zaun gefahren.",
+            "bedeutet": "Das heißt, er prüft die Farbe nicht an der richtigen Stelle.",
+            "idee": "Ich probiere die Bedingung an einer anderen Stelle.",
+            "am": "2026-11-19T09:33:00.000Z"
+          },
+          "attribution": {
+            "gruppen": [
+              0,
+              10
+            ],
+            "weil": "ich den Sensor zuerst allein getestet habe.",
+            "am": "2026-11-19T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "anpassen",
+            "am": "2026-11-19T10:01:00.000Z",
+            "wie": "Erst den Sensor allein testen, dann das Muster suchen."
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-19T10:02:00.000Z"
+        }
+      },
+      "10": {
+        "emotionen": {
+          "ablenkung": [
+            3
+          ],
+          "fokus": "Ich drehe mich weg und schaue auf meine Hand und Evo.",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Ich steuere Evo mit meiner Hand durch den Parcours bis in die Garage.",
+          "teilziele": [
+            "Evo weicht der Hand aus",
+            "Keine Pylone berühren",
+            "In der Garage anhalten"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-24T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 5,
+          "schwierigkeit": 3,
+          "am": "2026-11-24T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "schleife",
+            "bedingung",
+            "farbsensor"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 4,
+          "erlebt": [
+            0,
+            2,
+            4
+          ],
+          "hilfe": "Alex hat mir gezeigt, wie nah die Hand sein muss.",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "teils",
+            "2": "ja"
+          },
+          "minuten": 35,
+          "ursachen": [
+            1
+          ],
+          "ursacheText": "Zweimal habe ich eine Pylone berührt.",
+          "vorsatz": "Ich ändere nur eine Sache und teste dann.",
+          "sterne": 4,
+          "schwierigkeit": 4,
+          "gelungen": "Die Garage hat beim ersten Versuch geklappt.",
+          "fertig": true,
+          "fertigAm": "2026-11-24T10:05:00.000Z",
+          "am": "2026-11-24T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Wir haben beide die Hand geführt.",
+              "Dass jeder mal führen darf."
+            ],
+            "verstehen": "Wiederhole, bis heißt: Evo macht weiter, bis etwas passiert, zum Beispiel bis er Schwarz sieht.",
+            "unklar": "Kann Evo auch hinter sich etwas sehen?",
+            "strategie": [
+              1
+            ],
+            "wieder": "ja",
+            "karte": "Ich habe die Hand geführt und danach auch das Programm geändert."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "beide",
+              "1": "partner",
+              "2": "ich",
+              "3": "partner"
+            },
+            "gewechselt": "ja",
+            "naechste": "Ich notiere.",
+            "ergaenzung": "Alex: Der Abstandssensor sitzt vorne.",
+            "karte": "Wir haben ruhig neu angefangen. Geholfen hat, dass wir gelacht haben.",
+            "vereinbarung": "Wir bleiben ruhig, wenn wir von vorne anfangen müssen."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-24T10:12:00.000Z",
+          "am": "2026-11-24T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [
+            "einzeln",
+            "muster"
+          ],
+          "strategien": [
+            "einzeln",
+            "muster"
+          ],
+          "strategie": "einzeln",
+          "strategieAm": "2026-11-24T09:12:00.000Z",
+          "wenn": {
+            "0": "dann halte ich die Hand näher",
+            "1": "dann fahre ich langsamer",
+            "4": "dann teste ich die Sensoren einzeln"
+          },
+          "wozu": [
+            5,
+            0
+          ],
+          "wozuEigen": [],
+          "laeufe": [
+            {
+              "erg": 6,
+              "aendere": [
+                0
+              ],
+              "text": "Hand zu weit weg",
+              "am": "2026-11-24T09:20:00.000Z"
+            },
+            {
+              "erg": 4,
+              "aendere": [
+                2
+              ],
+              "text": "",
+              "am": "2026-11-24T09:26:00.000Z"
+            },
+            {
+              "erg": 7,
+              "aendere": [
+                6
+              ],
+              "text": "Garage nicht erkannt",
+              "am": "2026-11-24T09:32:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-24T09:38:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            2
+          ],
+          "fragen": {
+            "beobachtet": "Evo ist nicht vor der Hand weggefahren.",
+            "bedeutet": "Das heißt, der Sensor merkt die Hand nicht.",
+            "idee": "Ich halte die Hand näher an Evo.",
+            "am": "2026-11-24T09:33:00.000Z"
+          },
+          "attribution": {
+            "gruppen": [
+              0,
+              20
+            ],
+            "weil": "",
+            "am": "2026-11-24T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "tauschen",
+            "am": "2026-11-24T10:01:00.000Z",
+            "neu": "eine"
+          },
+          "hilfe": [
+            {
+              "stufe": 0,
+              "am": "2026-11-24T09:38:00.000Z"
+            }
+          ],
+          "fertig": true,
+          "fertigAm": "2026-11-24T10:02:00.000Z"
+        }
+      },
+      "11": {
+        "emotionen": {
+          "ablenkung": [
+            6
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Ich finde beide Fehler im Programm und Evo kommt ins Ziel.",
+          "teilziele": [
+            "Das Programm Block für Block lesen",
+            "Den ersten Fehler finden",
+            "Den zweiten Fehler finden"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-11-26T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 4,
+          "lust": 3,
+          "schwierigkeit": 3,
+          "am": "2026-11-26T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "reihenfolge",
+            "strecke",
+            "schritte",
+            "drehung"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 5,
+          "erlebt": [
+            3,
+            5
+          ],
+          "hilfe": "",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 20,
+          "ursachen": [
+            99
+          ],
+          "ursacheText": "",
+          "vorsatz": "Ich lese ein Programm immer zuerst ganz durch.",
+          "sterne": 5,
+          "schwierigkeit": 2,
+          "gelungen": "Ich habe den zweiten Fehler allein gefunden.",
+          "fertig": true,
+          "fertigAm": "2026-11-26T10:05:00.000Z",
+          "am": "2026-11-26T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 4,
+            "folge": [
+              "Ich lasse Alex zuerst allein suchen."
+            ],
+            "verstehen": "Fehler finden heißt: testen, beobachten, eine Sache ändern und wieder testen.",
+            "unklar": "",
+            "strategie": [
+              1,
+              2
+            ],
+            "wieder": "ja",
+            "karte": "Ich habe den Fehler gefunden, weil Evo an einer Stelle anders gefahren ist als auf der Map."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 2,
+            "abweichung": "",
+            "rollen": {
+              "0": "partner",
+              "1": "ich",
+              "2": "ich",
+              "3": "partner"
+            },
+            "gewechselt": "teils",
+            "naechste": "Alex liest die Map.",
+            "ergaenzung": "Alex hat ergänzt, dass man nur eine Sache ändern darf.",
+            "karte": "Erst einzeln suchen und dann vergleichen war besser. Wir hatten verschiedene Fehler gefunden.",
+            "vereinbarung": "Wir suchen erst allein und vergleichen dann."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-11-26T10:12:00.000Z",
+          "am": "2026-11-26T10:12:00.000Z",
+          "dauer": 420
+        },
+        "zib": {
+          "vorschlag": [
+            "eine"
+          ],
+          "strategien": [
+            "eine",
+            "vorhersagen"
+          ],
+          "strategie": "eine",
+          "strategieAm": "2026-11-26T09:12:00.000Z",
+          "wenn": {
+            "0": "dann messe ich nach",
+            "3": "dann mache ich die letzte Änderung rückgängig",
+            "4": "dann ändere ich nur eine Sache"
+          },
+          "wozu": [
+            1
+          ],
+          "wozuEigen": [],
+          "laeufe": [
+            {
+              "erg": 1,
+              "aendere": [
+                0
+              ],
+              "text": "erster Fehler gefunden",
+              "am": "2026-11-26T09:20:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-11-26T09:26:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "attribution": {
+            "gruppen": [
+              0,
+              10
+            ],
+            "weil": "ich Block für Block gelesen habe.",
+            "am": "2026-11-26T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "behalten",
+            "am": "2026-11-26T10:01:00.000Z"
+          },
+          "fertig": true,
+          "fertigAm": "2026-11-26T10:02:00.000Z"
+        }
+      },
+      "12": {
+        "emotionen": {
+          "ablenkung": [
+            6,
+            7
+          ],
+          "fokus": "",
+          "vorher": ""
+        },
+        "motivation": {
+          "uninteressant": [
+            "",
+            "",
+            ""
+          ],
+          "schwer": [
+            "",
+            "Ja: Startsignal, Fahrt und Zeit einzeln.",
+            ""
+          ],
+          "nachher": ""
+        },
+        "ziel": {
+          "text": "Evo startet bei Grün, fährt die Rennstrecke und sagt am Ziel die Zeit.",
+          "teilziele": [
+            "Startsignal rot, dann grün",
+            "Auf der Linie bis zum Ziel",
+            "Zeit sagen und Polizeilicht"
+          ],
+          "kriterien": [],
+          "gesetztAm": "2026-12-01T09:05:00.000Z"
+        },
+        "einschaetzung": {
+          "gefuehl": 5,
+          "lust": 5,
+          "schwierigkeit": 4,
+          "am": "2026-12-01T09:05:00.000Z"
+        },
+        "conceptmap": {
+          "brauche": [
+            "schleife",
+            "bedingung",
+            "farbsensor",
+            "warten",
+            "licht",
+            "fehler"
+          ]
+        },
+        "auswertung": {
+          "gefuehl": 5,
+          "erlebt": [
+            0,
+            3,
+            4
+          ],
+          "hilfe": "Ich habe den Timer einzeln getestet.",
+          "ergebnis": {
+            "ziel": "ja",
+            "0": "ja",
+            "1": "ja",
+            "2": "ja"
+          },
+          "minuten": 35,
+          "ursachen": [
+            2
+          ],
+          "ursacheText": "Der Timer hat erst zu früh gestartet.",
+          "vorsatz": "Ich teste auch bei großen Aufgaben jedes Teil einzeln.",
+          "sterne": 5,
+          "schwierigkeit": 3,
+          "gelungen": "Alles hat zusammen funktioniert.",
+          "fertig": true,
+          "fertigAm": "2026-12-01T10:05:00.000Z",
+          "am": "2026-12-01T10:05:00.000Z"
+        },
+        "reflexion": {
+          "individuum": {
+            "beteiligung": 3,
+            "folge": [
+              "Wir haben die Rollen fest gewechselt.",
+              "Die festen Rollenwechsel."
+            ],
+            "verstehen": "Ein Timer misst, wie lange etwas dauert. Evo kann die Zeit am Ende sagen.",
+            "unklar": "Wie macht man ein eigenes Rennen mit zwei Evos?",
+            "strategie": [
+              0,
+              1,
+              2
+            ],
+            "wieder": "ja",
+            "karte": "Neu war für mich, dass Timer und Warten beide mit Zeit zu tun haben. Alex hat mir den Unterschied erklärt."
+          },
+          "team": {
+            "partner": "Alex Beispiel",
+            "partnerWert": 3,
+            "abweichung": "",
+            "rollen": {
+              "0": "beide",
+              "1": "beide",
+              "2": "ich",
+              "3": "partner"
+            },
+            "gewechselt": "ja",
+            "naechste": "Beim nächsten Projekt fängt Alex an.",
+            "ergaenzung": "Alex: Linie folgen braucht keine Schritte.",
+            "karte": "Seit Karte 4 reden wir mehr, bevor wir etwas ändern. Das behalten wir.",
+            "vereinbarung": "Wir planen auch beim nächsten Projekt erst zusammen."
+          },
+          "kurz": false,
+          "fertig": true,
+          "fertigAm": "2026-12-01T10:12:00.000Z",
+          "am": "2026-12-01T10:12:00.000Z",
+          "dauer": 480
+        },
+        "zib": {
+          "vorschlag": [
+            "eine"
+          ],
+          "strategien": [
+            "eine",
+            "frueher",
+            "zerlegen"
+          ],
+          "strategie": "eine",
+          "strategieAm": "2026-12-01T09:12:00.000Z",
+          "wenn": {
+            "0": "dann prüfe ich die Linie auf der Map",
+            "2": "dann teste ich den Timer allein",
+            "4": "dann schaue ich, was in Karte 11 falsch war"
+          },
+          "wozu": [
+            5,
+            6,
+            7
+          ],
+          "wozuEigen": [
+            "Rennbahn"
+          ],
+          "laeufe": [
+            {
+              "erg": 7,
+              "aendere": [
+                2
+              ],
+              "text": "Timer zu früh",
+              "am": "2026-12-01T09:20:00.000Z"
+            },
+            {
+              "erg": 3,
+              "aendere": [
+                1
+              ],
+              "text": "",
+              "am": "2026-12-01T09:26:00.000Z"
+            },
+            {
+              "erg": 0,
+              "aendere": [],
+              "text": "",
+              "am": "2026-12-01T09:32:00.000Z"
+            }
+          ],
+          "teilziele": [
+            0,
+            1,
+            2
+          ],
+          "halbzeit": {
+            "wert": "ja",
+            "tun": null,
+            "am": "2026-12-01T09:30:00.000Z"
+          },
+          "fragen": {
+            "beobachtet": "Evo ist an einer Kreuzung abgebogen.",
+            "bedeutet": "Das heißt, die Richtung an der Kreuzung stimmt nicht.",
+            "idee": "Ich schaue mir die Kreuzung auf der Map an.",
+            "am": "2026-12-01T09:33:00.000Z"
+          },
+          "attribution": {
+            "gruppen": [
+              0,
+              10
+            ],
+            "weil": "ich alle Teile einzeln getestet habe.",
+            "am": "2026-12-01T10:00:00.000Z"
+          },
+          "regulation": {
+            "wahl": "behalten",
+            "am": "2026-12-01T10:01:00.000Z"
+          },
+          "fertig": true,
+          "fertigAm": "2026-12-01T10:02:00.000Z"
+        }
+      }
+    },
+    "strategietraining": {
+      "schritt": 3,
+      "ausprobieren": [
+        "zerlegen",
+        "messen",
+        "eine"
+      ],
+      "quiz": {
+        "lang": "zerlegen",
+        "drei": "eine",
+        "cm": "messen",
+        "ueberblick": "skizzieren",
+        "teil": "zerlegen",
+        "frueher": "frueher",
+        "verstehen": "vorhersagen",
+        "quadrat": "muster",
+        "sensor": "einzeln"
+      },
+      "gespraech": "Ich nehme mit, dass man auch in Mathe Aufgaben in Teile zerlegen kann. Und dass man nach jedem Test kurz nachdenkt.",
+      "karte4": "zerlegen",
+      "fertig": true,
+      "fertigAm": "2026-10-29T10:35:00.000Z",
+      "am": "2026-10-29T10:35:00.000Z"
+    },
+    "conceptmap": {
+      "knoten": {
+        "programm": {
+          "x": 360,
+          "y": 270
+        },
+        "mm": {
+          "x": 75,
+          "y": 35
+        },
+        "strecke": {
+          "x": 215,
+          "y": 35
+        },
+        "drehung": {
+          "x": 360,
+          "y": 35
+        },
+        "warten": {
+          "x": 505,
+          "y": 35
+        },
+        "sekunden": {
+          "x": 645,
+          "y": 35
+        },
+        "schritte": {
+          "x": 75,
+          "y": 100
+        },
+        "rueckwaerts": {
+          "x": 215,
+          "y": 100
+        },
+        "stufe": {
+          "x": 360,
+          "y": 100
+        },
+        "kalibrieren": {
+          "x": 505,
+          "y": 100
+        },
+        "licht": {
+          "x": 645,
+          "y": 100
+        },
+        "e_mm3r": {
+          "x": 75,
+          "y": 165
+        },
+        "editor": {
+          "x": 215,
+          "y": 165
+        },
+        "block": {
+          "x": 360,
+          "y": 165
+        },
+        "ueberspielen": {
+          "x": 505,
+          "y": 165
+        },
+        "klang": {
+          "x": 645,
+          "y": 165
+        },
+        "befehl": {
+          "x": 215,
+          "y": 235
+        },
+        "timer": {
+          "x": 505,
+          "y": 222
+        },
+        "sprache": {
+          "x": 645,
+          "y": 235
+        },
+        "linie": {
+          "x": 75,
+          "y": 235
+        },
+        "kreuzung": {
+          "x": 75,
+          "y": 300
+        },
+        "e_mm1q": {
+          "x": 250,
+          "y": 305
+        },
+        "reihenfolge": {
+          "x": 505,
+          "y": 300
+        },
+        "wiederholung": {
+          "x": 645,
+          "y": 300
+        },
+        "wiederholebis": {
+          "x": 250,
+          "y": 368
+        },
+        "schleife": {
+          "x": 505,
+          "y": 365
+        },
+        "sensor": {
+          "x": 645,
+          "y": 365
+        },
+        "testen": {
+          "x": 60,
+          "y": 430
+        },
+        "fehler": {
+          "x": 195,
+          "y": 430
+        },
+        "bedingung": {
+          "x": 440,
+          "y": 430
+        },
+        "farbsensor": {
+          "x": 640,
+          "y": 430
+        },
+        "beobachten": {
+          "x": 60,
+          "y": 495
+        },
+        "verbessern": {
+          "x": 195,
+          "y": 495
+        },
+        "e_mm2f": {
+          "x": 380,
+          "y": 495
+        },
+        "abstandssensor": {
+          "x": 580,
+          "y": 495
+        }
+      },
+      "kanten": [
+        {
+          "von": "programm",
+          "nach": "block",
+          "wort": "besteht aus"
+        },
+        {
+          "von": "block",
+          "nach": "befehl",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "programm",
+          "nach": "reihenfolge",
+          "wort": "braucht"
+        },
+        {
+          "von": "block",
+          "nach": "stufe",
+          "wort": "liegt in"
+        },
+        {
+          "von": "stufe",
+          "nach": "editor",
+          "wort": "liegt in"
+        },
+        {
+          "von": "programm",
+          "nach": "ueberspielen",
+          "wort": "führt zu"
+        },
+        {
+          "von": "ueberspielen",
+          "nach": "kalibrieren",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "strecke",
+          "nach": "mm",
+          "wort": "misst"
+        },
+        {
+          "von": "drehung",
+          "nach": "programm",
+          "wort": "liegt in"
+        },
+        {
+          "von": "strecke",
+          "nach": "programm",
+          "wort": "liegt in"
+        },
+        {
+          "von": "schritte",
+          "nach": "strecke",
+          "wort": "misst"
+        },
+        {
+          "von": "rueckwaerts",
+          "nach": "drehung",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "licht",
+          "nach": "programm",
+          "wort": "liegt in"
+        },
+        {
+          "von": "klang",
+          "nach": "licht",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "warten",
+          "nach": "sekunden",
+          "wort": "braucht"
+        },
+        {
+          "von": "warten",
+          "nach": "reihenfolge",
+          "wort": "liegt in"
+        },
+        {
+          "von": "schleife",
+          "nach": "wiederholung",
+          "wort": "wiederholt"
+        },
+        {
+          "von": "schleife",
+          "nach": "reihenfolge",
+          "wort": "ersetzt"
+        },
+        {
+          "von": "bedingung",
+          "nach": "farbsensor",
+          "wort": "prüft"
+        },
+        {
+          "von": "sensor",
+          "nach": "farbsensor",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "bedingung",
+          "nach": "schleife",
+          "wort": "liegt in"
+        },
+        {
+          "von": "abstandssensor",
+          "nach": "sensor",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "wiederholebis",
+          "nach": "schleife",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "wiederholebis",
+          "nach": "farbsensor",
+          "wort": "endet, wenn"
+        },
+        {
+          "von": "sprache",
+          "nach": "klang",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "fehler",
+          "nach": "testen",
+          "wort": "braucht"
+        },
+        {
+          "von": "testen",
+          "nach": "beobachten",
+          "wort": "führt zu"
+        },
+        {
+          "von": "beobachten",
+          "nach": "verbessern",
+          "wort": "führt zu"
+        },
+        {
+          "von": "fehler",
+          "nach": "programm",
+          "wort": "steuert"
+        },
+        {
+          "von": "linie",
+          "nach": "kreuzung",
+          "wort": "führt zu"
+        },
+        {
+          "von": "linie",
+          "nach": "strecke",
+          "wort": "ersetzt"
+        },
+        {
+          "von": "timer",
+          "nach": "warten",
+          "wort": "ergänzt"
+        },
+        {
+          "von": "timer",
+          "nach": "schleife",
+          "wort": "steuert"
+        },
+        {
+          "von": "editor",
+          "nach": "programm",
+          "wort": "steuert"
+        },
+        {
+          "von": "e_mm1q",
+          "nach": "reihenfolge",
+          "wort": "führt zu"
+        },
+        {
+          "von": "e_mm2f",
+          "nach": "abstandssensor",
+          "wort": "braucht"
+        },
+        {
+          "von": "e_mm3r",
+          "nach": "strecke",
+          "wort": "misst"
+        }
+      ],
+      "eigene": {
+        "e_mm1q": {
+          "wort": "Warum fährt Evo schief",
+          "frage": true,
+          "karte": 5,
+          "am": "2026-11-05T09:08:00.000Z"
+        },
+        "e_mm2f": {
+          "wort": "Fensterputz-Roboter",
+          "frage": false,
+          "karte": 9,
+          "am": "2026-11-19T09:08:00.000Z"
+        },
+        "e_mm3r": {
+          "wort": "Lineal",
+          "frage": false,
+          "karte": 4,
+          "am": "2026-11-03T09:08:00.000Z"
+        }
+      },
+      "am": "2026-12-01T10:10:00.000Z"
+    },
+    "gesamt": {
+      "geklappt": "ja",
+      "geklapptText": "",
+      "verbessert": "deutlich",
+      "wie": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "wieText": "Ich merke das daran, dass ich weniger Läufe brauche, bis Evo das macht, was er soll.",
+      "vorsatz": "Ich zerlege große Aufgaben in Teile und teste jedes Teil einzeln – auch in anderen Fächern.",
+      "fertig": true,
+      "fertigAm": "2026-12-03T11:30:00.000Z",
+      "am": "2026-12-03T11:30:00.000Z",
+      "tagebuch": {
+        "antwort": "ja",
+        "woran": "Ich brauche weniger Läufe, bis es klappt, und plane meine Zeit besser.",
+        "am": "2026-12-03T11:20:00.000Z"
+      }
+    }
+  }
+}
