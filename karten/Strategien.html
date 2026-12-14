@@ -88,7 +88,7 @@ p.sub{margin:0 0 10px;font:600 15px/1.35 Nunito,sans-serif}
 .qz .o button{width:150px;min-height:38px;border:2px solid #9aa7b6;border-radius:10px;background:#fff;color:var(--deep);font:800 13px/1.15 Nunito,sans-serif;cursor:pointer;padding:2px 6px}
 .qz .o button.on.richtig{border-color:#2f9e55;background:#2f9e55;color:#fff}
 .qz .o button.on.falsch{border-color:#e0a030;background:#ffe9c2}
-/* Schritt 4: Klassengespräch */
+/* Schritt 4: Kommunikation (Team- oder Klassengespräch) */
 .kg{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:100%}
 .kg .box{border:2px solid #c9d4e0;border-radius:14px;padding:12px 14px;background:#fff}
 .kg ol{margin:6px 0 0;padding-left:22px;font:700 15.5px/1.4 Nunito,sans-serif}.kg ol li{margin-bottom:10px}
@@ -154,7 +154,7 @@ const QUIZ_ALLE=[
 const QUIZ=QUIZ_ALLE.filter(q=>BEKANNT.includes(q[2]));
 const mix=(a,s)=>{const r=a.slice();for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;};
 const optionen=(q,i)=>mix([q[2],...mix(BEKANNT.filter(k=>k!==q[2]),i+7).slice(0,2)],i+3);
-const SCHRITTE=['Drei Phasen','Strategiekarten','Welche Strategie passt?','Klassengespräch'];
+const SCHRITTE=['Drei Phasen','Strategiekarten','Welche Strategie passt?','Kommunikation'];
 let schritt=Math.min(3,Math.max(0,+T().schritt||0));
 const quizOk=()=>QUIZ.every(q=>T().quiz[q[0]]===q[2]);
 function erledigt(k){const t=T();return k===0?t.schritt>=1||!!t.fertig:k===1?t.ausprobieren.length>0:k===2?quizOk():!!t.fertig;}
@@ -182,7 +182,7 @@ function render(){
         opts.map(k=>`<button type="button" data-q="${key}" data-k="${k}" class="${a===k?'on '+(k===ok?'richtig':'falsch'):''}">${esc(KURZ[k])}</button>`).join('')+`</div></div>`;}).join('')+`</div>`;
   }else{
     const k4=ZB.JE_KARTE[4]||[];
-    h=`<div class="kg"><div class="box"><h2 class="lead">Klassengespräch</h2><p class="sub">Sprecht in der Klasse darüber:</p><ol>
+    h=`<div class="kg"><div class="box"><h2 class="lead">Team- oder Klassengespräch</h2><p class="sub">Sprecht darüber:</p><ol>
       <li>Welche Strategie benutzt du schon – vielleicht auch in einem anderen Fach?</li>
       <li>Welche Strategie ist für Evo besonders wichtig? Warum?</li>
       <li>Woran merkst du, dass du die Strategie wechseln solltest?</li>

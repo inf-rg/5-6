@@ -286,7 +286,7 @@ Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Le
 - [x] Gesamtauswertung als Lerntagebuch mit Verlauf (Läufe bis zum Ziel, Zeit, Strategien), Leitfrage »Lerne ich jetzt erfolgreicher als früher?«, auch im Gesamtdruck
 
 #### M22 – Strategietraining und Erprobung
-- [x] Seite »Wie Forscher und Programmierer arbeiten« (`karten/Strategien.html`, Menü »Strategietraining«): Kreislauf der drei Phasen, acht Strategiekarten, Quiz, Klassengespräch; Wahl für Karte 4 erscheint im Plan als Vorschlag
+- [x] Seite »Wie Forscher und Programmierer arbeiten« (`karten/Strategien.html`, Menü »Strategietraining«): Kreislauf der drei Phasen, acht Strategiekarten, Quiz, Kommunikation (Team- oder Klassengespräch); Wahl für Karte 4 erscheint im Plan als Vorschlag
 - [ ] Strategie-Frage der Reflexion im Team an die Strategien aus dem Plan angleichen
 - [ ] Erprobung: Zeitbedarf und Lesemenge in Klasse 5/6 prüfen
 
