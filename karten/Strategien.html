@@ -75,6 +75,7 @@ p.sub{margin:0 0 10px;font:600 15px/1.35 Nunito,sans-serif}
 .sk .c .e{font:600 13.5px/1.33 Nunito,sans-serif}
 .sk .c .wann{font:700 12.5px/1.3 Nunito,sans-serif;color:#33475e;background:#eef3f8;border-radius:8px;padding:4px 7px}
 .sk .c button{margin-top:auto;border:2px solid #9aa7b6;border-radius:9px;background:#fff;color:var(--deep);font:800 13px Nunito,sans-serif;padding:4px 6px;cursor:pointer}
+.sk .c.zu{background:#f3f5f8;border-style:dashed;color:#7a8899}.sk .c.zu b{color:#7a8899}.sk .c .ab{margin-top:auto;font:800 13px Nunito,sans-serif;color:#5b6f86}
 .sk .c.on{border-color:#2f9e55;background:#f1fbf4}.sk .c.on button{border-color:#2f9e55;background:#2f9e55;color:#fff}
 /* Schritt 3: Quiz */
 .qz{display:flex;flex-direction:column;gap:7px}
@@ -122,7 +123,7 @@ const LS_KEY=LSX.KEY;
 let LS={app:'ozobot-lernkarten',version:1,saved:null,current:null,cards:{}};
 try{const t=localStorage.getItem(LS_KEY);if(t){const o=JSON.parse(t);if(o&&o.app===LS.app)LS=o;}}catch(e){}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-/* Daten: srl.strategietraining = { schritt, ausprobieren:[key], quiz:{i:key}, gespraech, karte4, fertig, fertigAm, am } */
+/* Daten: srl.strategietraining = { schritt, ausprobieren:[key], quiz:{schlüssel:key}, gespraech, karte4, fertig, fertigAm, am } */
 function T(){LS.srl=LS.srl||{cards:{}};const t=LS.srl.strategietraining=LS.srl.strategietraining||{};
   t.ausprobieren=t.ausprobieren||[];t.quiz=t.quiz||{};return t;}
 function store(){T().am=new Date().toISOString();try{localStorage.setItem(LS_KEY,JSON.stringify(LS));}catch(e){}
@@ -131,20 +132,31 @@ const S=ZB.STRATEGIEN;
 const KURZ={messen:'Erst messen',zerlegen:'In Teilstrecken zerlegen',skizzieren:'Auf Papier skizzieren',frueher:'Früheres Programm nehmen',eine:'Nur eine Sache ändern',vorhersagen:'Vorher sagen, was Evo tut',muster:'Muster suchen',einzeln:'Sensor einzeln testen'};
 const WANN={messen:'Wenn du nicht weißt, wie weit Evo fahren soll.',zerlegen:'Wenn die Strecke lang ist oder viele Kurven hat.',skizzieren:'Wenn du den Überblick verlierst.',frueher:'Wenn du so etwas schon einmal programmiert hast.',eine:'Wenn Evo fast, aber nicht ganz richtig fährt.',vorhersagen:'Wenn du prüfen willst, ob du dein Programm verstehst.',muster:'Wenn sich auf der Map etwas wiederholt.',einzeln:'Wenn Evo auf einen Sensor nicht reagiert.'};
 const ORDER=['messen','zerlegen','skizzieren','frueher','eine','vorhersagen','muster','einzeln'];
-/* Quiz: Situation, richtige Strategie, zwei andere, Begründung */
-const QUIZ=[
-  ['Evo soll ein Quadrat fahren. Vier Mal kommt dasselbe: geradeaus, dann abbiegen.','muster',['messen','einzeln'],'Was sich wiederholt, kommt in eine Schleife.'],
-  ['Die Strecke ist lang und hat viele Kurven.','zerlegen',['eine','vorhersagen'],'Ein Stück nach dem anderen – jedes Stück ist ein Teilziel.'],
-  ['Evo fährt immer etwas zu weit. Du willst gleich drei Zahlen ändern.','eine',['skizzieren','frueher'],'Ändere nur eine Zahl, dann weißt du, was gewirkt hat.'],
-  ['Du weißt nicht, wie viele Zentimeter Evo bis zur Ecke fahren muss.','messen',['muster','einzeln'],'Erst die Strecke messen, dann die Zahl eintragen.'],
-  ['Evo soll vor einem Hindernis anhalten, aber er reagiert gar nicht.','einzeln',['zerlegen','frueher'],'Teste zuerst nur die Bedingung mit dem Sensor.'],
-  ['Auf einer früheren Karte hast du schon ein ganz ähnliches Programm gebaut.','frueher',['skizzieren','messen'],'Fang mit dem an, was schon geklappt hat.'],
-  ['Du willst wissen, ob du dein Programm wirklich verstehst.','vorhersagen',['eine','muster'],'Sag vorher, was Evo tut, und vergleiche danach.']
+/* Stand: Strategien, die bis zur nächsten Map eingeführt sind (ZB.SEIT, z. B. Muster suchen = Schleife erst ab Karte 8).
+   Nächste Map = höchste fertige Map + 1, mindestens Karte 4; nach der letzten Map ist alles offen.
+   Die Lehrkraft kann den Stand mit ?bis=n vorgeben. */
+const BIS=(()=>{const q=+new URLSearchParams(location.search).get('bis');if(q>=4&&q<=12)return q;
+  let d=3;for(let n=4;n<=12;n++)if(LS.cards&&LS.cards[n]&&LS.cards[n].done)d=n;return Math.min(12,Math.max(4,d+1));})();
+const SEIT=ZB.SEIT||{},BEKANNT=ZB.bekannt?ZB.bekannt(BIS):ORDER;
+/* Quiz: Schlüssel, Situation, richtige Strategie, Begründung. Gezeigt wird nur, was bis BIS eingeführt ist;
+   die beiden anderen Antworten kommen ebenfalls nur aus den bekannten Strategien. */
+const QUIZ_ALLE=[
+  ['lang','Die Strecke ist lang und hat viele Kurven.','zerlegen','Ein Stück nach dem anderen – jedes Stück ist ein Teilziel.'],
+  ['drei','Evo fährt immer etwas zu weit. Du willst gleich drei Zahlen ändern.','eine','Ändere nur eine Zahl, dann weißt du, was gewirkt hat.'],
+  ['cm','Du weißt nicht, wie viele Zentimeter Evo bis zur Ecke fahren muss.','messen','Erst die Strecke messen, dann die Zahl eintragen.'],
+  ['ueberblick','Im Editor verlierst du bei vielen Blöcken den Überblick.','skizzieren','Erst die Blöcke der Reihe nach auf Papier schreiben.'],
+  ['teil','Der erste Teil der Strecke klappt schon, der Rest noch nicht.','zerlegen','Das fertige Stück bleibt, jetzt kommt die nächste Teilstrecke.'],
+  ['frueher','Auf einer früheren Karte hast du schon ein ganz ähnliches Programm gebaut.','frueher','Fang mit dem an, was schon geklappt hat.'],
+  ['verstehen','Du willst wissen, ob du dein Programm wirklich verstehst.','vorhersagen','Sag vorher, was Evo tut, und vergleiche danach.'],
+  ['quadrat','Evo soll ein Quadrat fahren. Vier Mal kommt dasselbe: geradeaus, dann abbiegen.','muster','Was sich wiederholt, kommt in eine Schleife.'],
+  ['sensor','Evo soll vor einem Hindernis anhalten, aber er reagiert gar nicht.','einzeln','Teste zuerst nur die Bedingung mit dem Sensor.']
 ];
+const QUIZ=QUIZ_ALLE.filter(q=>BEKANNT.includes(q[2]));
 const mix=(a,s)=>{const r=a.slice();for(let i=r.length-1;i>0;i--){s=(s*9301+49297)%233280;const j=s%(i+1);[r[i],r[j]]=[r[j],r[i]];}return r;};
+const optionen=(q,i)=>mix([q[2],...mix(BEKANNT.filter(k=>k!==q[2]),i+7).slice(0,2)],i+3);
 const SCHRITTE=['Drei Phasen','Strategiekarten','Welche Strategie passt?','Klassengespräch'];
 let schritt=Math.min(3,Math.max(0,+T().schritt||0));
-const quizOk=()=>QUIZ.every((q,i)=>T().quiz[i]===q[1]);
+const quizOk=()=>QUIZ.every(q=>T().quiz[q[0]]===q[2]);
 function erledigt(k){const t=T();return k===0?t.schritt>=1||!!t.fertig:k===1?t.ausprobieren.length>0:k===2?quizOk():!!t.fertig;}
 function render(){
   const t=T();
@@ -160,12 +172,14 @@ function render(){
       <div class="ph p2"><h3><img src="../assets/srl/strategie.svg" alt=""><span>2. Handeln<small>beim Programmieren und Testen</small></span></h3><ul><li>Strategie anwenden</li><li>Testen und aufschreiben, was Evo macht</li><li>Halbzeit: Schaffe ich das noch?</li></ul><div class="wo">In den Karten: Strategie-Leiste, Testprotokoll</div></div>
       <div class="ph p3"><h3><img src="../assets/srl/reagieren.svg" alt=""><span>3. Nachdenken<small>nach dem Programmieren</small></span></h3><ul><li>Habe ich mein Ziel erreicht?</li><li>Woran lag es? Anstrengung und Strategie kann ich ändern.</li><li>Strategie behalten, anpassen oder tauschen?</li></ul><div class="wo">In den Karten: Auswerten, Reflexion</div></div></div>`;
   }else if(schritt===1){
-    h=`<h2 class="lead">Acht Strategien für Evo</h2><div class="sk">`+ORDER.map((k,i)=>{const on=t.ausprobieren.includes(k);
+    const neu=ORDER.length-ORDER.filter(k=>BEKANNT.includes(k)).length;
+    h=`<h2 class="lead">Strategien für Evo${neu?` <small style="font:700 14px Nunito,sans-serif;color:#5b6f86">· ${neu} weitere kommen mit den nächsten Maps</small>`:''}</h2><div class="sk">`+ORDER.map((k,i)=>{const on=t.ausprobieren.includes(k);
+      if(!BEKANNT.includes(k))return `<div class="c zu" aria-disabled="true"><span class="nr">${i+1}</span><b>${esc(S[k].t)}</b><span class="ab">🔒 ab Karte ${SEIT[k]}</span></div>`;
       return `<div class="c${on?' on':''}"><span class="nr">${i+1}</span><b>${esc(S[k].t)}</b><span class="e">${esc(S[k].e)}</span><span class="wann">Hilft, ${esc(WANN[k].replace(/^Wenn/,'wenn'))}</span><button type="button" data-ap="${k}" aria-pressed="${on}">${on?'✓ Probiere ich aus':'☆ Probiere ich aus'}</button></div>`;}).join('')+`</div>`;
   }else if(schritt===2){
-    h=`<div class="qz">`+QUIZ.map(([sit,ok,andere,grund],i)=>{const a=t.quiz[i],opts=mix([ok,...andere],i+3);const st=a?(a===ok?'ok':'no'):'';
+    h=`<div class="qz">`+QUIZ.map((q,i)=>{const [key,sit,ok,grund]=q,a=t.quiz[key],opts=optionen(q,i);const st=a?(a===ok?'ok':'no'):'';
       return `<div class="r ${st}"><div class="s">${i+1}. ${esc(sit)}${st==='ok'?`<em>✓ ${esc(grund)}</em>`:st==='no'?`<em>Passt nicht ganz. Lies die Situation noch einmal.</em>`:''}</div><div class="o">`+
-        opts.map(k=>`<button type="button" data-q="${i}" data-k="${k}" class="${a===k?'on '+(k===ok?'richtig':'falsch'):''}">${esc(KURZ[k])}</button>`).join('')+`</div></div>`;}).join('')+`</div>`;
+        opts.map(k=>`<button type="button" data-q="${key}" data-k="${k}" class="${a===k?'on '+(k===ok?'richtig':'falsch'):''}">${esc(KURZ[k])}</button>`).join('')+`</div></div>`;}).join('')+`</div>`;
   }else{
     const k4=ZB.JE_KARTE[4]||[];
     h=`<div class="kg"><div class="box"><h2 class="lead">Klassengespräch</h2><p class="sub">Sprecht in der Klasse darüber:</p><ol>
@@ -178,7 +192,7 @@ function render(){
       <div class="lbl">Das nehme ich aus dem Gespräch mit:</div><textarea id="gespraech" rows="3" maxlength="300" placeholder="Ich nehme mit, dass …">${esc(t.gespraech||'')}</textarea></div></div>`;
   }
   $('main').innerHTML=h;
-  const info=schritt===2?(quizOk()?'Alle richtig ✓':`${QUIZ.filter((q,i)=>t.quiz[i]===q[1]).length} von ${QUIZ.length} richtig`):schritt===1?(t.ausprobieren.length?`${t.ausprobieren.length} Strategie${t.ausprobieren.length>1?'n':''} zum Ausprobieren gemerkt`:'Merke dir Strategien, die du ausprobieren willst.'):schritt===3&&t.fertig?'Fertig ✓ – du kannst noch etwas ändern.':'';
+  const info=schritt===2?(quizOk()?'Alle richtig ✓':`${QUIZ.filter(q=>t.quiz[q[0]]===q[2]).length} von ${QUIZ.length} richtig`):schritt===1?(t.ausprobieren.length?`${t.ausprobieren.length} Strategie${t.ausprobieren.length>1?'n':''} zum Ausprobieren gemerkt`:'Merke dir Strategien, die du ausprobieren willst.'):schritt===3&&t.fertig?'Fertig ✓ – du kannst noch etwas ändern.':'';
   $('ft').innerHTML=(schritt?`<button type="button" class="go zurueck" data-s="${schritt-1}">‹ Zurück</button>`:'')+`<div class="info">${info}</div>`+
     (schritt<3?`<button type="button" class="go" data-s="${schritt+1}">Weiter: ${SCHRITTE[schritt+1]} ›</button>`:`<button type="button" class="go" id="fertig">Fertig – weiter zu Karte 4 ›</button>`);
 }

@@ -104,7 +104,7 @@ function zbKarte(n){
   if(!window.ZB)return '';const z=ZB.auszug(LS,n);if(!z||!z.strategie)return '';
   const st=z.statistik;
   return `<h2 class="lp">Meine Strategie: planen, testen, auswerten</h2><div class="grid">
-    <div class="box"><span class="k">Gewählt im Plan</span>${esc(z.strategie)}${z.vorschlag&&z.vorschlag!==z.strategie?` <span class="k">(Vorschlag war: ${esc(z.vorschlag)})</span>`:''}`+
+    <div class="box"><span class="k">Gewählt im Plan</span>${z.strategien.length>1?list(z.strategien):esc(z.strategie)}${z.vorschlag&&z.vorschlag!==z.strategie?` <span class="k">(Vorschlag war: ${esc(z.vorschlag)})</span>`:''}`+
       `${z.wenn.length?`<span class="k" style="margin-top:3px">Wenn …, dann …</span><ul>${z.wenn.map(w=>`<li>Wenn ${esc(w.wenn)}, dann ${esc(w.dann.replace(/^dann\s+/i,''))}</li>`).join('')}</ul>`:''}`+
       `${z.wozu.length?`<span class="k" style="margin-top:3px">So etwas gibt es wirklich bei</span>${esc(z.wozu.join(', '))}`:''}</div>
     <div class="box"><span class="k">Testprotokoll</span>${st.laeufe?`${st.laeufe} ${st.laeufe===1?'Lauf':'Läufe'}${st.okBei?`, geschafft nach ${st.okBei}`:''}${st.haeufig?` · am häufigsten: ${esc(st.haeufig)}`:''}<ol style="margin:2px 0 0 18px;padding:0">${z.laeufe.map(l=>`<li>${esc(l.erg)}${l.aendere.length?' → '+esc(l.aendere.join(', ')):''}${l.text?' ('+esc(l.text)+')':''}</li>`).join('')}</ol>`:'<span class="empty">–</span>'}`+
