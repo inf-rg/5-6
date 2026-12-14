@@ -72,7 +72,14 @@ const CSS = `
 /* ---------- SRL-Poster: Emotionen und Motivation steuern (Symbolik wie auf dem Poster) ---------- */
 .kp-srlbtns{display:flex;gap:6px;margin-right:2px}
 .kp-srlbtns button{height:38px;border-radius:19px;border:2px solid rgba(255,255,255,.75);padding:0 12px 0 0;background:#e3b81f;cursor:pointer;display:flex;align-items:center;gap:4px;font:900 14px Nunito,sans-serif;color:#12355b;white-space:nowrap}
-.kp-srlbtns button[hidden]{display:none}
+.kp-srlbtns button[hidden],.kp-ph[hidden]{display:none}
+.kp-ph{display:flex;border:2px solid rgba(255,255,255,.75);border-radius:19px;overflow:hidden;height:38px;flex:none}
+.kp-ph button{height:34px!important;border:0!important;border-radius:0!important;padding:0 9px 0 3px!important;background:#fff3cd!important;font:900 13px Nunito,sans-serif!important;gap:2px!important}
+.kp-ph button+button{border-left:2px solid #c9a227!important}
+.kp-ph button img{width:28px!important;height:28px!important}
+.kp-ph button.on{background:#e3b81f!important}
+.top h1{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.kp-mitph #dots{display:none!important}
 .kp-srlbtns button img{width:34px;height:34px;display:block}
 .kp-srlbtns button:focus-visible{outline:3px solid #ffc928;outline-offset:2px}
 .kp-srl{position:absolute;left:0;right:0;top:58px;bottom:0;z-index:70;background:rgba(13,22,34,.6);display:grid;place-items:center}
@@ -152,7 +159,7 @@ function go(i, play = true) {
   idx = Math.max(0, Math.min(S.length - 1, i));
   const s = S[idx], k = kindOf(s);
   const t = cfg.bump(); runTok = t;
-  $('stn').textContent = `Schritt ${idx + 1} von ${S.length}`; $('sth').textContent = s.h; $('stx').textContent = s.x;
+  $('stn').textContent = `Schritt ${idx + 1} von ${S.length}`; srlRefresh(); $('sth').textContent = s.h; $('stx').textContent = s.x;
   const ex = $('extra'); if (ex) ex.innerHTML = '';
   readMs = 0; $('kpRead') && $('kpRead').classList.remove('on');
   phase = k === 'aufgabe' ? 'aufgabe' : 'run';
@@ -316,13 +323,26 @@ function srlOpen(kind) {
 function srlClose() { const el = $('kpSrl'); if (el) el.remove(); if (srlWasPlaying) setPlaying(true); srlWasPlaying = false; }
 function srlMarks() { srlRefresh(); }
 /* Knopf »Mein Lernprozess & Plan«: erscheint erst, wenn die Karte meldet, dass beide Formulare ausgefüllt sind */
-function srlRefresh() { const b = $('kpLP'); if (!b) return; const on = !!(cfg.srlShow && cfg.srlShow()); b.hidden = !on; }
+/* Sobald der Plan steht (und in fertigen Maps immer): drei Schritte des Lernprozesses direkt anwählbar */
+function phasen() {
+  const S = steps(), lp = S.findIndex(x => x.lp), aw = S.findIndex(x => x.aw);
+  const test = S.findIndex((x, i) => i > lp && x.task && !x.plan && !x.aw);
+  return lp < 0 || aw < 0 || test < 0 ? null : [lp, test, aw];
+}
+function srlRefresh() {
+  const b = $('kpLP'), g = $('kpPh'); if (!b) return;
+  const on = !!(cfg.srlShow && cfg.srlShow()), P = on && g ? phasen() : null;
+  b.hidden = !on || !!P; if (g) g.hidden = !P; document.body.classList.toggle('kp-mitph', !!P);
+  if (P) g.querySelectorAll('button').forEach((x, k) => { const a = P[k], z = k < 2 ? P[k + 1] : Infinity; const cur = idx >= a && idx < z; x.classList.toggle('on', cur); x.setAttribute('aria-current', cur ? 'step' : 'false'); });
+}
 function srlButtons() {
   const top = document.querySelector('.top'), dots = $('dots'); if (!top || $('kpLP') || !cfg.srlShow) return;
   const w = document.createElement('div'); w.className = 'kp-srlbtns';
-  w.innerHTML = `<button type="button" id="kpLP" hidden aria-label="Zurück zu Mein Lernprozess und Plan" title="Mein Lernprozess &amp; Plan"><img src="${srlBase()}ziel.svg" alt=""><span>Mein Plan</span></button>`;
+  w.innerHTML = `<button type="button" id="kpLP" hidden aria-label="Zurück zu Mein Lernprozess und Plan" title="Mein Lernprozess &amp; Plan"><img src="${srlBase()}ziel.svg" alt=""><span>Mein Plan</span></button>` +
+    `<div class="kp-ph" id="kpPh" hidden role="group" aria-label="Schritte des Lernprozesses">${[['ziel', 'Planen', 'Ziele setzen und planen'], ['ueberpruefen', 'Testen', 'Programmieren und testen'], ['reagieren', 'Auswerten', 'Auswerten']].map(([i, t, l], k) => `<button type="button" data-ph="${k}" title="${l}"><img src="${srlBase()}${i}.svg" alt=""><span>${t}</span></button>`).join('')}</div>`;
   top.insertBefore(w, dots || top.querySelector('.nav'));
   $('kpLP').onclick = () => cfg.srlGo && cfg.srlGo();
+  $('kpPh').onclick = ev => { const b = ev.target.closest('[data-ph]'), P = phasen(); if (b && P) go(P[+b.dataset.ph]); };
   setTimeout(srlRefresh, 400);
 }
 KP.srlRefresh = srlRefresh;
