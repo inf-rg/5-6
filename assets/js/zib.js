@@ -107,6 +107,9 @@ const HINWEIS = {
 
 const ab = (n, was) => n >= AB[was];
 const liste = n => (JE_KARTE[n] || JE_KARTE[4]);
+/* Ab welcher Map ist eine Strategie eingeführt? (erste Karte in JE_KARTE; z. B. Muster suchen = Schleife erst ab Karte 8) */
+const SEIT = {}; Object.keys(JE_KARTE).map(Number).sort((a, b) => a - b).forEach(k => JE_KARTE[k].forEach(id => { if (!SEIT[id]) SEIT[id] = k; }));
+const bekannt = bis => Object.keys(STRATEGIEN).filter(id => (SEIT[id] || 4) <= bis);
 const strat = id => STRATEGIEN[id] || null;
 const ergListe = n => ERG.map((x, k) => Object.assign({ k }, x)).filter(x => !x.ab || n >= x.ab);
 const aendListe = n => AENDERE.map((x, k) => Object.assign({ k }, x)).filter(x => !x.ab || n >= x.ab);
@@ -607,7 +610,7 @@ function karte(o) {
         ${chips(Object.keys(REG).map(k => ({ k, t: REG[k] })), r.wahl ? [r.wahl] : [], 'data-zrg')}`;
       if (r.wahl === 'anpassen') h += `<input type="text" maxlength="120" id="zb_wie" placeholder="Ich passe sie so an: …" value="${esc(r.wie || '')}">`;
       if (r.wahl === 'tauschen') {
-        const alle = Object.keys(STRATEGIEN).filter(id => !gl.includes(id));
+        const alle = bekannt(Math.min(12, n + 1)).filter(id => !gl.includes(id));   /* nur, was bis zur nächsten Map eingeführt ist */
         h += `<div class="zb-q">Gegen welche?</div>${chips(alle.map(id => ({ k: id, t: STRATEGIEN[id].t })), r.neu ? [r.neu] : [], 'data-zng')}`;
       }
       D.in.innerHTML = h;
@@ -634,5 +637,5 @@ function karte(o) {
   return { plan, planCheck, lp, test, aw, check, rand };
 }
 
-root.ZB = { karte, tagebuch, tagebuchZeilen, TB_ANTWORT, daten, lesen, auszug, statistik, fehlt, vorschlag, feedback, STRATEGIEN, JE_KARTE, AB, HILFE, HINWEIS };
+root.ZB = { SEIT, bekannt, karte, tagebuch, tagebuchZeilen, TB_ANTWORT, daten, lesen, auszug, statistik, fehlt, vorschlag, feedback, STRATEGIEN, JE_KARTE, AB, HILFE, HINWEIS };
 })(window);
