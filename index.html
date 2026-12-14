@@ -58,14 +58,14 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #tilesWrap{position:relative}
 #tiles{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x;padding:6px 2px 14px;margin:-6px -2px -14px}
 #tiles::-webkit-scrollbar{display:none;width:0;height:0}
-.tile{position:relative;flex:0 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;height:104px;padding:8px 8px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent;-webkit-user-drag:none}
+.tile{position:relative;flex:0 0 100px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;height:104px;padding:8px 7px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent;-webkit-user-drag:none}
 .tile:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .tile.next{border-color:var(--acc)}
-.tile .row{display:flex;align-items:center;gap:8px}
-.tile .n{width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;flex:none}
-.tile .st{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tile .row{display:flex;align-items:center;gap:4px}
+.tile .n{width:26px;height:26px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;flex:none}
+.tile .st{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
 .tile .st.done{background:#2f9e55}.tile .st.work{background:var(--orange)}
-.tile .lab{font-size:12.5px;font-weight:900;color:#5b6f86}
+.tile .lab{font-size:11px;letter-spacing:-.2px;font-weight:900;line-height:1.15;color:#5b6f86;overflow-wrap:anywhere}
 .tile.dev{background:#fff7d1}.tile .devtag{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;font:900 9.5px/1.5 Nunito,sans-serif;color:#7a5a00;background:#ffd60a;border-radius:6px;white-space:nowrap}
 .tile .tt{font-size:12.5px;letter-spacing:-.1px;font-weight:900;line-height:1.15}
 .sarr{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border:0;border-radius:50%;background:var(--acc);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.5);z-index:2;transition:opacity .2s}
