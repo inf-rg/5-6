@@ -262,7 +262,7 @@ Grundlage: »Voraussetzungen und Concept-Map-Stichworte Ozobot Evo« (Leitfragen
 Grundlage: Lesperance, Holzmeier, Munk, Holzberger (2023): *Selbstreguliertes Lernen fördern* (CC BY-NC-SA 4.0). Drei Phasen nach Zimmerman: Planung – Handlung – Reflexion. Damit bekommt die Handlungsphase (Programmieren und Testen) eigene SRL-Elemente. Ideen, Zuordnung zum Poster und Stand: `docs/IDEEN-ZIB.md`. Baustein: `assets/js/zib.js`, Daten `srl.cards[n].zib`. Neue Elemente kommen schrittweise (Karte 4: Strategie, 5: Testprotokoll, 6: Halbzeit und »Kurz nachdenken«, 7: Attribution).
 
 #### M19 – Planung
-- [x] Strategie wählen im Planungsbogen (vier Strategien je Map, Pflicht vor »Plan fertig«)
+- [x] Strategie wählen im Planungsbogen (vier Strategien je Map, mehrere wählbar, mindestens eine Pflicht vor »Plan fertig«)
 - [x] Wenn-dann-Plan für die angetippten Schwierigkeiten statt des freien Feldes
 - [x] Identifikation »Wo gibt es so etwas wirklich?« in »Mein Lernprozess« (Motivation)
 - [x] Vorschlag aus der Strategie-Auswertung der letzten Karte

@@ -197,12 +197,12 @@ function zus(){
 function zb(){
   if(!window.ZB)return '<div class="empty">assets/js/zib.js fehlt.</div>';
   const zahl={};
-  let h=mapSel()+`<table><tr><th>Name</th><th>Strategie</th><th>Wenn …, dann …</th><th class="c">Läufe<br>(geschafft nach)</th><th>häufigster Fehler</th><th class="c">Halbzeit</th><th>Kurz nachdenken</th><th>Woran es lag</th><th>Nächste Karte</th></tr>`;
+  let h=mapSel()+`<table><tr><th>Name</th><th>Strategien</th><th>Wenn …, dann …</th><th class="c">Läufe<br>(geschafft nach)</th><th>häufigster Fehler</th><th class="c">Halbzeit</th><th>Kurz nachdenken</th><th>Woran es lag</th><th>Nächste Karte</th></tr>`;
   for(const s of S){
     const z=ZB.auszug(s.LS,mapN);
     if(!z||!z.strategie){h+=`<tr><td><b>${esc(s.name)}</b></td><td colspan="8" class="empty">noch keine Strategie gewählt</td></tr>`;continue;}
-    zahl[z.strategie]=(zahl[z.strategie]||0)+1;const st=z.statistik;
-    h+=`<tr><td><b>${esc(s.name)}</b></td><td>${esc(z.strategie)}</td><td>${z.wenn.map(w=>esc(w.wenn)+' → '+esc(w.dann)).join('<br>')||'<span class="empty">–</span>'}</td>`+
+    z.strategien.forEach(t=>{zahl[t]=(zahl[t]||0)+1;});const st=z.statistik;
+    h+=`<tr><td><b>${esc(s.name)}</b></td><td>${z.strategien.map(esc).join('<br>')}</td><td>${z.wenn.map(w=>esc(w.wenn)+' → '+esc(w.dann)).join('<br>')||'<span class="empty">–</span>'}</td>`+
       `<td class="c">${st.laeufe||'–'}${st.okBei?` (${st.okBei})`:''}</td><td>${st.haeufig?esc(st.haeufig)+` <span class="k">${st.haeufigN}×</span>`:'<span class="empty">–</span>'}</td>`+
       `<td class="c">${z.halbzeit?esc(z.halbzeit.wert)+(z.halbzeit.tun?`<br><span class="k">${esc(z.halbzeit.tun)}</span>`:''):'–'}</td>`+
       `<td>${z.fragen.map(f=>esc(f.a)).join('<br>')||'<span class="empty">–</span>'}</td><td>${z.attribution.map(esc).join('<br>')||'<span class="empty">–</span>'}</td><td>${z.regulation?esc(z.regulation):'<span class="empty">–</span>'}</td></tr>`;

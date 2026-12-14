@@ -18,7 +18,8 @@
 
    Daten im Lernstand:
      srl.cards[n].zib = {
-       strategie: id, vorschlag: id|null (aus der letzten Karte), wenn: { risikoIndex: 'dann …' },
+       strategien: [id] (Mehrfachauswahl, seit 14.12.2026), strategie: erste davon (für ältere Lernstände),
+       vorschlag: [id] (aus der letzten Karte; ältere Lernstände: id|null), wenn: { risikoIndex: 'dann …' },
        wozu: [k],                                                   – Identifikation
        laeufe: [{ erg: k, aendere: [k], text, am }],                – Testprotokoll
        halbzeit: { wert: 'ja'|'knapp'|'nein', tun: k, am },
@@ -118,21 +119,25 @@ function daten(LS, n) {
   z.wenn = z.wenn || {}; z.wozu = z.wozu || []; z.laeufe = z.laeufe || [];
   return z;
 }
+/* gewählte Strategien (ältere Lernstände haben nur strategie) */
+const arr = x => Array.isArray(x) ? x : (x ? [x] : []);
+const ids = z => (z && Array.isArray(z.strategien) ? z.strategien : arr(z && z.strategie)).filter(id => strat(id));
+const namen = l => l.map(id => '»' + strat(id).t + '«').join(' und ');
 const lesen = (LS, n) => ((LS && LS.srl && LS.srl.cards && LS.srl.cards[n]) || {}).zib || null;
 /* Vorschlag aus der letzten ausgewerteten Karte vor n: { n, id, wahl } */
 function vorschlag(LS, n) {
   const c = (LS.srl && LS.srl.cards) || {};
-  const ks = Object.keys(c).map(Number).filter(k => k < n && c[k].zib && c[k].zib.regulation && c[k].zib.strategie).sort((a, b) => b - a);
+  const ks = Object.keys(c).map(Number).filter(k => k < n && c[k].zib && c[k].zib.regulation && ids(c[k].zib).length).sort((a, b) => b - a);
   if (!ks.length) return null;
   const z = c[ks[0]].zib, r = z.regulation;
-  const id = r.wahl === 'tauschen' ? r.neu : z.strategie;
-  return id && strat(id) ? { n: ks[0], id, wahl: r.wahl, wie: r.wie || '' } : null;
+  const l = (r.wahl === 'tauschen' ? arr(r.neu) : ids(z)).filter(id => strat(id));
+  return l.length ? { n: ks[0], id: l[0], ids: l, wahl: r.wahl, wie: r.wie || '' } : null;
 }
 const planDaten = (LS, n) => (((LS.cards || {})[n] || {}).data || {}).plan || {};
 /* Was fehlt in »Auswerten«? (Regulation ist Pflicht, sobald eine Strategie gewählt war) */
 function fehlt(LS, n) {
   const z = lesen(LS, n) || {}, m = [];
-  if (!z.strategie) return m;
+  if (!ids(z).length) return m;
   const r = z.regulation || {};
   if (!r.wahl) m.push('ob du deine Strategie behältst, anpasst oder tauschst');
   else if (r.wahl === 'tauschen' && !r.neu) m.push('gegen welche Strategie du tauschst');
@@ -156,7 +161,8 @@ function auszug(LS, n) {
   const st = statistik(z), r = z.regulation || {}, a = z.attribution || {};
   const risks = SRLD.plan(n).risks;
   return {
-    strategie: z.strategie ? strat(z.strategie).t : '', vorschlag: z.vorschlag ? (strat(z.vorschlag) || {}).t || '' : '',
+    strategien: ids(z).map(id => strat(id).t), strategie: ids(z).map(id => strat(id).t).join(', '),
+    vorschlag: arr(z.vorschlag).filter(id => strat(id)).map(id => strat(id).t).join(', '),
     wenn: Object.keys(z.wenn || {}).filter(k => voll(z.wenn[k])).map(k => ({ wenn: risks[k] || '', dann: z.wenn[k].trim() })),
     wozu: (z.wozu || []).map(k => WOZU[k]).filter(Boolean),
     laeufe: (z.laeufe || []).map((x, i) => ({ nr: i + 1, erg: (ERG[x.erg] || {}).t || '', aendere: (x.aendere || []).map(k => (AENDERE[k] || {}).t).filter(Boolean), text: x.text || '' })),
@@ -351,9 +357,9 @@ function karte(o) {
 
   /* Vorschlag aus der letzten Karte übernehmen (einmal, solange noch nichts gewählt ist) */
   function vorwahl() {
-    const z = Z(); if (z.strategie || z.vorschlag !== undefined) return;
+    const z = Z(); if (ids(z).length || z.vorschlag !== undefined) return;
     const v = vorschlag(LS(), n);
-    z.vorschlag = v && liste(n).includes(v.id) ? v.id : null;
+    z.vorschlag = v ? v.ids.filter(id => liste(n).includes(id)) : [];
   }
 
   /* Vorschlag aus dem Strategietraining (karten/Strategien.html), nur wenn es noch keine frühere Karte gibt */
@@ -373,11 +379,12 @@ function karte(o) {
       box.insertBefore(s, riskQ || null);
     }
     const v = vorschlag(LS(), n);
-    const vsText = v ? (z.vorschlag ? `Aus Karte ${v.n}: Du wolltest »${esc(strat(v.id).t)}« ${v.wahl === 'tauschen' ? 'ausprobieren' : 'weiter nutzen'}.${v.wie ? ' ' + esc(v.wie) : ''}`
-      : `Aus Karte ${v.n}: »${esc(strat(v.id).t)}« passt hier nicht so gut. Such dir eine neue Strategie aus.`) : trainingVs();
-    s.innerHTML = `<b>Wie gehst du vor? Wähle eine Strategie.<a class="zb-alle" href="Strategien.html" target="_top">Alle Strategien ›</a></b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
-      <div class="zb-str">${liste(n).map(id => `<button type="button" data-zs="${id}" class="${z.strategie === id ? 'on' : ''}${z.vorschlag === id ? ' vs' : ''}">${esc(strat(id).t)}</button>`).join('')}</div>
-      ${z.strategie ? `<div class="zb-erk">${esc(strat(z.strategie).e)}</div>` : ''}<div class="err" id="zb_eStr">Wähle eine Strategie.</div>`;
+    const vs = arr(z.vorschlag), gew = ids(z);
+    const vsText = v ? (vs.length ? `Aus Karte ${v.n}: Du wolltest ${esc(namen(vs))} ${v.wahl === 'tauschen' ? 'ausprobieren' : 'weiter nutzen'}.${v.wie ? ' ' + esc(v.wie) : ''}`
+      : `Aus Karte ${v.n}: ${esc(namen(v.ids))} ${v.ids.length > 1 ? 'passen' : 'passt'} hier nicht so gut. Such dir eine neue Strategie aus.`) : trainingVs();
+    s.innerHTML = `<b>Wie gehst du vor? Wähle eine oder mehrere Strategien.<a class="zb-alle" href="Strategien.html" target="_top">Alle Strategien ›</a></b>${vsText ? `<div class="zb-vs">${vsText}</div>` : ''}
+      <div class="zb-str">${liste(n).map(id => `<button type="button" data-zs="${id}" aria-pressed="${gew.includes(id)}" class="${gew.includes(id) ? 'on' : ''}${vs.includes(id) ? ' vs' : ''}">${esc(strat(id).t)}</button>`).join('')}</div>
+      ${gew.map(id => `<div class="zb-erk">${gew.length > 1 ? `<b>${esc(strat(id).t)}:</b> ` : ''}${esc(strat(id).e)}</div>`).join('')}<div class="err" id="zb_eStr">Wähle mindestens eine Strategie.</div>`;
     /* Wenn-dann-Plan statt freiem Feld »Und was machst du dann?« */
     const ta = $('pGegen');
     if (ta && ab(n, 'wenn')) {
@@ -394,13 +401,15 @@ function karte(o) {
     }
   }
   function planCheck(ok) {
-    const z = Z(); if (z.strategie) return ok;
+    const z = Z(); if (ids(z).length) return ok;
     const e = $('zb_eStr'); if (e) { e.classList.add('on'); e.scrollIntoView && e.scrollIntoView({ block: 'nearest' }); }
     return false;
   }
   function planKlick(ev) {
     const b = ev.target.closest('[data-zs]'); if (!b) return;
-    const z = Z(); z.strategie = b.dataset.zs; z.strategieAm = jetzt(); save(); plan(); rand();
+    const z = Z(), l = ids(z).slice(), id = b.dataset.zs, i = l.indexOf(id);
+    if (i < 0) l.push(id); else l.splice(i, 1);
+    z.strategien = l; z.strategie = l[0] || ''; z.strategieAm = jetzt(); save(); plan(); rand();
   }
   function planEingabe(ev) {
     const t = ev.target; if (!t.dataset || t.dataset.zw === undefined) return;
@@ -430,17 +439,18 @@ function karte(o) {
     const ed = $('ed'); if (!ed) return;
     const z = Z(), p = planDaten(LS(), n);
     let r = $('zb_rand');
-    if (!z.strategie || !p.fertig) { if (r) r.remove(); return; }
+    if (!ids(z).length || !p.fertig) { if (r) r.remove(); return; }
     if (!r) {
       r = document.createElement('div'); r.id = 'zb_rand'; ed.appendChild(r);
       r.addEventListener('click', ev => {
-        if (ev.target.closest('.zb-sk')) { const e = r.querySelector('.zb-erkl'); if (e) e.remove(); else { const d = document.createElement('div'); d.className = 'zb-erkl'; d.textContent = strat(Z().strategie).e; r.appendChild(d); } return; }
+        if (ev.target.closest('.zb-sk')) { const e = r.querySelector('.zb-erkl'); if (e) e.remove(); else { const d = document.createElement('div'); d.className = 'zb-erkl'; d.innerHTML = ids(Z()).map(id => (ids(Z()).length > 1 ? '<b>' + esc(strat(id).t) + ':</b> ' : '') + esc(strat(id).e)).join('<br>'); r.appendChild(d); } return; }
         if (ev.target.closest('.zb-tp')) protokoll();
         if (ev.target.closest('.zb-hf')) hilfe();
       });
     }
     const l = z.laeufe.length;
-    r.innerHTML = `<button type="button" class="zb-sk" title="${esc(strat(z.strategie).e)}"><span>Meine Strategie: ${esc(strat(z.strategie).t)}</span><small>antippen: Was heißt das?</small></button>` +
+    const gl = ids(z);
+    r.innerHTML = `<button type="button" class="zb-sk" title="${esc(gl.map(id => strat(id).e).join(' '))}"><span>${gl.length > 1 ? 'Meine Strategien' : 'Meine Strategie'}: ${esc(gl.map(id => strat(id).t).join(' + '))}</span><small>antippen: Was heißt das?</small></button>` +
       (ab(n, 'protokoll') ? `<button type="button" class="zb-tp">📝 Testprotokoll ›<small>${l ? l + (l === 1 ? ' Lauf' : ' Läufe') + ' notiert' : 'nach jedem Test eintragen'}</small></button>` : '') +
       `<button type="button" class="zb-hf" title="Hilfe holen: erst Partner, dann Hinweiskarte, dann Lehrkraft">Hilfe ›<small>${(z.hilfe || []).length ? 'Stufe ' + (Math.max(...z.hilfe.map(h => h.stufe)) + 1) : '3 Stufen'}</small></button>`;
     teilLeiste();
@@ -564,13 +574,13 @@ function karte(o) {
 
   /* ===== Reflexion: Zeile in »Auswerten« (rechte Spalte) und Dialog ===== */
   function aw() {
-    const z = Z(); if (!z.strategie) return;
+    const z = Z(); if (!ids(z).length) return;
     const body = document.querySelector('#aw .side.mot .body'); if (!body) return;
     let r = body.querySelector('.zb-row');
     if (!r) { r = document.createElement('div'); r.className = 'zb-row'; body.appendChild(r); r.addEventListener('click', ev => { if (ev.target.closest('button')) reflexion(); }); }
     const ok = !fehlt(LS(), n).length;
     r.classList.toggle('ok', ok);
-    r.innerHTML = `<img src="${A}strategie.svg" alt=""><span class="tx"><b>Meine Strategie:</b> ${ok ? 'ausgewertet ✓' : 'Hat sie geholfen?'}</span><button type="button">${ok ? 'Ansehen' : 'Auswerten'} ›</button>`;
+    r.innerHTML = `<img src="${A}strategie.svg" alt=""><span class="tx"><b>${ids(z).length > 1 ? 'Meine Strategien' : 'Meine Strategie'}:</b> ${ok ? 'ausgewertet ✓' : ids(z).length > 1 ? 'Haben sie geholfen?' : 'Hat sie geholfen?'}</span><button type="button">${ok ? 'Ansehen' : 'Auswerten'} ›</button>`;
   }
   function check(ok) {
     const f = fehlt(LS(), n); if (!f.length) return ok;
@@ -592,11 +602,12 @@ function karte(o) {
           <div class="zb-grp">${ATTR.map((g, gi) => `<div class="${g.selbst ? 'selbst' : ''}"><h4>${esc(g.g)}${g.selbst ? ' <small>· selbst änderbar</small>' : ''}</h4>${g.t.map((t, i) => { const k = gi * 10 + i; return `<button type="button" data-zat="${k}" class="${a.gruppen.includes(k) ? 'on' : ''}">${esc(t)}</button>`; }).join('')}</div>`).join('')}</div>
           <input type="text" maxlength="140" id="zb_weil" placeholder="Das habe ich mir selbst erarbeitet, weil … (freiwillig)" value="${esc(a.weil || '')}">`;
       }
-      h += `<div class="zb-q">Deine Strategie war: »${esc(strat(z.strategie).t)}«. Was machst du damit bei der nächsten Karte?</div>
+      const gl = ids(z);
+      h += `<div class="zb-q">${gl.length > 1 ? 'Deine Strategien waren' : 'Deine Strategie war'}: ${esc(namen(gl))}. Was machst du damit bei der nächsten Karte?</div>
         ${chips(Object.keys(REG).map(k => ({ k, t: REG[k] })), r.wahl ? [r.wahl] : [], 'data-zrg')}`;
       if (r.wahl === 'anpassen') h += `<input type="text" maxlength="120" id="zb_wie" placeholder="Ich passe sie so an: …" value="${esc(r.wie || '')}">`;
       if (r.wahl === 'tauschen') {
-        const alle = Object.keys(STRATEGIEN).filter(id => id !== z.strategie);
+        const alle = Object.keys(STRATEGIEN).filter(id => !gl.includes(id));
         h += `<div class="zb-q">Gegen welche?</div>${chips(alle.map(id => ({ k: id, t: STRATEGIEN[id].t })), r.neu ? [r.neu] : [], 'data-zng')}`;
       }
       D.in.innerHTML = h;
