@@ -46,26 +46,32 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 
 /* Arbeitsfläche */
 #ed{position:absolute;left:14px;top:70px;width:996px;height:684px;border-radius:8px;overflow:hidden;background:#262a33;box-shadow:0 0 0 2px #1b1e25}
-#evo{position:absolute;left:0;top:0;width:600px;height:540px;cursor:grab;touch-action:none}
+#evo{position:absolute;left:0;top:0;width:600px;height:596px;cursor:grab;touch-action:none}
 #evo:active{cursor:grabbing}
 .hint{position:absolute;left:22px;top:18px;color:#c9d2dd;font:800 15px Nunito,sans-serif;display:flex;align-items:center;gap:8px;pointer-events:none}
 .hint b{color:var(--acc);font-weight:900}
 .hint svg{flex:none}
 
-/* Kartenleiste unten */
+/* Kartenleiste unten: alle Karten nebeneinander, waagerecht wischbar (Balken ausgeblendet, Pfeile am Rand) */
 #strip{position:absolute;left:18px;bottom:18px;width:566px}
-#strip h3{margin:0 0 8px 2px;color:#c9d2dd;font:900 14px Nunito,sans-serif;letter-spacing:.3px}
-#tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.tile{position:relative;display:flex;flex-direction:column;gap:5px;height:104px;padding:8px 8px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent}
-.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#strip h3{margin:0 0 9px 4px;color:#fff;font:900 16px Nunito,sans-serif;letter-spacing:.3px;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 10px rgba(0,0,0,.45)}
+#tilesWrap{position:relative}
+#tiles{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x;padding:6px 2px 14px;margin:-6px -2px -14px}
+#tiles::-webkit-scrollbar{display:none;width:0;height:0}
+.tile{position:relative;flex:0 0 96px;scroll-snap-align:start;display:flex;flex-direction:column;gap:5px;height:104px;padding:8px 8px;border-radius:12px;background:#fffdf6;color:var(--deep);text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.35);border:3px solid transparent;-webkit-user-drag:none}
+.tile:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
 .tile.next{border-color:var(--acc)}
 .tile .row{display:flex;align-items:center;gap:8px}
 .tile .n{width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:900;flex:none}
 .tile .st{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none}
 .tile .st.done{background:#2f9e55}.tile .st.work{background:var(--orange)}
 .tile .lab{font-size:12.5px;font-weight:900;color:#5b6f86}
-.tile.dev{background:#fff7d1}.tile .devtag{font:900 10px Nunito,sans-serif;color:#7a5a00;background:#ffd60a;border-radius:6px;padding:1px 6px;align-self:flex-start}
+.tile.dev{background:#fff7d1}.tile .devtag{position:absolute;left:5px;right:5px;bottom:5px;text-align:center;font:900 9.5px/1.5 Nunito,sans-serif;color:#7a5a00;background:#ffd60a;border-radius:6px;white-space:nowrap}
 .tile .tt{font-size:12.5px;letter-spacing:-.1px;font-weight:900;line-height:1.15}
+.sarr{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;border:0;border-radius:50%;background:var(--acc);color:var(--deep);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.5);z-index:2;transition:opacity .2s}
+.sarr.l{left:-12px}.sarr.r{right:-12px}
+.sarr[hidden]{display:grid;opacity:0;pointer-events:none}
+.sarr:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 /* Schild an Ketten */
 #chains{position:absolute;left:0;top:0;z-index:1;overflow:visible;pointer-events:none}
@@ -139,7 +145,11 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 
     <div id="strip">
       <h3>Deine Lernkarten</h3>
-      <div id="tiles"></div>
+      <div id="tilesWrap">
+        <div id="tiles" aria-label="Alle Lernkarten – zur Seite wischen"></div>
+        <button type="button" class="sarr l" id="tilesL" aria-label="Weiter nach links" hidden><svg width="12" height="14" viewBox="0 0 12 14" style="transform:scaleX(-1)"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button>
+        <button type="button" class="sarr r" id="tilesR" aria-label="Weiter nach rechts" hidden><svg width="12" height="14" viewBox="0 0 12 14"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg></button>
+      </div>
     </div>
 
     <div id="sign">
@@ -221,14 +231,36 @@ function nextCard(){
   return {c:open,mode:Object.keys(LS.cards).length?'naechste':'start'};
 }
 
+/* ---------- Kartenleiste: wischen, Mausrad, Pfeile ---------- */
+const tiles=$('tiles');
+function tilesArrows(){const max=tiles.scrollWidth-tiles.clientWidth;$('tilesL').hidden=tiles.scrollLeft<=4;$('tilesR').hidden=tiles.scrollLeft>=max-4;}
+function tilesToNext(){const t=tiles.querySelector('.tile.next');const prev=tiles.style.scrollBehavior;tiles.style.scrollBehavior='auto';
+  tiles.scrollLeft=t?Math.max(0,t.offsetLeft-tiles.offsetLeft-110):0;tiles.style.scrollBehavior=prev;tilesArrows();}
+const tilesPage=d=>tiles.scrollBy({left:d*(tiles.clientWidth-102),behavior:'smooth'});
+$('tilesL').onclick=()=>tilesPage(-1);
+$('tilesR').onclick=()=>tilesPage(1);
+tiles.addEventListener('scroll',tilesArrows,{passive:true});
+/* Mausrad (Edge am Schulrechner): senkrechtes Drehen schiebt die Leiste seitwärts */
+tiles.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;e.preventDefault();
+  tiles.scrollLeft+=e.deltaY*(e.deltaMode===1?40:1);},{passive:false});
+/* Mit der Maus ziehen wie mit dem Finger; ein Klick bleibt ein Klick */
+{let x0=null,l0=0,moved=false;
+ tiles.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;x0=e.clientX;l0=tiles.scrollLeft;moved=false;});
+ addEventListener('pointermove',e=>{if(x0===null)return;const k=stage.getBoundingClientRect().width/1024||1,dx=(e.clientX-x0)/k;
+   if(!moved&&Math.abs(dx)>6){moved=true;tiles.style.scrollBehavior='auto';tiles.style.scrollSnapType='none';}
+   if(moved)tiles.scrollLeft=l0-dx;});
+ addEventListener('pointerup',()=>{if(x0===null)return;x0=null;tiles.style.scrollBehavior='';tiles.style.scrollSnapType='';});
+ tiles.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);}
+
 function render(msg){
   const nx=nextCard();
   /* Kacheln */
-  $('tiles').innerHTML=CARDS.filter(c=>c.n<=5).map(c=>{const {s,done,work}=cardInfo(c);
+  $('tiles').innerHTML=CARDS.map(c=>{const {s,done,work}=cardInfo(c);
     const icon=done?ICON_DONE:work?ICON_WORK:`<span class="n">${c.n}</span>`;
     const lab=done?'erledigt':work?(s&&s.step?`Schritt ${s.step+1}`:'in Arbeit'):'';
-    return `<a class="tile${c.n===nx.c.n&&nx.mode!=='fertig'?' next':''}" href="${c.url}"><span class="row">${icon}<span class="lab">${lab}</span></span><span class="tt">${c.title}</span></a>`;}).join('')
-    +`<a class="tile dev" href="${CARDS.find(c=>c.n===6).url}"><span class="row"><span class="n">+${CARDS.length-5}</span><span class="lab">6–${CARDS.length}</span></span><span class="tt">Weitere Maps</span><span class="devtag">in Entwicklung</span></a>`;
+    const dev=c.n>5&&!done&&!work;
+    return `<a class="tile${dev?' dev':''}${c.n===nx.c.n&&nx.mode!=='fertig'?' next':''}" href="${c.url}" draggable="false"><span class="row">${icon}<span class="lab">${lab}</span></span><span class="tt">${c.title}</span>${dev?'<span class="devtag">in Entwicklung</span>':''}</a>`;}).join('');
+  tilesToNext();
   /* Start-Knopf */
   $('go').href=nx.c.url;
   $('goTxt').textContent=nx.mode==='start'?"Los geht's!":nx.mode==='weiter'?`Weiter mit Karte ${nx.c.n}`:nx.mode==='naechste'?`Weiter zu Karte ${nx.c.n}`:'Alles geschafft – nochmal ansehen';
