@@ -68,7 +68,7 @@ function karte(n){
   let h=`<h2 class="lp">Vorher: Mein Lernprozess</h2>
   <div class="box"><b>Mein Ziel:</b> ${txt(k.ziel)}
     <div style="margin-top:4px"><b>Sehe ich Teilziele?</b> ${k.teilziele.length?'<ol style="margin:2px 0 0 18px;padding:0">'+k.teilziele.map(t=>`<li>${esc(t.t)}</li>`).join('')+'</ol>':'<span class="empty">keine</span>'}</div>
-    <div style="margin-top:4px"><b>Mein Ziel ist:</b> ${k.kriterien.length?esc(k.kriterien.join(' · ')):'<span class="empty">nicht geprüft</span>'}</div></div>
+    ${k.kriterien.length?`<div style="margin-top:4px"><b>Mein Ziel ist:</b> ${esc(k.kriterien.join(' · '))}</div>`:''}</div>
   <div class="grid" style="margin-top:6px">
     <div class="box"><h2 class="emo" style="margin:0 0 4px">Meine Emotionen</h2><span class="k">So fühle ich mich</span>${lab(D.FACES,v.gefuehl)}<span class="k" style="margin-top:3px">Was mich beschäftigt</span>${list(v.abl)}${v.fokus?`<span class="k" style="margin-top:3px">Ich lenke meine Aufmerksamkeit auf</span>${esc(v.fokus)}`:''}</div>
     <div class="box"><h2 class="mot" style="margin:0 0 4px">Meine Motivation</h2><span class="k">Lust auf die Aufgabe</span>${lab(D.LUST,v.lust)}<span class="k" style="margin-top:3px">Wie schwer wird es?</span>${lab(D.SCHWER,v.schwer)}</div>

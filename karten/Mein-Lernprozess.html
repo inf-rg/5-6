@@ -112,7 +112,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .teil label{display:flex;align-items:center;gap:6px}.teil label span{font:900 14px Nunito,sans-serif;width:16px}
 .teil input{margin-top:3px;padding:4px 8px}
 .teil label .mv{display:flex;flex-direction:column;gap:1px;width:auto;flex:none;margin-top:3px}.teil label .mv button{width:22px;height:14px;padding:0;border:1.5px solid #9aa7b6;border-radius:4px;background:#fff;color:#12355b;font:900 8px Nunito,sans-serif;line-height:1;cursor:pointer}.teil label .mv button:disabled{opacity:.3;cursor:default}
-#ziel{flex:none}.go{flex:none}.check i{font-style:normal}.mid.viel{gap:4px}.mid.viel h2{font-size:24px}.mid.viel .stage1{margin-top:0}.mid.viel .stage1 img{width:40px;height:40px}.mid.viel .stage1 b{font-size:19px}.mid.viel .stage1 small{font-size:12.5px}.mid.viel .teil input{padding:2px 8px;margin-top:2px}.mid.viel .teil label .mv{margin-top:2px}.mid.viel .teil label .mv button{height:12px}.mid.viel .check{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}.mid.viel .check .tl{grid-column:1/-1}.mid.viel .check i{display:none}.mid.viel .check button{padding:1px 0}
+#ziel{flex:none}.go{flex:none}
 .check{display:flex;flex-direction:column;gap:3px}
 .check button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;padding:2px 0;font:600 13.5px/1.2 Nunito,sans-serif;color:#111;cursor:pointer}
 .check .bx{width:22px;height:22px;flex:none;border:2px solid #555;border-radius:5px;display:grid;place-items:center;font:900 14px Nunito,sans-serif;color:#fff;background:#fff}
@@ -161,7 +161,6 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       <textarea id="ziel" rows="2" maxlength="300" placeholder="Mein Ziel: Ich möchte …"></textarea>
       <div class="err" id="eZiel">Schreib dein Ziel auf.</div>
       <div class="teil" id="teil"></div>
-      <div class="check" id="check"></div>
       <div class="cycle" aria-hidden="true">
         <span><img src="../assets/srl/strategie.svg" alt="">Lernstrategie anwenden</span>
         <span><img src="../assets/srl/ueberpruefen.svg" alt="">Überprüfen</span>
@@ -189,6 +188,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 <script src="../assets/js/lernstand.js"></script>
 <script src="../assets/js/srl-daten.js"></script>
 <script src="../assets/js/concept-map.js"></script>
+<script src="../assets/js/zib.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -220,7 +220,6 @@ const NEUTRAL=[8];
 /* Negativ nur, was schon VOR dem Arbeiten zutrifft (0 und 2 entstehen erst beim Arbeiten und werden nicht mehr angeboten) */
 const EMOGRP=[['neg','Negativ',[1,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
 const emoKind=i=>POSITIV.includes(i)?'pos':NEUTRAL.includes(i)?'neu':'neg';
-const KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
 const LUST=['gar keine','wenig','geht so','Lust','große Lust'];
 const SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
 const MOTQ={uninteressant:'Wie fühle ich mich, wenn ich die Aufgabe erfolgreich erledigt habe?',schwer:'Kann ich die Aufgabe in Teilaufgaben zerlegen?'};
@@ -268,8 +267,7 @@ function render(){
   $('motQ').innerHTML=mq;
   $('ziel').value=z.text;
   {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,teilN));teilN=n;
-  $('teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"><span class="mv"><button type="button" data-mv="-1" data-i="${i}" aria-label="Teilziel ${i+1} nach oben" title="nach oben"${i?'':' disabled'}>▲</button><button type="button" data-mv="1" data-i="${i}" aria-label="Teilziel ${i+1} nach unten" title="nach unten"${i<n-1?'':' disabled'}>▼</button></span></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');$('teil').parentNode.classList.toggle('viel',n>=2);}
-  $('check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" title="${t}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b><i> – ${t}</i></span></button>`).join('');
+  $('teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"><span class="mv"><button type="button" data-mv="-1" data-i="${i}" aria-label="Teilziel ${i+1} nach oben" title="nach oben"${i?'':' disabled'}>▲</button><button type="button" data-mv="1" data-i="${i}" aria-label="Teilziel ${i+1} nach unten" title="nach unten"${i<n-1?'':' disabled'}>▼</button></span></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
   const c=mapCards().find(x=>x.n===task);$('goBtn').textContent=`Ziel gesetzt – los geht's mit Karte ${task} ›`;
 }
 /* ---------- Eingaben ---------- */
@@ -288,7 +286,6 @@ $('ed').addEventListener('click',ev=>{const d=D();let b;
   if(b=ev.target.closest('#ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
     if(j<0){const kd=emoKind(i);for(let k=a.length-1;k>=0;k--)if(emoKind(a[k])!==kd)a.splice(k,1);a.push(i);if(kd==='neg')tipOpen=true;}else{a.splice(j,1);if(!a.some(x=>emoKind(x)==='neg'))tipOpen=false;}store();render();return;}
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;store();render();return;}
-  if(b=ev.target.closest('#check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();store();render();return;}
   if(ev.target.closest('#goBtn')){if(d.ziel.text.trim().length<5){$('eZiel').classList.add('on');$('ziel').focus();return;}
     d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();store();const c=CARDS.find(x=>x.n===task);if(c)location.href=c.url;}});
 $('task').onchange=e=>{task=+e.target.value;render();};
@@ -309,6 +306,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#cards'))toggleCards
 function fit(){const k=Math.min(innerWidth/1024,innerHeight/768)*0.98;stage.style.transform=`scale(${k})`;}
 /* Concept Map (assets/js/concept-map.js): Welche Begriffe brauche ich für die gewählte Map? */
 if(window.CM){CM.css();const cmO={ls:()=>LS,n:()=>task,save:store,rerender:()=>render(),root:''};const r0=render;render=function(){r0();CM.zyklusKnopf(cmO);};}
+/* eigene Begriffe bei den Emotionen (assets/js/zib.js) */
+if(window.ZB&&ZB.eigeneEmo){const r0=render;render=function(){r0();ZB.eigeneEmo($('ablenkung'),D().emotionen,store);};}
 addEventListener('resize',fit);fit();render();
 }
 </script>

@@ -167,7 +167,7 @@ function auszug(LS, n) {
     strategien: ids(z).map(id => strat(id).t), strategie: ids(z).map(id => strat(id).t).join(', '),
     vorschlag: arr(z.vorschlag).filter(id => strat(id)).map(id => strat(id).t).join(', '),
     wenn: Object.keys(z.wenn || {}).filter(k => voll(z.wenn[k])).map(k => ({ wenn: risks[k] || '', dann: z.wenn[k].trim() })),
-    wozu: (z.wozu || []).map(k => WOZU[k]).filter(Boolean),
+    wozu: (z.wozu || []).map(k => WOZU[k]).filter(Boolean).concat(z.wozuEigen || []),
     laeufe: (z.laeufe || []).map((x, i) => ({ nr: i + 1, erg: (ERG[x.erg] || {}).t || '', aendere: (x.aendere || []).map(k => (AENDERE[k] || {}).t).filter(Boolean), text: x.text || '' })),
     statistik: st,
     halbzeit: z.halbzeit ? { wert: HALBZEIT[z.halbzeit.wert] || '', tun: HALBZEIT_TUN[z.halbzeit.tun] || '' } : null,
@@ -186,6 +186,15 @@ const CSS = `
 .zb>b{display:block;font:900 15px Nunito,sans-serif;color:#12355b}
 .zb small{display:block;font:700 12.5px/1.3 Nunito,sans-serif;color:#5b6f86}
 .zb-alle{float:right;font:800 12.5px Nunito,sans-serif;color:#2f6fb3;text-decoration:underline}
+.zb-eig{border:2px solid #12355b!important;background:#12355b!important;color:#fff!important;border-radius:14px;padding:2px 8px;font:800 12.5px Nunito,sans-serif;cursor:pointer}
+.zb-eig i{font-style:normal;opacity:.75;margin-left:2px}
+.zb-eig.neg{background:#c0392b!important;border-color:#c0392b!important}.zb-eig.pos{background:#2f9e55!important;border-color:#2f9e55!important}.zb-eig.neu{background:#2f6fb3!important;border-color:#2f6fb3!important}
+.zb-een{display:flex;flex-wrap:nowrap;align-items:center;gap:4px;margin-top:3px;width:100%}
+.zb-een .zb-eo{border:1.5px dashed #9aa7b6;background:#fff;border-radius:7px;padding:2px 9px;font:800 12.5px Nunito,sans-serif;color:#12355b;cursor:pointer}
+.zb-een input{flex:1 1 auto;min-width:0;border:1.5px solid #9aa7b6;border-radius:7px;padding:3px 7px;font:600 13px Nunito,sans-serif;-webkit-user-select:text;user-select:text}
+.zb-ef{display:flex;gap:3px;flex:none}.zb-ef button{border:0;border-radius:7px;color:#fff;font:800 12px Nunito,sans-serif;padding:4px 7px;cursor:pointer}
+.zb-ef .f-neg{background:#c0392b}.zb-ef .f-pos{background:#2f9e55}.zb-ef .f-neu{background:#2f6fb3}.zb-ef .f-ok{background:#12355b}
+.zb-een .zb-ex{border:0;background:none;font:900 18px Nunito,sans-serif;color:#5b6f86;cursor:pointer;padding:0 2px}
 .zb-vs{font:800 12.5px/1.3 Nunito,sans-serif;color:#1d4d3a;background:#e8f3ee;border-radius:8px;padding:3px 7px;margin:4px 0}
 .zb-str{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}
 .zb-str button{text-align:left;border:2px solid #12355b;border-radius:10px;background:#fff;padding:4px 8px;font:800 13px/1.2 Nunito,sans-serif;color:#12355b;cursor:pointer;min-height:40px}
@@ -297,6 +306,45 @@ const CSS = `
 `;
 function css() { if ($('zbCss')) return; const s = document.createElement('style'); s.id = 'zbCss'; s.textContent = CSS; document.head.appendChild(s); }
 const chips = (list, sel, attr) => `<div class="zb-chips">${list.map(x => `<button type="button" ${attr}="${x.k}" class="${sel.includes(x.k) ? 'on' : ''}">${esc(x.t)}</button>`).join('')}</div>`;
+
+/* ---------- Eigene Begriffe (Emotionen in »Mein Lernprozess«, »Wo gibt es so etwas wirklich?«) ----------
+   Ein eigener Begriff ist gewählt, solange er da ist; Antippen entfernt ihn.
+   Emotionen: emotionen.eigene = [{ t, f: 'neg'|'pos'|'neu' }] (rot, grün, blau), erscheinen in der passenden Gruppe. */
+const FARBEN = [['neg', 'rot'], ['pos', 'grün'], ['neu', 'blau']];
+function eigenZeile(offen, ph, farben) {
+  return offen
+    ? `<input type="text" maxlength="40" placeholder="${ph}"><span class="zb-ef">${farben ? FARBEN.map(([k, t]) => `<button type="button" data-zef="${k}" class="f-${k}">${t}</button>`).join('') : '<button type="button" data-zef="ok" class="f-ok">OK</button>'}</span><button type="button" class="zb-ex" data-zex aria-label="Abbrechen">×</button>`
+    : `<button type="button" class="zb-eo" data-zeo>+ eigener Begriff</button>`;
+}
+/* Klicks und Enter in einer Eigen-Zeile; ziel() liefert die Liste, neu(text, farbe) legt an */
+function eigenEreignisse(box, o) {
+  if (box._zbE) { box._zbE = o; return; }
+  box._zbE = o;
+  box.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-zee],[data-zeo],[data-zex],[data-zef]'); if (!b || !box.contains(b)) return;
+    ev.stopPropagation(); const O = box._zbE;
+    if (b.dataset.zee !== undefined) { O.liste().splice(+b.dataset.zee, 1); O.save(); O.zeichne(); return; }
+    if (b.dataset.zeo !== undefined) { box._zbOffen = true; O.zeichne(); const i = box.querySelector('.zb-een input'); if (i) i.focus(); return; }
+    if (b.dataset.zex !== undefined) { box._zbOffen = false; O.zeichne(); return; }
+    const inp = box.querySelector('.zb-een input'), t = inp ? inp.value.trim() : '';
+    if (!t) { if (inp) inp.focus(); return; }
+    O.liste().push(O.neu(t, b.dataset.zef)); box._zbOffen = false; O.save(); O.zeichne();
+  });
+  box.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.closest('.zb-een input')) { ev.preventDefault(); const k = box.querySelector('.zb-een [data-zef]'); if (k && !box._zbE.farben) k.click(); } });
+  box.addEventListener('input', ev => { if (ev.target.closest('.zb-een')) ev.stopPropagation(); }, true);
+}
+function eigeneEmo(box, e, save) {
+  if (!box || !e) return; css(); e.eigene = e.eigene || [];
+  const zeichne = () => {
+    box.querySelectorAll('.zb-ee').forEach(x => x.remove());
+    e.eigene.forEach((x, i) => { const g = box.querySelector('.egrp.' + x.f) || box.querySelector('.egrp.neu') || box; const b = document.createElement('button');
+      b.type = 'button'; b.className = 'zb-ee zb-eig on ' + x.f; b.dataset.zee = i; b.title = 'Antippen zum Entfernen'; b.innerHTML = esc(x.t) + ' <i>×</i>'; g.appendChild(b); });
+    const z = document.createElement('div'); z.className = 'zb-ee zb-een'; z.innerHTML = eigenZeile(box._zbOffen, 'Mein Gefühl …', true); box.appendChild(z);
+  };
+  eigenEreignisse(box, { liste: () => e.eigene, neu: (t, f) => ({ t, f: FARBEN.some(x => x[0] === f) ? f : 'neu' }), save, zeichne, farben: true });
+  zeichne();
+}
+const eigeneText = e => ((e && e.eigene) || []).map(x => x.t);
 
 /* ---------- Dialog-Grundgerüst ---------- */
 function dialog(o) {
@@ -428,7 +476,18 @@ function karte(o) {
     let w = body.querySelector('.zb-wozu');
     if (!w) { w = document.createElement('div'); w.className = 'zb-wozu'; body.insertBefore(w, $('lp_motQ')); }
     const z = Z();
-    w.innerHTML = `<div class="q">Wo gibt es so etwas wirklich?</div>${chips(WOZU.map((t, k) => ({ t, k })), z.wozu, 'data-zwz')}`;
+    z.wozuEigen = z.wozuEigen || [];
+    const zeichne = () => {
+      w.innerHTML = `<div class="q">Wo gibt es so etwas wirklich?</div>${chips(WOZU.map((t, k) => ({ t, k })), z.wozu, 'data-zwz')}`;
+      const c = w.querySelector('.zb-chips');
+      c.insertAdjacentHTML('beforeend', z.wozuEigen.map((t, i) => `<button type="button" class="zb-eig on" data-zee="${i}" title="Antippen zum Entfernen">${esc(t)} <i>×</i></button>`).join('') +
+        `<div class="zb-een">${eigenZeile(w._zbOffen, 'Wo noch? …', false)}</div>`);
+    };
+    eigenEreignisse(w, { liste: () => Z().wozuEigen, neu: t => t, save, zeichne, farben: false });
+    zeichne();
+    /* eigene Emotionen links */
+    const lpd = (LS().srl.cards[n] || {}).emotionen;
+    if (lpd) eigeneEmo($('lp_ablenkung'), lpd, save);
   }
   function lpKlick(ev) {
     const b = ev.target.closest('[data-zwz]'); if (!b) return;
@@ -637,5 +696,5 @@ function karte(o) {
   return { plan, planCheck, lp, test, aw, check, rand };
 }
 
-root.ZB = { SEIT, bekannt, karte, tagebuch, tagebuchZeilen, TB_ANTWORT, daten, lesen, auszug, statistik, fehlt, vorschlag, feedback, STRATEGIEN, JE_KARTE, AB, HILFE, HINWEIS };
+root.ZB = { eigeneEmo, eigeneText, SEIT, bekannt, karte, tagebuch, tagebuchZeilen, TB_ANTWORT, daten, lesen, auszug, statistik, fehlt, vorschlag, feedback, STRATEGIEN, JE_KARTE, AB, HILFE, HINWEIS };
 })(window);

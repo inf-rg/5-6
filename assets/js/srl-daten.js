@@ -297,7 +297,7 @@
       return {
         n, title: this.title(n), done: !!c.done,
         ziel: (z.text || '').trim(), teilziele: tz, kriterien: (z.kriterien || []).map(i => this.KRIT[i]).filter(Boolean),
-        vorher: { gefuehl: e.gefuehl || 0, lust: e.lust || 0, schwer: e.schwierigkeit || 0, abl: (em.ablenkung || []).map(i => this.ABL[i]).filter(Boolean), fokus: em.fokus || '' },
+        vorher: { gefuehl: e.gefuehl || 0, lust: e.lust || 0, schwer: e.schwierigkeit || 0, abl: (em.ablenkung || []).map(i => this.ABL[i]).filter(Boolean).concat((em.eigene || []).map(x => x.t)), fokus: em.fokus || '' },
         plan: { material: (p.material || []).map(i => matList[i]).filter(Boolean), minuten: p.minuten || 0, risiken: (p.risiken || []).map(i => pl.risks[i]).filter(Boolean), gegen: p.gegenmittel || '', fertig: !!p.fertig },
         aw: {
           fertig: !!a.fertig, am: a.fertigAm || null, erg: a.ergebnis || {}, gefuehl: a.gefuehl || 0, sterne: a.sterne || 0, schwer: a.schwierigkeit || 0,

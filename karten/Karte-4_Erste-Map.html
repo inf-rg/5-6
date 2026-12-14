@@ -213,7 +213,7 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 #lp .teil label span{font:900 14px Nunito,sans-serif;width:16px}
 #lp .teil input{margin-top:3px;padding:4px 8px}
 #lp .teil label .mv{display:flex;flex-direction:column;gap:1px;width:auto;flex:none;margin-top:3px}#lp .teil label .mv button{width:22px;height:14px;padding:0;border:1.5px solid #9aa7b6;border-radius:4px;background:#fff;color:#12355b;font:900 8px Nunito,sans-serif;line-height:1;cursor:pointer}#lp .teil label .mv button:disabled{opacity:.3;cursor:default}
-#lp #lp_ziel{flex:none}#lp .go{flex:none}#lp .check i{font-style:normal}#lp .mid.viel{gap:4px}#lp .mid.viel h2{font-size:24px}#lp .mid.viel .stage1{margin-top:0}#lp .mid.viel .stage1 img{width:40px;height:40px}#lp .mid.viel .stage1 b{font-size:19px}#lp .mid.viel .stage1 small{font-size:12.5px}#lp .mid.viel .teil input{padding:2px 8px;margin-top:2px}#lp .mid.viel .teil label .mv{margin-top:2px}#lp .mid.viel .teil label .mv button{height:12px}#lp .mid.viel .check{display:grid;grid-template-columns:1fr 1fr;gap:2px 8px}#lp .mid.viel .check .tl{grid-column:1/-1}#lp .mid.viel .check i{display:none}#lp .mid.viel .check button{padding:1px 0}
+#lp #lp_ziel{flex:none}#lp .go{flex:none}
 #lp .check{display:flex;flex-direction:column;gap:3px}
 #lp .teil{max-height:200px;overflow-y:auto;overscroll-behavior:contain;flex:none}
 #lp .mid .go{flex:none}
@@ -431,7 +431,6 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
       <textarea id="lp_ziel" rows="2" maxlength="300" placeholder="Mein Ziel: Ich möchte …"></textarea>
       <div class="err" id="lp_eZiel">Schreib dein Ziel auf.</div>
       <div class="teil" id="lp_teil"></div>
-      <div class="check" id="lp_check"></div>
       <div class="cycle" aria-hidden="true">
         <span><img src="../assets/srl/strategie.svg" alt="">Lernstrategie anwenden</span>
         <span><img src="../assets/srl/ueberpruefen.svg" alt="">Überprüfen</span>
@@ -602,7 +601,6 @@ const lp_NEUTRAL=[8];
 /* Negativ nur, was schon VOR dem Arbeiten zutrifft (0 und 2 entstehen erst beim Arbeiten und werden nicht mehr angeboten) */
 const lp_EMOGRP=[['neg','Negativ',[1,3,4]],['pos','Positiv',[5,6,7]],['neu','Neutral',[8]]];
 const lp_emoKind=i=>LP_POS.includes(i)?'pos':lp_NEUTRAL.includes(i)?'neu':'neg';
-const LP_KRIT=[['individuell','Es ist mein eigenes Ziel.'],['in Teilziele einteilbar','Ich habe es in Teilziele zerlegt.'],['realistisch','Ich kann es in dieser Stunde schaffen.'],['nicht zu leicht','Es ist eine kleine Herausforderung.']];
 const LP_LUST=['gar keine','wenig','geht so','Lust','große Lust'];
 const LP_SCHWER=['sehr leicht','leicht','mittel','schwer','sehr schwer'];
 const LP_MOTQ={uninteressant:'Wie fühle ich mich, wenn ich die Aufgabe erfolgreich erledigt habe?',schwer:'Kann ich die Aufgabe in Teilaufgaben zerlegen?'};
@@ -639,8 +637,7 @@ function lpRender(){
   $('lp_motQ').innerHTML=mq;
   $('lp_ziel').value=z.text;
   {let last=0;z.teilziele.forEach((x,i)=>{if(x&&x.trim())last=i+1;});const n=Math.min(TEIL_MAX,Math.max(1,last,lp_teilN));lp_teilN=n;
-  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"><span class="mv"><button type="button" data-mv="-1" data-i="${i}" aria-label="Teilziel ${i+1} nach oben" title="nach oben"${i?'':' disabled'}>▲</button><button type="button" data-mv="1" data-i="${i}" aria-label="Teilziel ${i+1} nach unten" title="nach unten"${i<n-1?'':' disabled'}>▼</button></span></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');$('lp_teil').parentNode.classList.toggle('viel',n>=2);}
-  $('lp_check').innerHTML='<div class="tl">Ist mein Ziel gut?</div>'+LP_KRIT.map(([k,t],i)=>`<button type="button" data-c="${i}" title="${t}" class="${z.kriterien.includes(i)?'on':''}"><span class="bx">${z.kriterien.includes(i)?'✓':''}</span><span><b>${k}</b><i> – ${t}</i></span></button>`).join('');
+  $('lp_teil').innerHTML='<div class="tl">Sehe ich Teilziele?</div>'+Array.from({length:n},(_,i)=>`<label><span>${i+1}.</span><input type="text" data-t="${i}" maxlength="120" value="${esc(z.teilziele[i]||'')}" placeholder="${i?'Nächstes Teilziel …':'Mein erstes Teilziel …'}"><span class="mv"><button type="button" data-mv="-1" data-i="${i}" aria-label="Teilziel ${i+1} nach oben" title="nach oben"${i?'':' disabled'}>▲</button><button type="button" data-mv="1" data-i="${i}" aria-label="Teilziel ${i+1} nach unten" title="nach unten"${i<n-1?'':' disabled'}>▼</button></span></label>`).join('')+(n<TEIL_MAX?'<button type="button" class="tplus" aria-label="Weiteres Teilziel">+ weiteres Teilziel</button>':'');}
 }
 /* ---------- Eingaben ---------- */
 $('lp').addEventListener('input',ev=>{const t=ev.target,d=LPD();
@@ -658,7 +655,6 @@ $('lp').addEventListener('click',ev=>{const d=LPD();let b;
   if(b=ev.target.closest('#lp_ablenkung button')){const a=d.emotionen.ablenkung,i=+b.dataset.i,j=a.indexOf(i);
     if(j<0){const kd=lp_emoKind(i);for(let k=a.length-1;k>=0;k--)if(lp_emoKind(a[k])!==kd)a.splice(k,1);a.push(i);if(kd==='neg')lp_tipOpen=true;}else{a.splice(j,1);if(!a.some(x=>lp_emoKind(x)==='neg'))lp_tipOpen=false;}lpStore();lpRender();return;}
   if(b=ev.target.closest('.scale button')){d.einschaetzung[b.dataset.k]=+b.dataset.v;lpStore();lpRender();return;}
-  if(b=ev.target.closest('#lp_check button')){const a=d.ziel.kriterien,i=+b.dataset.c,j=a.indexOf(i);if(j<0)a.push(i);else a.splice(j,1);a.sort();lpStore();lpRender();return;}
   if(ev.target.closest('#lp_goBtn')){if(d.ziel.text.trim().length<5){$('lp_eZiel').classList.add('on');$('lp_ziel').focus();return;}
     d.ziel.gesetztAm=d.ziel.gesetztAm||new Date().toISOString();lpStore();if(STEPS[step].lp)go(step+1);}});
 
