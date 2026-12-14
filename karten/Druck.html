@@ -121,7 +121,7 @@ function zbGesamt(){
   let h='';
   if(t&&(t.ausprobieren.length||t.karte4||t.gespraech))h+=`<h2 class="ges">Strategietraining</h2><div class="grid">
     <div class="box"><span class="k">Will ich ausprobieren</span>${list((t.ausprobieren||[]).map(k=>(S[k]||{}).t).filter(Boolean))}</div>
-    <div class="box"><span class="k">Für Karte 4 gewählt</span>${txt(t.karte4&&S[t.karte4]?S[t.karte4].t:'')}${t.gespraech?`<span class="k" style="margin-top:3px">Aus dem Klassengespräch</span>${esc(t.gespraech)}`:''}</div></div>`;
+    <div class="box"><span class="k">Für Karte 4 gewählt</span>${txt(t.karte4&&S[t.karte4]?S[t.karte4].t:'')}${t.gespraech?`<span class="k" style="margin-top:3px">Aus dem Team- oder Klassengespräch</span>${esc(t.gespraech)}`:''}</div></div>`;
   if(Z.length)h+=`<h2 class="ges">Mein Lerntagebuch</h2><table class="tb"><tr><th>Map</th><th>Ziel</th><th>Strategie</th><th>Läufe</th><th>Zeit (min)</th><th>Erkenntnis</th></tr>`+
     Z.map(x=>`<tr><td>${x.n}</td><td>${esc(x.ziel||'–')}${x.erg?` (${ERG[x.erg]})`:''}</td><td>${esc(x.strategie||'–')}${x.regulation?` → ${esc(x.regulation)}`:''}</td><td>${x.laeufe?(x.okBei?x.okBei+' von '+x.laeufe:x.laeufe):'–'}${x.hilfe?` · Hilfe ${x.hilfe}×`:''}</td><td>${x.plan?x.plan+' → '+(x.gebraucht||'…'):'–'}</td><td>${esc(x.erkenntnis||'–')}</td></tr>`).join('')+`</table>`+
     (g.antwort?`<div class="box" style="margin-top:6px"><span class="k">Lerne ich jetzt erfolgreicher als früher?</span>${esc(ZB.TB_ANTWORT[g.antwort]||g.antwort)}${g.woran?' – '+esc(g.woran):''}</div>`:'');
