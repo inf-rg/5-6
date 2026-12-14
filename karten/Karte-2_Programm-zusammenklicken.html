@@ -1163,14 +1163,7 @@ function renderCards(msg){
    +'<button type="button" id="lsReset" class="lsreset">Neu beginnen</button>'+LSX.footer('../');
 }
 function lsSave(){LS.saved=new Date().toISOString();lsTouch();
-  const d=new Date(),f=`ozobot-lernstand-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  const json=JSON.stringify(LS,null,2);
-  if(lsDl){lsDl.save({filename:f,data:json}).then(()=>renderCards('Gespeichert als '+f)).catch(()=>renderCards('Speichern wurde abgebrochen.'));return;}
-  const blob=new Blob([json],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=f;a.onclick=e=>e.stopPropagation();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  renderCards('Gespeichert als '+f);}
-/* in der Claude-Vorschau: Speichern über die Download-Funktion des Viewers; sonst normaler Download */
-let lsDl=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{lsDl=x;}).catch(()=>{});}catch(e){}
+  renderCards(LSX.saveFile(LS));}
 function lsApply(){const c=LS.cards[THIS];if(c&&c.step){const d=c.data||{};if(!STEPS[c.step]){go(0,false);return;}go(c.step,!!STEPS[c.step].task);restoreCard(d);lsTouch();}else go(0,false);}
 async function lsLoadFile(file){
   try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;

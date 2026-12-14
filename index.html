@@ -226,10 +226,7 @@ function render(msg){
 /* Speichern / Laden / Zurücksetzen – gleiches Dateiformat wie in den Lernkarten */
 function lsSave(){
   LS.saved=new Date().toISOString();store();
-  const d=new Date(),f=`ozobot-lernstand-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  const blob=new Blob([JSON.stringify(LS,null,2)],{type:'application/json'}),a=document.createElement('a');
-  a.href=URL.createObjectURL(blob);a.download=f;a.onclick=e=>e.stopPropagation();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
-  render('Gespeichert als '+f);
+  render(LSX.saveFile(LS));
 }
 async function lsLoadFile(file){
   try{const o=JSON.parse(await file.text());if(!o||o.app!=='ozobot-lernkarten'||!o.cards)throw 0;

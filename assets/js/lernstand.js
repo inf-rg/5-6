@@ -55,6 +55,41 @@
     LSX.off = true; clearAll();
     location.replace((home || 'index.html') + '?abgemeldet');
   }
+
+  /* Lernstand als normale Datei herunterladen – auf jedem Gerät gleich (Edge, Safari/iPad, Handy).
+     Kein Speichern-Dialog des Browsers (kein File System Access), kein Teilen-Menü, kein Server:
+     Die Datei entsteht im Browser (Blob) und landet im Download-Ordner bzw. auf dem iPad in
+     Dateien › Downloads. Safari fragt beim ersten Mal, ob die Seite Dateien laden darf → „Laden“. */
+  function fileName() {
+    var d = new Date(), z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return 'ozobot-lernstand-' + d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate()) + '.json';
+  }
+  function download(name, text, mime) {
+    /* octet-stream: Safari bietet sonst „Anzeigen“ an und öffnet die JSON-Datei als Text */
+    var blob = new Blob([text], { type: mime || 'application/octet-stream' });
+    if (window.navigator && window.navigator.msSaveOrOpenBlob) { window.navigator.msSaveOrOpenBlob(blob, name); return; }
+    var a = document.createElement('a');
+    if (!('download' in a)) {
+      /* sehr altes iOS (< 13) ohne download-Attribut: Datei in neuem Tab öffnen, dort Teilen › In Dateien sichern */
+      var r = new FileReader();
+      r.onload = function () { if (!window.open(r.result, '_blank')) location.href = r.result; };
+      r.readAsDataURL(blob);
+      return;
+    }
+    var url = URL.createObjectURL(blob);
+    a.href = url; a.download = name; a.rel = 'noopener'; a.style.display = 'none';
+    a.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.body.appendChild(a); a.click();
+    /* nicht zu früh freigeben – iOS-Safari liest die Datei erst nach der Rückfrage */
+    setTimeout(function () { try { a.remove(); } catch (e) {} URL.revokeObjectURL(url); }, 60000);
+  }
+  /* Gibt die Meldung für das Menü zurück */
+  function saveFile(ls) {
+    var f = fileName();
+    download(f, JSON.stringify(ls, null, 2));
+    return 'Gespeichert als ' + f + ' (Download-Ordner, auf dem iPad: Dateien › Downloads).';
+  }
   window.LSX = { KEY: KEY, TEMPO: TEMPO, PREFIX: P, clearAll: clearAll, footer: footer, logout: logout, off: false,
+    fileName: fileName, download: download, saveFile: saveFile,
     disarm: function () { armed = false; clearTimeout(timer); } };
 })();
