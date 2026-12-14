@@ -89,7 +89,9 @@ body{font:16px/1.45 Nunito,system-ui,-apple-system,Segoe UI,sans-serif;color:var
 .evo-pick select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .evo-pick small{display:block;margin-top:6px;font-size:13.5px;line-height:1.35;font-weight:700;color:#5b6f86}
 
-.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:12px;background:var(--orange);color:#fff;text-decoration:none;font:900 21px Nunito,sans-serif;box-shadow:0 4px 0 #c45f0c}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:6px 18px;text-align:center;line-height:1.15;border-radius:12px;background:var(--orange);color:#fff;text-decoration:none;font:900 21px Nunito,sans-serif;box-shadow:0 4px 0 #c45f0c}
+.go.long{font-size:18px}
+.go svg{flex:none}
 .go:active{transform:translateY(2px);box-shadow:0 2px 0 #c45f0c}
 .go:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .more{margin-top:8px;align-self:center;border:0;background:none;color:var(--deep);font:800 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
@@ -263,6 +265,7 @@ function render(msg){
   tilesToNext();
   /* Start-Knopf */
   $('go').href=nx.c.url;
+  $('go').classList.toggle('long',nx.mode==='fertig');
   $('goTxt').textContent=nx.mode==='start'?"Los geht's!":nx.mode==='weiter'?`Weiter mit Karte ${nx.c.n}`:nx.mode==='naechste'?`Weiter zu Karte ${nx.c.n}`:'Alles geschafft – nochmal ansehen';
   /* Menü */
   $('cards').innerHTML='<h3>OzoBlockly-Lernkarten</h3>'
