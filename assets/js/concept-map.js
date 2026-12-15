@@ -18,6 +18,9 @@
 (function (root) {
 'use strict';
 const W = 720, H = 540, MITTE = 'programm';
+/* Zeichenfläche (Welt) größer als der Startausschnitt: rundherum je eine halbe Breite/Höhe Platz, erreichbar über den Zoom */
+const WX0 = -W / 2, WY0 = -H / 2, WW = 2 * W, WH = 2 * H;
+const ZOOM_MIN_B = W * 0.4, ZOOM_MAX_B = WW;      /* kleinster und größter Ausschnitt (Breite) */
 let EIG = {};                                   /* eigene Begriffe und offene Fragen des geladenen Lernstands */
 const eigen = id => /^e_/.test(id) ? EIG[id] || null : null;
 const $ = id => document.getElementById(id);
@@ -84,13 +87,13 @@ function randpunkt(a, b) {           /* Punkt auf dem Rand von Knoten b auf der 
   const s = Math.min(dx ? hw / Math.abs(dx) : 1e9, dy ? hh / Math.abs(dy) : 1e9);
   return { x: b.x - dx * s, y: b.y - dy * s };
 }
-/* o: { bis, markiert:[ids], neu:[ids], sel, selKante, nurSvg } */
+/* o: { bis, markiert:[ids], neu:[ids], sel, selKante, nurSvg, view:{x,y,w,h} (Zoom-Ausschnitt), fit } */
 function svg(LS, o) {
   const c = daten(LS), bis = o.bis || 12;
   const ok = new Set(begriffe(bis).map(b => b.id).concat(Object.keys(c.eigene || {})));
   const K = {};
   Object.keys(c.knoten).filter(id => ok.has(id)).forEach(id => { K[id] = { x: c.knoten[id].x, y: c.knoten[id].y, w: bw(id), h: bh(id) }; });
-  let vb = `0 0 ${W} ${H}`;
+  let vb = o.view ? `${o.view.x.toFixed(1)} ${o.view.y.toFixed(1)} ${o.view.w.toFixed(1)} ${o.view.h.toFixed(1)}` : `0 0 ${W} ${H}`;
   if (o.fit && Object.keys(K).length) {    /* Druck: Ausschnitt auf die Begriffe zuschneiden */
     const v = Object.values(K), x0 = Math.min(...v.map(k => k.x - k.w / 2)) - 16, x1 = Math.max(...v.map(k => k.x + k.w / 2)) + 16;
     const y0 = Math.min(...v.map(k => k.y - k.h / 2)) - 16, y1 = Math.max(...v.map(k => k.y + k.h / 2)) + 16;
@@ -166,6 +169,10 @@ const CSS = `
 .cm-flaeche{position:relative;background:#fbfcfe;touch-action:none;overflow:hidden}
 .cm-flaeche .cm-svg{width:100%;height:100%;display:block;touch-action:none;-webkit-user-select:none;user-select:none}
 .cm-knoten,.cm-kante{cursor:pointer}
+.cm-zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:5px;z-index:2}
+.cm-zoom button{width:40px;height:40px;border:2px solid #12355b;border-radius:10px;background:rgba(255,255,255,.92);color:#12355b;font:900 20px/1 Nunito,sans-serif;cursor:pointer;padding:0;display:grid;place-items:center}
+.cm-zoom button.fit{font-size:11px;font-weight:900;line-height:1.05}
+.cm-zoom .pz{font:800 11px Nunito,sans-serif;color:#5b6f86;text-align:center;background:rgba(255,255,255,.85);border-radius:6px}
 .cm-ablage .blockinfo{border:2px solid #12355b;border-radius:10px;background:#eef3f8;padding:6px 8px;margin-bottom:8px;font:700 12.5px/1.3 Nunito,sans-serif;color:#33465c}
 .cm-ablage .blockinfo b{display:block;color:#12355b;font-size:13.5px}
 .cm-ablage .blockinfo small{display:block;font-size:11.5px;color:#5b6f86}
@@ -236,7 +243,7 @@ function open(opts) {
   const markiert = () => modus === 'vorwissen' ? kartenDaten(LS(), n).brauche : [];
   function freierPlatz(neuId) {      /* freier Platz im Raster, möglichst nah an »Programm« */
     const c = daten(LS()), m = c.knoten[MITTE], ids = Object.keys(c.knoten), slots = [];
-    for (let x = 90; x <= W - 90; x += 135) for (let y = 40; y <= H - 40; y += 66) slots.push({ x, y });
+    for (let x = WX0 + 90; x <= WX0 + WW - 90; x += 135) for (let y = WY0 + 40; y <= WY0 + WH - 40; y += 66) slots.push({ x, y });
     const stoesst = (p, id) => Math.abs(c.knoten[id].x - p.x) < (bw(id) + bw(neuId)) / 2 + 14 && Math.abs(c.knoten[id].y - p.y) < (bh(id) + bh(neuId)) / 2 + 12;
     /* Startplatz nach Ast: Bewegung oben links, Ausgabe oben rechts, Steuerung unten rechts, Fehler finden unten links */
     const ANKER = { bewegung: [-1, -1], ausgabe: [1, -1], steuerung: [1, 1], fehler: [-1, 1] };
@@ -244,6 +251,41 @@ function open(opts) {
     const z = ak ? { x: m.x + ak[0] * 170, y: m.y + ak[1] * 130 } : m;
     slots.sort((p, q) => Math.hypot(p.x - z.x, (p.y - z.y) * 1.6) - Math.hypot(q.x - z.x, (q.y - z.y) * 1.6));
     return slots.find(p => !ids.some(id => stoesst(p, id))) || slots.reduce((best, p) => { const n = ids.filter(id => stoesst(p, id)).length; return !best || n < best.n ? { x: p.x, y: p.y, n } : best; }, null);
+  }
+  /* ----- Zoom: Ausschnitt der Zeichenfläche (Knöpfe + − Alles, Zwei-Finger-Zoom, Mausrad, leere Fläche ziehen) ----- */
+  let view = null, pan = null;
+  const zeiger = new Map();
+  function einpassen(nurWennNoetig) {
+    const c = daten(LS()), ok = new Set(begriffe(bis).map(b => b.id).concat(Object.keys(c.eigene || {})));
+    const ids = Object.keys(c.knoten).filter(id => ok.has(id));
+    let x0 = 0, y0 = 0, x1 = W, y1 = H;          /* mindestens der Startausschnitt */
+    ids.forEach(id => { const k = c.knoten[id]; x0 = Math.min(x0, k.x - bw(id) / 2 - 20); x1 = Math.max(x1, k.x + bw(id) / 2 + 20); y0 = Math.min(y0, k.y - bh(id) / 2 - 20); y1 = Math.max(y1, k.y + bh(id) / 2 + 20); });
+    if (nurWennNoetig && view && x0 >= view.x && y0 >= view.y && x1 <= view.x + view.w && y1 <= view.y + view.h) return;
+    let w = x1 - x0, h = y1 - y0; const r = W / H;
+    if (w / h > r) { const nh = w / r; y0 -= (nh - h) / 2; h = nh; } else { const nw = h * r; x0 -= (nw - w) / 2; w = nw; }
+    view = { x: x0, y: y0, w, h };
+  }
+  function zoom(f, cx, cy) {
+    const w = Math.max(ZOOM_MIN_B, Math.min(ZOOM_MAX_B, view.w * f)), k = w / view.w;
+    if (cx === undefined) { cx = view.x + view.w / 2; cy = view.y + view.h / 2; }
+    view = { x: cx - (cx - view.x) * k, y: cy - (cy - view.y) * k, w, h: view.h * k };
+    begrenzen(); setzeView();
+  }
+  function begrenzen() {        /* Ausschnitt nicht weiter als die Welt (plus Rand) verschieben */
+    const m = 40;
+    view.x = Math.max(WX0 - m, Math.min(WX0 + WW + m - view.w, view.x));
+    view.y = Math.max(WY0 - m, Math.min(WY0 + WH + m - view.h, view.y));
+  }
+  function setzeView() {
+    const s = ov && ov.querySelector('.cm-svg'); if (s) s.setAttribute('viewBox', `${view.x.toFixed(1)} ${view.y.toFixed(1)} ${view.w.toFixed(1)} ${view.h.toFixed(1)}`);
+    const p = ov && ov.querySelector('.cm-zoom .pz'); if (p) p.textContent = Math.round(100 * W / view.w) + ' %';
+  }
+  function zeichneSvg() {
+    if (!view) einpassen();
+    const fl = $('cmFlaeche'), h = svg(LS(), { bis, markiert: markiert(), neu, tipp: tipps, sel, selKante, view }), alt = fl.querySelector('.cm-svg');
+    if (alt) alt.outerHTML = h; else fl.insertAdjacentHTML('afterbegin', h);
+    if (!fl.querySelector('.cm-zoom')) fl.insertAdjacentHTML('beforeend', '<div class="cm-zoom" role="group" aria-label="Zoom"><button type="button" data-zoom="in" aria-label="Vergrößern" title="Vergrößern">+</button><button type="button" data-zoom="out" aria-label="Verkleinern" title="Verkleinern">−</button><button type="button" class="fit" data-zoom="fit" aria-label="Alles zeigen" title="Alles zeigen">alles</button><span class="pz"></span></div>');
+    setzeView();
   }
   function render() {
     const c = daten(LS()), alle = begriffe(bis), frei = alle.filter(b => !c.knoten[b.id]);
@@ -274,7 +316,7 @@ function open(opts) {
     else $('cmAblage').innerHTML = (sel ? blockKasten(sel) : '') + leit + fragenBox + schritte() + '<h4>Ablage</h4><p>Tippe einen Begriff an, dann liegt er auf deiner Karte.</p>'
       + (frei.length ? '<div class="cm-chips">' + frei.map(b => `<button type="button" data-add="${b.id}" title="${esc(blockInfo(b.id))}" class="${neu.includes(b.id) ? 'neu' : tipps.includes(b.id) ? 'tipp' : ''}" style="border-color:${astFarbe(b.id)}">${esc(b.wort)}</button>`).join('') + '</div>' : '<div class="leer">Alle Begriffe liegen auf deiner Karte. ✓</div>')
       + eigenesFeld() + aeste;
-    $('cmFlaeche').innerHTML = svg(LS(), { bis, markiert: markiert(), neu, tipp: tipps, sel, selKante });
+    zeichneSvg();
     ov.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === tool));
     let info = esc(modus === 'vorwissen' && tool === 'verbinden' ? 'Tippe einen Begriff an, dann einen zweiten: So verbindest du sie. Zum Verschieben ziehen.' : hilfe);
     if (offen) info = `<b>${esc(wort(offen.von))} → ${esc(wort(offen.nach))}:</b> Wähle links ein Wort für die Verbindung.`;
@@ -296,27 +338,52 @@ function open(opts) {
   }
   const pt = ev => { const s = ov.querySelector('.cm-svg'), p = s.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY; return p.matrixTransform(s.getScreenCTM().inverse()); };
   const fl = $('cmFlaeche');
+  const pinch = () => { const [a, b] = [...zeiger.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; };
+  const welt = (x, y) => pt({ clientX: x, clientY: y });
   fl.addEventListener('pointerdown', ev => {
+    if (ev.target.closest('.cm-zoom')) return;
+    zeiger.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    try { fl.setPointerCapture(ev.pointerId); } catch (x) {}
+    if (zeiger.size === 2) { drag = null; pan = Object.assign({ pinch: true, moved: true }, pinch()); ev.preventDefault(); return; }
+    if (zeiger.size > 2) return;
     const g = ev.target.closest('.cm-knoten'), e = ev.target.closest('.cm-kante');
-    if (g) { const p = pt(ev), k = daten(LS()).knoten[g.dataset.id]; drag = { id: g.dataset.id, dx: k.x - p.x, dy: k.y - p.y, x0: ev.clientX, y0: ev.clientY, moved: false }; try { fl.setPointerCapture(ev.pointerId); } catch (x) {} ev.preventDefault(); return; }
+    if (g) { const p = pt(ev), k = daten(LS()).knoten[g.dataset.id]; drag = { id: g.dataset.id, dx: k.x - p.x, dy: k.y - p.y, x0: ev.clientX, y0: ev.clientY, moved: false }; ev.preventDefault(); return; }
     if (e) { offen = null; sel = null; selKante = +e.dataset.e; render(); return; }
-    if (sel || selKante !== null || offen) { sel = null; selKante = null; offen = null; render(); }
+    pan = { x: ev.clientX, y: ev.clientY, x0: ev.clientX, y0: ev.clientY, moved: false }; ev.preventDefault();
   });
   fl.addEventListener('pointermove', ev => {
+    if (zeiger.has(ev.pointerId)) zeiger.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    if (pan && pan.pinch && zeiger.size >= 2) {          /* zwei Finger: zoomen und verschieben */
+      const q = pinch(), m0 = welt(pan.x, pan.y);
+      if (pan.d > 0 && q.d > 0) { const k = pan.d / q.d; zoom(k, m0.x, m0.y); }
+      const m1 = welt(q.x, q.y), m2 = welt(pan.x, pan.y); view.x -= m1.x - m2.x; view.y -= m1.y - m2.y; begrenzen(); setzeView();
+      Object.assign(pan, q); return;
+    }
+    if (pan && !pan.pinch) {                              /* leere Fläche ziehen: Ausschnitt verschieben */
+      if (!pan.moved && Math.hypot(ev.clientX - pan.x0, ev.clientY - pan.y0) < 7) return;
+      pan.moved = true; const a = welt(pan.x, pan.y), b = welt(ev.clientX, ev.clientY);
+      view.x -= b.x - a.x; view.y -= b.y - a.y; begrenzen(); setzeView(); pan.x = ev.clientX; pan.y = ev.clientY; return;
+    }
     if (!drag) return;
     if (!drag.moved && Math.hypot(ev.clientX - drag.x0, ev.clientY - drag.y0) < 7) return;
     drag.moved = true; const p = pt(ev), k = daten(LS()).knoten[drag.id];
-    k.x = Math.round(Math.max(bw(drag.id) / 2 + 4, Math.min(W - bw(drag.id) / 2 - 4, p.x + drag.dx)));
-    k.y = Math.round(Math.max(bh(drag.id) / 2 + 4, Math.min(H - bh(drag.id) / 2 - 4, p.y + drag.dy)));
-    $('cmFlaeche').querySelector('.cm-svg').outerHTML = svg(LS(), { bis, markiert: markiert(), neu, tipp: tipps, sel, selKante });
+    k.x = Math.round(Math.max(WX0 + bw(drag.id) / 2 + 4, Math.min(WX0 + WW - bw(drag.id) / 2 - 4, p.x + drag.dx)));
+    k.y = Math.round(Math.max(WY0 + bh(drag.id) / 2 + 4, Math.min(WY0 + WH - bh(drag.id) / 2 - 4, p.y + drag.dy)));
+    zeichneSvg();
   });
-  const ende = () => { if (!drag) return; const d = drag; drag = null; if (d.moved) save(); else antippen(d.id); if (d.moved) render(); };
+  const ende = ev => {
+    zeiger.delete(ev.pointerId);
+    if (pan) { const p = pan; if (p.pinch) { if (zeiger.size < 2) pan = null; return; } pan = null;
+      if (!p.moved && (sel || selKante !== null || offen)) { sel = null; selKante = null; offen = null; render(); } return; }
+    if (!drag) return; const d = drag; drag = null; if (d.moved) save(); else antippen(d.id); if (d.moved) render(); };
   fl.addEventListener('pointerup', ende); fl.addEventListener('pointercancel', ende);
+  fl.addEventListener('wheel', ev => { ev.preventDefault(); const p = pt(ev); zoom(ev.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, { passive: false });
   ov.addEventListener('click', ev => {
     const c = daten(LS()); let b;
     if ((ev.target === ov && !opts.fest) || ev.target.closest('#cmX')) { close(); return; }
+    if (b = ev.target.closest('[data-zoom]')) { const z = b.dataset.zoom; if (z === 'fit') { einpassen(); setzeView(); } else zoom(z === 'in' ? 1 / 1.3 : 1.3); return; }
     if (b = ev.target.closest('[data-tool]')) { tool = b.dataset.tool; sel = null; offen = null; selKante = null; render(); return; }
-    if (b = ev.target.closest('[data-add]')) { const id = b.dataset.add; c.knoten[id] = freierPlatz(id); if (tool === 'verbinden' && neu.includes(id)) sel = id; save(); render(); return; }
+    if (b = ev.target.closest('[data-add]')) { const id = b.dataset.add; c.knoten[id] = freierPlatz(id); if (tool === 'verbinden' && neu.includes(id)) sel = id; save(); einpassen(true); render(); return; }
     if (b = ev.target.closest('[data-eigen]')) {
       const w = (($('cmEigen') || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 24); if (!w) { const i = $('cmEigen'); if (i) i.focus(); return; }
       if (b.dataset.eigen === 'wort' && offen) c.kanten.push({ von: offen.von, nach: offen.nach, wort: w });
@@ -330,7 +397,7 @@ function open(opts) {
       const i = $('cmNeu'), w = ((i || {}).value || '').replace(/\s+/g, ' ').trim().slice(0, 40); if (!w) { if (i) i.focus(); return; }
       const frage = b.dataset.eigenknoten === 'frage', id = 'e_' + Date.now().toString(36);
       c.eigene[id] = { wort: frage ? w.replace(/\?+$/, '') + '' : w, frage, karte: n, am: new Date().toISOString() }; EIG = c.eigene;
-      c.knoten[id] = freierPlatz(id); sel = frage ? null : id; save(); render(); return; }
+      c.knoten[id] = freierPlatz(id); sel = frage ? null : id; save(); einpassen(true); render(); return; }
     if (b = ev.target.closest('[data-weg="knoten"]')) { const id = sel; delete c.knoten[id]; if (eigen(id)) delete c.eigene[id]; c.kanten = c.kanten.filter(k => k.von !== id && k.nach !== id); sel = null; save(); render(); return; }
   });
   ov.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.id === 'cmNeu') { ev.preventDefault(); const b = ov.querySelector('[data-eigenknoten]'); if (b) b.click(); return; }
